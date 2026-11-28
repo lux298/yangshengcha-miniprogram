@@ -1,0 +1,27 @@
+<view class="pcard pcard--{{layout}}" bindtap="onTap" hover-class="pcard--hover" hover-stay-time="80">
+  <!-- 无图片资源时的纯色封面，接入设计稿后换成 image -->
+  <view class="pcard__cover pcard__cover--{{product.cover_tone}}">
+    <text class="pcard__cover-text">{{product.cover_text}}</text>
+    <view wx:if="{{!product.can_buy}}" class="pcard__cover-mask">
+      <text>{{product.stock_text}}</text>
+    </view>
+  </view>
+
+  <view class="pcard__body">
+    <view class="pcard__name">{{product.name}}</view>
+
+    <view class="pcard__tags">
+      <text wx:for="{{product.tags}}" wx:key="*this" class="pcard__tag">{{item}}</text>
+    </view>
+
+    <view wx:if="{{product.recipe_name}}" class="pcard__recipe">关联配方 · {{product.recipe_name}}</view>
+
+    <view class="pcard__foot">
+      <view class="pcard__price">
+        <text class="pcard__price-symbol">¥</text>
+        <text class="pcard__price-num">{{product.price_text}}</text>
+      </view>
+      <text class="pcard__stock {{product.can_buy ? '' : 'pcard__stock--out'}}">{{product.stock_text}}</text>
+    </view>
+  </view>
+</view>

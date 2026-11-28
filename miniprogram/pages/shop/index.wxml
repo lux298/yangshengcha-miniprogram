@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="banner">
+    <view class="banner__title">体验版商城</view>
+    <view class="banner__sub">当前仅展示商品与规格，不产生真实订单与支付。购物车与模拟下单在第 6—7 周开放。</view>
+  </view>
+
+  <view class="head">
+    <text class="head__title">全部茶包</text>
+    <text class="head__count">{{list.length}} 款在售</text>
+  </view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <block wx:else>
+    <view class="list" wx:if="{{list.length}}">
+      <view class="row" wx:for="{{list}}" wx:key="product_id">
+        <product-card product="{{item}}" layout="row" bind:select="onTapProduct" />
+      </view>
+    </view>
+    <state-view wx:else type="empty" title="暂时没有在售商品" desc="补货后会在这里更新" />
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+  <view class="space"></view>
+</view>

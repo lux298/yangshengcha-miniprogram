@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro__title">按场景挑一包</view>
+    <view class="intro__sub">口味、原料与有无茶叶的完整筛选在第 4 周上线，先按场景看看。</view>
+  </view>
+
+  <scroll-view class="filters" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="filter {{activeScene === item.key ? 'filter--on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTapFilter"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <block wx:else>
+    <view class="list" wx:if="{{list.length}}">
+      <view class="row" wx:for="{{list}}" wx:key="product_id">
+        <product-card product="{{item}}" layout="row" bind:select="onTapProduct" />
+      </view>
+    </view>
+
+    <state-view
+      wx:else
+      type="empty"
+      title="这个场景下还没有茶包"
+      desc="换个场景看看，或先看看全部"
+      action-text="看全部"
+      bind:action="onReset"
+    />
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+  <view class="space"></view>
+</view>

@@ -1,0 +1,66 @@
+/**
+ * 全局枚举与文案映射
+ * 与《7.1 命名与类型约定》对齐：枚举值用英文小写常量，中文只做展示映射。
+ */
+
+// 审核状态（知识 / 配方共用）
+const REVIEW_STATUS = {
+  DRAFT: 'draft',
+  PENDING: 'pending',
+  PUBLISHED: 'published',
+  WITHDRAWN: 'withdrawn'
+}
+
+const REVIEW_STATUS_TEXT = {
+  draft: '草稿',
+  pending: '待审核',
+  published: '已发布',
+  withdrawn: '已撤回'
+}
+
+// 知识分类
+const KNOWLEDGE_CATEGORY_TEXT = {
+  tea: '茶类',
+  recipe: '配方',
+  scene: '场景',
+  myth: '误区',
+  symptom: '症状词'
+}
+
+// 商品 / SKU 上下架状态
+const PRODUCT_STATUS = {
+  ON_SALE: 'on_sale',
+  OFF_SHELF: 'off_shelf'
+}
+
+const PRODUCT_STATUS_TEXT = {
+  on_sale: '在售',
+  off_shelf: '已下架'
+}
+
+// 订单状态（首页不使用，留给后续周次，保持枚举统一）
+const ORDER_STATUS_TEXT = {
+  created: '待支付',
+  paid: '待发货',
+  shipped: '已发货',
+  completed: '已完成',
+  closed: '已关闭',
+  refunding: '售后中'
+}
+
+// 免责声明：全站唯一出处，任何页面引用这一份，避免各页面文案不一致
+const DISCLAIMER = '本小程序提供养生茶知识与选茶参考，不提供疾病诊断与处方，不替代医生诊疗。身体不适请及时就医。'
+
+// 交易类文案统一加"模拟"前缀（验收第 10 条）
+const MOCK_TRADE_PREFIX = '模拟'
+
+module.exports = {
+  REVIEW_STATUS,
+  REVIEW_STATUS_TEXT,
+  KNOWLEDGE_CATEGORY_TEXT,
+  PRODUCT_STATUS,
+  PRODUCT_STATUS_TEXT,
+  ORDER_STATUS_TEXT,
+  DISCLAIMER,
+  MOCK_TRADE_PREFIX
+}

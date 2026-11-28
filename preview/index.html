@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>养生茶小程序 · 首页预览</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --ink: #232a24;
+    --ink-2: #5c6157;
+    --ink-3: #8a8577;
+    --ink-4: #a9a696;
+    --line: #f0ece2;
+    --green: #3f6b4f;
+    --green-soft: #eaf0e8;
+    --gold: #c9a96a;
+    --gold-soft: #f6efe0;
+    --price: #8c3b2e;
+    --warn: #b4763a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 40px 32px;
+    background: #eceae3;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 左侧说明面板 ---------- */
+  .panel { width: 320px; flex-shrink: 0; }
+
+  .warnbar {
+    background: #f7efdf;
+    border-left: 3px solid #b08d4f;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.75;
+    color: #6f5a2e;
+    margin-bottom: 20px;
+  }
+  .warnbar b { display: block; color: #57451f; margin-bottom: 2px; }
+
+  .panel h1 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .panel .lead {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-3);
+    margin-bottom: 26px;
+  }
+
+  .panel h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+  }
+
+  .btns { display: flex; flex-direction: column; gap: 8px; margin-bottom: 26px; }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border: 1px solid #ded9cb;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .btn:hover { border-color: #c3bda9; background: #fdfcf8; }
+
+  .btn[aria-pressed="true"] {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #2f5238;
+    font-weight: 500;
+  }
+
+  .btn span:last-child { font-size: 11px; color: var(--ink-4); }
+  .btn[aria-pressed="true"] span:last-child { color: #6c8a74; }
+
+  .hint {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f6efe0;
+    font-size: 12px;
+    line-height: 1.85;
+    color: #7a6a4a;
+  }
+
+  /* ---------- 手机外壳 ---------- */
+  .phone {
+    position: relative;
+    width: 375px;
+    height: 812px;
+    flex-shrink: 0;
+    border-radius: 46px;
+    background: #1d1f1d;
+    padding: 12px;
+    box-shadow: 0 30px 70px rgba(35, 42, 36, 0.28), 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    left: -2px; top: 160px;
+    width: 3px; height: 56px;
+    background: #33362f;
+    border-radius: 2px;
+  }
+
+  .phone::after {
+    content: "";
+    position: absolute;
+    right: -2px; top: 190px;
+    width: 3px; height: 86px;
+    background: #33362f;
+    border-radius: 2px;
+  }
+
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    background: var(--bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 148px; height: 26px;
+    background: #1d1f1d;
+    border-radius: 0 0 16px 16px;
+    z-index: 30;
+  }
+
+  .statusbar {
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #232a24;
+    z-index: 20;
+  }
+
+  .statusbar .right { display: flex; align-items: center; gap: 5px; }
+
+  .signal { display: flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+  .signal i { width: 2.5px; background: #232a24; border-radius: 1px; }
+  .signal i:nth-child(1) { height: 4px; }
+  .signal i:nth-child(2) { height: 6px; }
+  .signal i:nth-child(3) { height: 8px; }
+  .signal i:nth-child(4) { height: 9px; }
+
+  .battery {
+    width: 20px; height: 10px;
+    border: 1.4px solid #232a24;
+    border-radius: 3px;
+    position: relative;
+    padding: 1.4px;
+  }
+  .battery::after {
+    content: "";
+    position: absolute;
+    right: -3.4px; top: 2.4px;
+    width: 2px; height: 4px;
+    background: #232a24;
+    border-radius: 0 1px 1px 0;
+  }
+  .battery i { display: block; width: 72%; height: 100%; background: #232a24; border-radius: 1px; }
+
+  /* 滚动区 */
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ---------- 状态层 ---------- */
+  .layer { display: none; }
+  [data-state="loading"] .layer--loading,
+  [data-state="offline"] .layer--offline { display: flex; }
+
+  /* 正常内容：默认、局部空态、云端降级时都显示 */
+  [data-state="default"] .layer--content,
+  [data-state="emptyKnowledge"] .layer--content,
+  [data-state="emptyProducts"] .layer--content,
+  [data-state="degraded"] .layer--content { display: block; }
+
+  /* 降级提示条：只在 degraded 时出现 */
+  .notice { display: none; }
+  [data-state="degraded"] .notice { display: block; }
+
+  .state-box {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 42px;
+    text-align: center;
+  }
+
+  .dots { display: flex; gap: 7px; margin-bottom: 22px; }
+  .dots i {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: 0.3;
+    animation: breathe 1.2s infinite ease-in-out;
+  }
+  .dots i:nth-child(2) { animation-delay: 0.18s; }
+  .dots i:nth-child(3) { animation-delay: 0.36s; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.25; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .state-icon {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .state-icon.broken::before {
+    content: "";
+    width: 24px; height: 2px;
+    background: var(--warn);
+    border-radius: 1px;
+  }
+  .state-icon.broken::after {
+    content: "";
+    position: absolute;
+    width: 2px; height: 12px;
+    background: var(--green-soft);
+    transform: rotate(20deg);
+  }
+
+  .state-icon.cup::before {
+    content: "";
+    width: 22px; height: 17px;
+    border: 2px solid #8aa591;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    margin-top: 4px;
+  }
+
+  .state-title { font-size: 15px; font-weight: 600; }
+  .state-desc { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+
+  .state-action {
+    margin-top: 18px;
+    padding: 8px 24px;
+    border: 1px solid var(--green);
+    border-radius: 20px;
+    font-size: 12.5px;
+    color: var(--green);
+    cursor: default;
+  }
+
+  /* ---------- 首页 ---------- */
+  .hero {
+    padding: 4px 16px 14px;
+    background: linear-gradient(180deg, #eef3e9 0%, var(--bg) 100%);
+  }
+
+  .hero-row { display: flex; align-items: center; height: 30px; }
+
+  .brand { display: flex; align-items: baseline; }
+  .brand-name { font-size: 20px; font-weight: 600; color: #2c3a2e; letter-spacing: 1px; }
+  .brand-sep { margin: 0 5px; color: #a8b0a3; font-size: 13px; }
+  .brand-sub { font-size: 12px; color: #7d8478; letter-spacing: 0.5px; }
+
+  .flag {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid #d9d2be;
+    border-radius: 3px;
+    font-size: 10px;
+    color: #9a8f6d;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin-top: 8px;
+    padding: 0 14px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #ece7db;
+  }
+
+  .search-icon {
+    width: 13px; height: 13px;
+    border: 1.6px solid #9aa294;
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .search-icon::after {
+    content: "";
+    position: absolute;
+    right: -5px; bottom: -4px;
+    width: 6px; height: 1.6px;
+    background: #9aa294;
+    transform: rotate(45deg);
+  }
+
+  .search-ph { font-size: 12.5px; color: var(--ink-4); }
+
+  .notice {
+    margin: 0 16px 4px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #8a5a22;
+    background: #fbeedc;
+  }
+
+  .banner {
+    position: relative;
+    margin: 6px 16px;
+    padding: 20px 18px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #37543f 0%, #4a6b50 55%, #5d7d5f 100%);
+    overflow: hidden;
+  }
+
+  .banner::before,
+  .banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .banner::before { width: 130px; height: 130px; right: -40px; top: -45px; }
+  .banner::after { width: 80px; height: 80px; right: 30px; bottom: -40px; background: rgba(201, 169, 106, 0.14); }
+
+  .banner-title {
+    position: relative;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f6f4ec;
+    letter-spacing: 1px;
+  }
+
+  .banner-sub {
+    position: relative;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(246, 244, 236, 0.72);
+    max-width: 236px;
+  }
+
+  .banner-actions { position: relative; display: flex; margin-top: 16px; }
+
+  .b-btn {
+    height: 32px;
+    padding: 0 18px;
+    margin-right: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(238, 243, 233, 0.45);
+    font-size: 12.5px;
+    color: #eef3e9;
+    display: flex;
+    align-items: center;
+  }
+
+  .b-btn.solid {
+    background: #f2ede0;
+    color: #33503c;
+    border-color: #f2ede0;
+    font-weight: 500;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 20px 16px 10px;
+  }
+
+  .sec-title { font-size: 16px; font-weight: 600; letter-spacing: 0.3px; }
+  .sec-sub { font-size: 11.5px; color: var(--ink-3); }
+
+  .kcard {
+    margin: 0 16px 10px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .kmeta { display: flex; align-items: center; justify-content: space-between; }
+
+  .kcat {
+    font-size: 10px;
+    color: #4d7a5c;
+    background: var(--green-soft);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .kdate { font-size: 10px; color: var(--ink-4); }
+
+  .ktitle {
+    margin-top: 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .ksum {
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #6c7166;
+  }
+
+  .kfoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #f4f1e9;
+  }
+
+  .ksrc {
+    font-size: 10.5px;
+    color: #a09b8a;
+    max-width: 236px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--green);
+    background: var(--green-soft);
+    flex-shrink: 0;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; margin: 0 16px; gap: 8px; }
+
+  .chip {
+    height: 34px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    border-radius: 17px;
+    background: #fff;
+    border: 1px solid #e6e1d4;
+    font-size: 12.5px;
+    color: #4a5148;
+  }
+
+  .chips-note { margin: 8px 16px 0; font-size: 10.5px; color: #a09b8a; line-height: 1.6; }
+
+  .scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 16px; }
+
+  .scene {
+    padding: 13px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .scene-label { font-size: 14px; font-weight: 600; color: #2f3a30; }
+  .scene-desc { margin-top: 4px; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 16px; }
+
+  .pcard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .pcover {
+    position: relative;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pcover span { font-size: 32px; font-weight: 300; color: rgba(255, 255, 255, 0.92); letter-spacing: 2px; }
+
+  .t-green { background: linear-gradient(140deg, #dfe9dc, #c3d5c1); }
+  .t-brown { background: linear-gradient(140deg, #e6dccb, #cbb99c); }
+  .t-gold { background: linear-gradient(140deg, #f3e7c9, #e0cb9d); }
+  .t-rose { background: linear-gradient(140deg, #f2e0de, #dfc0bd); }
+
+  .pmask {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 3px 0;
+    text-align: center;
+    font-size: 10px;
+    color: #fff;
+    background: rgba(35, 42, 36, 0.42);
+  }
+
+  .pbody { padding: 10px; }
+
+  .pname {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ptags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+
+  .ptag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #f4f1e9;
+    color: #7d7a6c;
+  }
+
+  .precipe {
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pfoot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 7px; }
+
+  .price { display: flex; align-items: baseline; color: var(--price); }
+  .price i { font-style: normal; font-size: 11px; margin-right: 1px; }
+  .price b { font-size: 17px; font-weight: 600; }
+
+  .stock { font-size: 10.5px; color: var(--ink-3); }
+  .stock.out { color: var(--warn); }
+
+  .disclaimer {
+    margin: 16px 16px 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    color: #7a6a4a;
+    font-size: 10.5px;
+    line-height: 1.75;
+  }
+
+  .pad { height: 20px; }
+
+  /* 局部空态 */
+  .mini-empty {
+    display: none;
+    margin: 0 16px;
+    padding: 26px 20px;
+    background: #fff;
+    border: 1px dashed #e0dbcd;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .mini-empty .t { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .mini-empty .d { margin-top: 4px; font-size: 11px; color: var(--ink-4); }
+
+  [data-state="emptyKnowledge"] .k-list { display: none; }
+  [data-state="emptyKnowledge"] .k-empty { display: block; }
+  [data-state="emptyProducts"] .p-grid { display: none; }
+  [data-state="emptyProducts"] .p-empty { display: block; }
+
+  /* ---------- TabBar ---------- */
+  .tabbar {
+    flex-shrink: 0;
+    height: 56px;
+    display: flex;
+    background: #fff;
+    border-top: 1px solid #f0ece2;
+    padding-bottom: 0;
+  }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #8a8577;
+    font-size: 12px;
+  }
+
+  .tab.active { color: var(--green); font-weight: 600; }
+
+  /* ---------- 其他 Tab 内容 ---------- */
+  .view { display: none; }
+  body[data-tab="home"] .view--home,
+  body[data-tab="knowledge"] .view--knowledge,
+  body[data-tab="tea"] .view--tea,
+  body[data-tab="shop"] .view--shop,
+  body[data-tab="mine"] .view--mine { display: block; }
+
+  .page-head { padding: 14px 16px 6px; }
+  .page-title { font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }
+  .page-sub { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+
+  .cats { display: flex; gap: 8px; padding: 12px 16px 6px; overflow-x: auto; }
+  .cats::-webkit-scrollbar { display: none; }
+
+  .cat {
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+    background: #fff;
+    border: 1px solid #eae5d8;
+    font-size: 12px;
+    color: #6c7166;
+  }
+
+  .cat.on { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .rowcard {
+    display: flex;
+    margin: 0 16px 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .rowcard .pcover { width: 92px; height: auto; flex-shrink: 0; }
+  .rowcard .pbody { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+
+  .panel-box {
+    margin: 0 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .prow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-bottom: 1px solid #f6f3ea;
+    font-size: 13px;
+  }
+
+  .prow:last-child { border-bottom: none; }
+  .prow .k { color: #4a5148; }
+  .prow .v { color: var(--ink-3); font-size: 11.5px; }
+
+  .mine-head {
+    display: flex;
+    align-items: center;
+    padding: 22px 16px 18px;
+    background: linear-gradient(180deg, #eef3e9 0%, var(--bg) 100%);
+  }
+
+  .avatar {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #f2ede0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 300;
+    margin-right: 12px;
+  }
+
+  .m-name { font-size: 17px; font-weight: 600; }
+  .m-sub { margin-top: 4px; font-size: 11px; color: var(--ink-3); }
+
+  .foot-note {
+    margin: 18px 16px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #b3aea0;
+  }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; gap: 28px; padding: 28px 16px; }
+    .panel { width: 100%; max-width: 420px; }
+  }
+</style>
+</head>
+<body data-state="default" data-tab="home">
+
+<!-- 左侧控制面板 -->
+<aside class="panel">
+  <div class="warnbar">
+    <b>这是效果预览，不是小程序本体。</b>
+    真正的代码在 <code>miniprogram/</code> 里，要用微信开发者工具导入才能运行。
+  </div>
+  <h1>首页效果预览</h1>
+  <p class="lead">
+    这个网页只是把首页的样子画了一遍，方便不装工具也能看效果。<br />
+    它不参与编译，也不会出现在小程序里。样式与 <code>pages/index/index.wxss</code> 一一对应，
+    涵盖 5 种状态，另加一个「云端降级」提示。
+  </p>
+
+  <h2>切换首页状态</h2>
+  <div class="btns" id="stateBtns">
+    <button class="btn" data-state="default" aria-pressed="true">
+      <span>默认</span><span>知识 2 条 + 推荐 2 款</span>
+    </button>
+    <button class="btn" data-state="loading" aria-pressed="false">
+      <span>加载中</span><span>2 秒内出内容</span>
+    </button>
+    <button class="btn" data-state="offline" aria-pressed="false">
+      <span>无网络</span><span>整页断网态</span>
+    </button>
+    <button class="btn" data-state="emptyKnowledge" aria-pressed="false">
+      <span>知识为空</span><span>仅该区块空态</span>
+    </button>
+    <button class="btn" data-state="emptyProducts" aria-pressed="false">
+      <span>商品为空</span><span>仅该区块空态</span>
+    </button>
+    <button class="btn" data-state="degraded" aria-pressed="false">
+      <span>云端降级</span><span>有缓存，内容照常</span>
+    </button>
+  </div>
+
+  <h2>说明</h2>
+  <div class="hint">
+    知识为空、商品为空时，其它区块仍然可用——这是刻意的：一块内容缺失不该让整页失效。<br /><br />
+    底部 5 个 Tab 都可以点，除首页外是本仓库已实现的简化版本。
+  </div>
+</aside>
+
+<!-- 手机 -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+
+    <div class="statusbar">
+      <span>20:07</span>
+      <span class="right">
+        <span class="signal"><i></i><i></i><i></i><i></i></span>
+        <span style="font-size:10px;font-weight:600;">5G</span>
+        <span class="battery"><i></i></span>
+      </span>
+    </div>
+
+    <div class="scroll">
+
+      <!-- ============ 首页 ============ -->
+      <div class="view view--home">
+        <div class="hero">
+          <div class="hero-row">
+            <div class="brand">
+              <span class="brand-name">养生茶</span>
+              <span class="brand-sep">·</span>
+              <span class="brand-sub">知识与选茶</span>
+            </div>
+            <span class="flag">演示数据</span>
+          </div>
+          <div class="search">
+            <span class="search-icon"></span>
+            <span class="search-ph">搜知识、配方、茶包</span>
+          </div>
+        </div>
+
+        <!-- 加载中 -->
+        <div class="layer layer--loading state-box">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="state-title">正在准备今天的内容</div>
+          <div class="state-desc">茶知识与推荐马上就来</div>
+        </div>
+
+        <!-- 无网络 -->
+        <div class="layer layer--offline state-box">
+          <div class="state-icon broken"></div>
+          <div class="state-title">网络开小差了</div>
+          <div class="state-desc">检查一下网络，或戳下面重试</div>
+          <div class="state-action">重新加载</div>
+        </div>
+
+        <!-- 正常内容 -->
+        <div class="layer layer--content">
+          <div class="notice">云端暂不可用，已切换到本地演示数据</div>
+
+          <div class="banner">
+            <div class="banner-title">先了解，再选茶</div>
+            <div class="banner-sub">看懂茶类与冲泡，再按口味挑一包合适的</div>
+            <div class="banner-actions">
+              <div class="b-btn solid">看知识</div>
+              <div class="b-btn">去选茶</div>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <span class="sec-title">知识精选</span>
+            <span class="sec-sub">全部知识 ›</span>
+          </div>
+
+          <div class="k-list">
+            <div class="kcard">
+              <div class="kmeta"><span class="kcat">茶类</span><span class="kdate">2026-11-20</span></div>
+              <div class="ktitle">六大茶类怎么分？记颜色就够了</div>
+              <div class="ksum">按加工方式与发酵程度分成绿、白、黄、青、红、黑六类。</div>
+              <div class="kfoot">
+                <span class="ksrc">来源 · 公开课《茶文化与茶健康》课程整理</span>
+                <span class="badge">已发布</span>
+              </div>
+            </div>
+
+            <div class="kcard">
+              <div class="kmeta"><span class="kcat">茶类</span><span class="kdate">2026-11-19</span></div>
+              <div class="ktitle">绿茶为什么常用 80℃ 的水？</div>
+              <div class="ksum">水温过高会把鲜爽感泡成闷苦味，不是「越烫越出味」。</div>
+              <div class="kfoot">
+                <span class="ksrc">来源 · 《中国茶经》相关章节整理</span>
+                <span class="badge">已发布</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-empty k-empty">
+            <div class="t">知识还在整理中</div>
+            <div class="d">内容通过审核后会出现在这里</div>
+          </div>
+
+          <div class="sec-head">
+            <span class="sec-title">查症状词</span>
+            <span class="sec-sub">只做科普，不诊断</span>
+          </div>
+          <div class="chips">
+            <div class="chip">上火</div>
+            <div class="chip">湿气重</div>
+            <div class="chip">睡不好</div>
+            <div class="chip">吃撑了</div>
+          </div>
+          <div class="chips-note">内容为常识科普与就医提示，不构成诊断或用药建议。</div>
+
+          <div class="sec-head">
+            <span class="sec-title">按场景选茶</span>
+            <span class="sec-sub">全部 ›</span>
+          </div>
+          <div class="scenes">
+            <div class="scene"><div class="scene-label">办公室</div><div class="scene-desc">能续杯、不挑器具</div></div>
+            <div class="scene"><div class="scene-label">饭后一杯</div><div class="scene-desc">醇厚解腻，含茶叶</div></div>
+            <div class="scene"><div class="scene-label">熬夜后</div><div class="scene-desc">低咖啡因，口感温和</div></div>
+            <div class="scene"><div class="scene-label">换季</div><div class="scene-desc">温热甜润，暖手暖胃</div></div>
+          </div>
+
+          <div class="sec-head">
+            <span class="sec-title">推荐茶包</span>
+            <span class="sec-sub">按口味与库存推荐</span>
+          </div>
+
+          <div class="products p-grid">
+            <div class="pcard">
+              <div class="pcover t-green"><span>百</span></div>
+              <div class="pbody">
+                <div class="pname">百合茯苓茶包</div>
+                <div class="ptags"><span class="ptag">无茶叶</span><span class="ptag">甘甜</span></div>
+                <div class="precipe">关联配方 · 百合茯苓茶</div>
+                <div class="pfoot">
+                  <div class="price"><i>¥</i><b>29.90</b></div>
+                  <span class="stock">现货 42 件</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pcard">
+              <div class="pcover t-brown"><span>陈</span><div class="pmask">补货中</div></div>
+              <div class="pbody">
+                <div class="pname">陈皮普洱茶包</div>
+                <div class="ptags"><span class="ptag">含茶叶</span><span class="ptag">醇厚</span></div>
+                <div class="precipe">关联配方 · 陈皮普洱</div>
+                <div class="pfoot">
+                  <div class="price"><i>¥</i><b>35.80</b></div>
+                  <span class="stock out">补货中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-empty p-empty">
+            <div class="t">暂时没有在售茶包</div>
+            <div class="d">补货后会在这里更新</div>
+          </div>
+
+          <div class="disclaimer">
+            本小程序提供养生茶知识与选茶参考，不提供疾病诊断与处方，不替代医生诊疗。身体不适请及时就医。
+          </div>
+          <div class="pad"></div>
+        </div>
+      </div>
+
+      <!-- ============ 知识 ============ -->
+      <div class="view view--knowledge">
+        <div class="page-head">
+          <div class="page-title">知识库</div>
+          <div class="page-sub">只收录有来源、通过审核的内容</div>
+        </div>
+        <div class="cats">
+          <div class="cat on">全部</div>
+          <div class="cat">茶类</div>
+          <div class="cat">配方</div>
+          <div class="cat">场景</div>
+          <div class="cat">误区</div>
+        </div>
+
+        <div class="kcard">
+          <div class="kmeta"><span class="kcat">茶类</span><span class="badge">已发布</span></div>
+          <div class="ktitle">六大茶类怎么分？记颜色就够了</div>
+          <div class="ksum">按加工方式与发酵程度分成绿、白、黄、青、红、黑六类。</div>
+          <div class="kfoot"><span class="ksrc">来源 · 公开课《茶文化与茶健康》课程整理</span><span class="kdate">11-20</span></div>
+        </div>
+
+        <div class="kcard">
+          <div class="kmeta"><span class="kcat">茶类</span><span class="badge">已发布</span></div>
+          <div class="ktitle">绿茶为什么常用 80℃ 的水？</div>
+          <div class="ksum">水温过高会把鲜爽感泡成闷苦味，不是「越烫越出味」。</div>
+          <div class="kfoot"><span class="ksrc">来源 · 《中国茶经》相关章节整理</span><span class="kdate">11-19</span></div>
+        </div>
+
+        <div class="kcard">
+          <div class="kmeta"><span class="kcat">误区</span><span class="badge">已发布</span></div>
+          <div class="ktitle">「喝茶刮油减肥」是真的吗</div>
+          <div class="ksum">茶不是减脂手段，它替代含糖饮料才有意义。</div>
+          <div class="kfoot"><span class="ksrc">来源 · 团队整理（参考公开营养学科普）</span><span class="kdate">11-16</span></div>
+        </div>
+
+        <div class="disclaimer">
+          本小程序提供养生茶知识与选茶参考，不提供疾病诊断与处方，不替代医生诊疗。
+        </div>
+        <div class="pad"></div>
+      </div>
+
+      <!-- ============ 选茶 ============ -->
+      <div class="view view--tea">
+        <div class="page-head">
+          <div class="page-title">按场景挑一包</div>
+          <div class="page-sub">口味、原料与有无茶叶的完整筛选在第 4 周上线</div>
+        </div>
+        <div class="cats">
+          <div class="cat on">全部</div>
+          <div class="cat">办公室</div>
+          <div class="cat">饭后一杯</div>
+          <div class="cat">熬夜后</div>
+          <div class="cat">换季</div>
+        </div>
+
+        <div class="rowcard">
+          <div class="pcover t-green"><span>百</span></div>
+          <div class="pbody">
+            <div>
+              <div class="pname">百合茯苓茶包</div>
+              <div class="ptags"><span class="ptag">无茶叶</span><span class="ptag">甘甜</span><span class="ptag">睡前</span></div>
+              <div class="precipe">关联配方 · 百合茯苓茶</div>
+            </div>
+            <div class="pfoot">
+              <div class="price"><i>¥</i><b>29.90</b></div>
+              <span class="stock">现货 42 件</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rowcard">
+          <div class="pcover t-gold"><span>桂</span></div>
+          <div class="pbody">
+            <div>
+              <div class="pname">桂花乌龙茶包</div>
+              <div class="ptags"><span class="ptag">含茶叶</span><span class="ptag">清香</span><span class="ptag">办公室</span></div>
+              <div class="precipe">关联配方 · 桂花乌龙</div>
+            </div>
+            <div class="pfoot">
+              <div class="price"><i>¥</i><b>42.00</b></div>
+              <span class="stock">现货 18 件</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          本小程序提供养生茶知识与选茶参考，不提供疾病诊断与处方，不替代医生诊疗。
+        </div>
+        <div class="pad"></div>
+      </div>
+
+      <!-- ============ 商城 ============ -->
+      <div class="view view--shop">
+        <div class="page-head">
+          <div class="page-title">体验版商城</div>
+          <div class="page-sub">当前仅展示商品与规格，不产生真实订单与支付</div>
+        </div>
+        <div class="cats"><div class="cat on">全部茶包 · 6 款在售</div></div>
+
+        <div class="rowcard">
+          <div class="pcover t-brown"><span>陈</span><div class="pmask">补货中</div></div>
+          <div class="pbody">
+            <div>
+              <div class="pname">陈皮普洱茶包</div>
+              <div class="ptags"><span class="ptag">含茶叶</span><span class="ptag">醇厚</span></div>
+              <div class="precipe">12 包/盒 · 关联配方 · 陈皮普洱</div>
+            </div>
+            <div class="pfoot">
+              <div class="price"><i>¥</i><b>35.80</b></div>
+              <span class="stock out">补货中</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rowcard">
+          <div class="pcover t-rose"><span>玫</span></div>
+          <div class="pbody">
+            <div>
+              <div class="pname">玫瑰红枣茶包</div>
+              <div class="ptags"><span class="ptag">无茶叶</span><span class="ptag">甘甜</span></div>
+              <div class="precipe">10 包/盒 · 关联配方 · 玫瑰红枣茶</div>
+            </div>
+            <div class="pfoot">
+              <div class="price"><i>¥</i><b>26.80</b></div>
+              <span class="stock">现货 25 件</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          所有交易环节均为模拟，不产生真实订单与支付。本程序不提供疾病诊断与处方。
+        </div>
+        <div class="pad"></div>
+      </div>
+
+      <!-- ============ 我的 ============ -->
+      <div class="view view--mine">
+        <div class="mine-head">
+          <div class="avatar">茶</div>
+          <div>
+            <div class="m-name">体验版访客</div>
+            <div class="m-sub">v1.0.0-experience · 非真实账号体系</div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span class="sec-title">环境状态</span></div>
+        <div class="panel-box">
+          <div class="prow"><span class="k">当前数据源</span><span class="v">本地 mock（演示数据）</span></div>
+          <div class="prow"><span class="k">云环境 ID</span><span class="v">未配置（config/env.js）</span></div>
+        </div>
+
+        <div class="sec-head"><span class="sec-title">首页状态演示</span></div>
+        <div class="panel-box">
+          <div class="prow"><span class="k">默认（正常内容）</span><span class="v">›</span></div>
+          <div class="prow"><span class="k">加载中</span><span class="v">›</span></div>
+          <div class="prow"><span class="k">无网络</span><span class="v">›</span></div>
+          <div class="prow"><span class="k">知识为空</span><span class="v">›</span></div>
+          <div class="prow"><span class="k">商品为空</span><span class="v">›</span></div>
+        </div>
+
+        <div class="disclaimer">
+          本小程序提供养生茶知识与选茶参考，不提供疾病诊断与处方，不替代医生诊疗。身体不适请及时就医。
+        </div>
+        <div class="foot-note">养生茶 · 知识与选茶 · 团队项目体验版</div>
+        <div class="pad"></div>
+      </div>
+
+    </div>
+
+    <!-- TabBar -->
+    <div class="tabbar" id="tabbar">
+      <div class="tab active" data-tab="home"><span>首页</span></div>
+      <div class="tab" data-tab="knowledge"><span>知识</span></div>
+      <div class="tab" data-tab="tea"><span>选茶</span></div>
+      <div class="tab" data-tab="shop"><span>商城</span></div>
+      <div class="tab" data-tab="mine"><span>我的</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const body = document.body;
+  const stateBtns = document.querySelectorAll('#stateBtns .btn');
+  const tabs = document.querySelectorAll('#tabbar .tab');
+  const scroll = document.querySelector('.scroll');
+
+  // 切换首页状态
+  stateBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const s = btn.dataset.state;
+      body.dataset.state = s;
+      stateBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      // 状态只对首页生效，自动切回首页
+      setTab('home');
+      scroll.scrollTop = 0;
+    });
+  });
+
+  // 切换 Tab
+  function setTab(name) {
+    body.dataset.tab = name;
+    tabs.forEach(function (t) {
+      t.classList.toggle('active', t.dataset.tab === name);
+    });
+    scroll.scrollTop = 0;
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setTab(t.dataset.tab); });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <state-view
+    wx:elif="{{!detail}}"
+    type="empty"
+    title="没找到「{{keyword}}」的科普词条"
+    desc="我们只收录常见说法，不会对个人情况做判断"
+    action-text="去搜索"
+    bind:action="onGoSearch"
+  />
+
+  <block wx:else>
+    <!-- 常驻合规提示，放在最顶部，不折叠 -->
+    <view class="safe">
+      <view class="safe__title">只做常识科普</view>
+      <view class="safe__text">本页不诊断疾病、不判断体质、不提供处方。内容不能替代医生面诊。</view>
+    </view>
+
+    <view class="title-row">
+      <text class="title">{{detail.keyword}}</text>
+      <text class="title__brief">{{detail.brief}}</text>
+    </view>
+
+    <view class="block">
+      <view class="block__label">这个说法指什么</view>
+      <view class="block__text">{{detail.plain}}</view>
+    </view>
+
+    <view class="block">
+      <view class="block__label">可以先做的</view>
+      <view class="block__text">{{detail.care}}</view>
+    </view>
+
+    <!-- 就医提示单独高亮，视觉权重高于其它内容 -->
+    <view class="doctor">
+      <view class="doctor__label">这些情况建议就医</view>
+      <view class="doctor__text">{{detail.see_doctor}}</view>
+    </view>
+
+    <block wx:if="{{relatedKnowledge.length}}">
+      <view class="rel-title">相关内容</view>
+      <view
+        class="rel"
+        wx:for="{{relatedKnowledge}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onTapKnowledge"
+      >
+        <view class="rel__title">{{item.title}}</view>
+        <view class="rel__sum">{{item.summary}}</view>
+      </view>
+    </block>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="foot-note">本页不含任何商品推荐，避免让人误以为喝茶可以替代治疗。</view>
+    <view class="space"></view>
+  </block>
+</view>

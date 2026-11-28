@@ -1,0 +1,9 @@
+{
+  "name": "catalog",
+  "version": "1.0.0",
+  "description": "内容目录查询：知识 / 配方 / 商品 / 症状词 / 搜索",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

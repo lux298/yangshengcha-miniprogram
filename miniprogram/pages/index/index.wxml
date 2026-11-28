@@ -1,0 +1,161 @@
+<!-- 首页：先了解，再选茶 -->
+<view class="page">
+
+  <!-- ===== 品牌头 + 搜索（自定义导航栏） ===== -->
+  <view class="hero" style="padding-top: {{navPaddingTop}}px;">
+    <view class="hero__row">
+      <view class="brand">
+        <text class="brand__name">养生茶</text>
+        <text class="brand__sep">·</text>
+        <text class="brand__sub">知识与选茶</text>
+      </view>
+      <text wx:if="{{dataSource === 'mock'}}" class="hero__flag">演示数据</text>
+    </view>
+    <view class="search" bindtap="onTapSearch" hover-class="search--hover">
+      <view class="search__icon"></view>
+      <text class="search__ph">搜知识、配方、茶包</text>
+    </view>
+  </view>
+
+  <!-- 状态提示条：不遮挡内容，只做说明 -->
+  <view wx:if="{{pageState === 'ready' && !online}}" class="notice notice--warn">
+    当前无网络，正在展示本地缓存的演示内容
+  </view>
+  <view wx:elif="{{pageState === 'ready' && degraded}}" class="notice notice--soft">
+    云端暂不可用，已切换到本地演示数据
+  </view>
+
+  <!-- ===== 加载中 ===== -->
+  <state-view wx:if="{{pageState === 'loading'}}" type="loading" />
+
+  <!-- ===== 无网络 ===== -->
+  <state-view
+    wx:elif="{{pageState === 'offline'}}"
+    type="offline"
+    action-text="重新加载"
+    bind:action="onRetry"
+  />
+
+  <!-- ===== 默认内容 ===== -->
+  <block wx:else>
+
+    <!-- Banner：固定文案，不接营销素材（4.4） -->
+    <view class="banner" wx:if="{{banner}}">
+      <view class="banner__inner">
+        <view class="banner__title">{{banner.title}}</view>
+        <view class="banner__sub">{{banner.subtitle}}</view>
+        <view class="banner__actions">
+          <view class="banner__btn banner__btn--solid" catchtap="onTapBannerPrimary">{{banner.primary.text}}</view>
+          <view class="banner__btn" catchtap="onTapBannerSecondary">{{banner.secondary.text}}</view>
+        </view>
+      </view>
+      <view class="banner__deco banner__deco--1"></view>
+      <view class="banner__deco banner__deco--2"></view>
+    </view>
+
+    <!-- 知识精选：2 条，均来自已审核内容 -->
+    <view class="section-head">
+      <text class="section-title">知识精选</text>
+      <text class="section-sub" bindtap="goKnowledgeList">全部知识 ›</text>
+    </view>
+
+    <block wx:if="{{!knowledgeEmpty}}">
+      <view
+        class="kcard"
+        wx:for="{{knowledge}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onTapKnowledge"
+        hover-class="kcard--hover"
+        hover-stay-time="80"
+      >
+        <view class="kcard__meta">
+          <text class="kcard__cat">{{item.category_text}}</text>
+          <text class="kcard__date">{{item.date_text}}</text>
+        </view>
+        <view class="kcard__title">{{item.title}}</view>
+        <view class="kcard__summary">{{item.summary}}</view>
+        <view class="kcard__foot">
+          <text class="kcard__source">来源 · {{item.source}}</text>
+          <text class="badge {{item.review_ok ? 'badge--ok' : 'badge--pending'}}">{{item.review_status_text}}</text>
+        </view>
+      </view>
+    </block>
+
+    <state-view
+      wx:else
+      compact
+      type="empty"
+      title="知识还在整理中"
+      desc="内容通过审核后会出现在这里"
+    />
+
+    <!-- 症状词入口：只做科普检索，不做诊断 -->
+    <view class="section-head">
+      <text class="section-title">查症状词</text>
+      <text class="section-sub">只做科普，不诊断</text>
+    </view>
+
+    <view class="chips">
+      <view
+        class="chip"
+        wx:for="{{symptoms}}"
+        wx:key="keyword"
+        data-kw="{{item.keyword}}"
+        bindtap="onTapSymptom"
+        hover-class="chip--hover"
+      >
+        {{item.keyword}}
+      </view>
+    </view>
+    <view class="chips__note">内容为常识科普与就医提示，不构成诊断或用药建议。</view>
+
+    <!-- 场景选茶：4 个场景标签 -->
+    <view class="section-head">
+      <text class="section-title">按场景选茶</text>
+      <text class="section-sub" bindtap="goTeaList">全部 ›</text>
+    </view>
+
+    <view class="scenes">
+      <view
+        class="scene"
+        wx:for="{{scenes}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        data-label="{{item.label}}"
+        bindtap="onTapScene"
+        hover-class="scene--hover"
+      >
+        <view class="scene__label">{{item.label}}</view>
+        <view class="scene__desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <!-- 推荐茶包：2 个商品 -->
+    <view class="section-head">
+      <text class="section-title">推荐茶包</text>
+      <text class="section-sub">按口味与库存推荐</text>
+    </view>
+
+    <block wx:if="{{!productsEmpty}}">
+      <view class="products">
+        <view class="products__item" wx:for="{{products}}" wx:key="product_id">
+          <product-card product="{{item}}" bind:select="onTapProduct" />
+        </view>
+      </view>
+    </block>
+
+    <state-view
+      wx:else
+      compact
+      type="empty"
+      title="暂时没有在售茶包"
+      desc="补货后会在这里更新"
+    />
+
+    <!-- 免责声明：全站统一文案，来自 utils/constants -->
+    <view class="disclaimer">{{disclaimer}}</view>
+
+    <view class="footer-space"></view>
+  </block>
+</view>

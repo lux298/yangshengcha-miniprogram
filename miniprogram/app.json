@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/knowledge/index",
+    "pages/tea/index",
+    "pages/shop/index",
+    "pages/mine/index",
+    "pages/knowledge/detail",
+    "pages/search/index",
+    "pages/symptom/index",
+    "pages/product/detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F7F4EE",
+    "navigationBarTitleText": "养生茶",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F4EE"
+  },
+  "tabBar": {
+    "color": "#8A8577",
+    "selectedColor": "#3F6B4F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/knowledge/index",
+        "text": "知识"
+      },
+      {
+        "pagePath": "pages/tea/index",
+        "text": "选茶"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,79 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <state-view
+    wx:elif="{{notFound}}"
+    type="empty"
+    title="商品不存在或已下架"
+    desc="看看首页的其它茶包"
+    action-text="回到首页"
+    bind:action="onBackHome"
+  />
+
+  <block wx:else>
+    <!-- 封面：纯色占位，接入设计稿后替换为 image -->
+    <view class="cover cover--{{product.cover_tone}}">
+      <text class="cover__text">{{product.cover_text}}</text>
+      <view class="cover__flag">{{mockPrefix}}商品</view>
+    </view>
+
+    <view class="main">
+      <view class="name">{{product.name}}</view>
+
+      <view class="price-row">
+        <view class="price">
+          <text class="price__symbol">¥</text>
+          <text class="price__num">{{priceText}}</text>
+        </view>
+        <text class="stock {{buyable ? '' : 'stock--out'}}">{{stockText}}</text>
+      </view>
+
+      <view class="tags">
+        <text class="tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <!-- SKU 切换 -->
+      <view class="sku-title">规格</view>
+      <view class="skus">
+        <view
+          class="sku {{activeSkuId === item.sku_id ? 'sku--on' : ''}} {{item.disabled ? 'sku--off' : ''}}"
+          wx:for="{{skus}}"
+          wx:key="sku_id"
+          data-id="{{item.sku_id}}"
+          bindtap="onTapSku"
+        >
+          <view class="sku__specs">{{item.specs}}</view>
+          <view class="sku__meta">¥{{item.price_text}} · {{item.status_text}}</view>
+        </view>
+      </view>
+
+      <!-- 配方与原料 -->
+      <view class="info">
+        <view class="info__row">
+          <text class="info__k">关联配方</text>
+          <text class="info__v">{{product.recipe_name || '待补充'}}</text>
+        </view>
+        <view class="info__row">
+          <text class="info__k">原料</text>
+          <text class="info__v">{{ingredientsText}}</text>
+        </view>
+        <view class="info__row">
+          <text class="info__k">配方 ID</text>
+          <text class="info__v">{{product.recipe_id}}</text>
+        </view>
+      </view>
+
+      <view class="notice">
+        冲泡方式、禁忌与适用场景请看关联配方页；孕期、哺乳期或正在服药者，饮用前请咨询医生。
+      </view>
+    </view>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+
+    <!-- 底部操作条 -->
+    <view class="footer">
+      <view class="footer__btn {{buyable ? '' : 'footer__btn--off'}}" bindtap="onBuy">{{buyText}}</view>
+    </view>
+  </block>
+</view>

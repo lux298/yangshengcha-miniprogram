@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#F7F4EE",
+  "usingComponents": {
+    "state-view": "/components/state-view/index",
+    "product-card": "/components/product-card/index"
+  }
+}

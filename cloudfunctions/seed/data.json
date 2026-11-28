@@ -1,0 +1,621 @@
+{
+  "knowledge": [
+    {
+      "_id": "K001",
+      "id": "K001",
+      "category": "tea",
+      "title": "六大茶类怎么分？记颜色就够了",
+      "summary": "按加工方式与发酵程度分成绿、白、黄、青、红、黑六类。",
+      "content": "六大茶类的划分依据是加工工艺，尤其是发酵（氧化）程度，而不是茶树品种。\n\n绿茶不发酵，杀青后保留较多鲜爽感；白茶轻微发酵，工艺最简单；黄茶多一道闷黄；青茶（乌龙）做青半发酵，香气层次最多；红茶全发酵，口感醇和；黑茶后发酵，常压制成砖或饼。\n\n对刚开始喝茶的人来说，先按\"想喝清爽的还是醇厚的\"来选，比记六大类名字更实用。",
+      "source": "公开课《茶文化与茶健康》课程整理",
+      "reviewer": "团队内容审核 · 林",
+      "review_status": "published",
+      "published_at": "2026-11-20T10:00:00+08:00",
+      "tags": [
+        "茶类",
+        "入门"
+      ],
+      "related_recipe_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K002",
+      "id": "K002",
+      "category": "tea",
+      "title": "绿茶为什么常用 80℃ 的水？",
+      "summary": "水温过高会把鲜爽感泡成闷苦味，不是\"越烫越出味\"。",
+      "content": "绿茶经过杀青，保留了大量氨基酸与儿茶素。沸水冲下去，儿茶素溶出过快，苦味会盖住鲜甜，叶片也容易闷熟发黄。\n\n常见做法是 80℃ 左右、冲泡 1—2 分钟。没有温控壶时，把水烧开静置 3—5 分钟，大约就是这个区间。乌龙、黑茶、普洱则相反，需要接近沸水才好出香。",
+      "source": "《中国茶经》相关章节整理",
+      "reviewer": "团队内容审核 · 林",
+      "review_status": "published",
+      "published_at": "2026-11-19T09:30:00+08:00",
+      "tags": [
+        "茶类",
+        "冲泡"
+      ],
+      "related_recipe_ids": [
+        "R003"
+      ],
+      "related_product_ids": [
+        "P003"
+      ]
+    },
+    {
+      "_id": "K003",
+      "id": "K003",
+      "category": "recipe",
+      "title": "办公室续杯：陈皮普洱怎么配",
+      "summary": "一小瓣陈皮配 5g 熟普，保温杯也能稳定出味。",
+      "content": "陈皮负责香气，熟普负责厚度。比例上，5g 熟普配 1—2g 陈皮比较稳，陈皮放多了会发苦、盖住茶味。\n\n办公室场景推荐用 300ml 左右的杯子，水温 95℃ 以上，第一泡 30 秒出汤，之后每泡递增 10 秒，通常可以续 4—5 泡。陈皮选三年以上的，香气更沉。",
+      "source": "团队配方整理（经内容审核）",
+      "reviewer": "团队内容审核 · 周",
+      "review_status": "published",
+      "published_at": "2026-11-18T15:00:00+08:00",
+      "tags": [
+        "配方",
+        "办公室"
+      ],
+      "related_recipe_ids": [
+        "R002"
+      ],
+      "related_product_ids": [
+        "P002"
+      ]
+    },
+    {
+      "_id": "K004",
+      "id": "K004",
+      "category": "scene",
+      "title": "熬夜之后，喝什么比较合适",
+      "summary": "优先补水与温和的口感，不建议靠浓茶硬撑。",
+      "content": "熬夜后身体最需要的是水和休息。这时候喝浓茶、浓咖啡，只是把困意往后推，容易带来心慌、夜里更难入睡。\n\n如果只是想喝点有味道的，选低咖啡因、口感温和的：菊花、枸杞、焙火轻的乌龙，或者不含茶叶的花草拼配。别空腹喝，也别用茶代替睡眠。",
+      "source": "团队整理（参考公开营养科普资料）",
+      "reviewer": "团队内容审核 · 周",
+      "review_status": "published",
+      "published_at": "2026-11-17T20:10:00+08:00",
+      "tags": [
+        "场景",
+        "熬夜"
+      ],
+      "related_recipe_ids": [
+        "R001",
+        "R004"
+      ],
+      "related_product_ids": [
+        "P001",
+        "P004"
+      ]
+    },
+    {
+      "_id": "K005",
+      "id": "K005",
+      "category": "myth",
+      "title": "\"喝茶刮油减肥\"是真的吗",
+      "summary": "茶不是减脂手段，它替代含糖饮料才有意义。",
+      "content": "经常听到\"饭后一杯茶刮油\"。从成分上看，茶多酚、咖啡因对代谢有一些影响，但幅度很小，远达不到\"喝了就瘦\"的程度。\n\n真正有用的部分是：把奶茶、可乐换成无糖茶，一天下来少摄入的糖和热量很可观。所以它更接近\"更好的替代选择\"，而不是\"减肥产品\"。",
+      "source": "团队整理（参考公开营养学科普）",
+      "reviewer": "团队内容审核 · 林",
+      "review_status": "published",
+      "published_at": "2026-11-16T11:20:00+08:00",
+      "tags": [
+        "误区",
+        "减脂"
+      ],
+      "related_recipe_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K006",
+      "id": "K006",
+      "category": "myth",
+      "title": "空腹能不能喝茶",
+      "summary": "胃比较敏感的人，空腹喝浓茶容易不舒服。",
+      "content": "空腹时胃里没有食物缓冲，浓茶里的茶多酚和咖啡因刺激更明显，部分人会心慌、手抖、胃部不适。\n\n如果本身胃容易反酸，建议吃点东西再喝，或者把茶泡淡一些。出现持续不适请就医，不要自行判断。",
+      "source": "团队整理（参考公开消化科科普）",
+      "reviewer": "团队内容审核 · 周",
+      "review_status": "published",
+      "published_at": "2026-11-15T09:00:00+08:00",
+      "tags": [
+        "误区",
+        "饮用习惯"
+      ],
+      "related_recipe_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K007",
+      "id": "K007",
+      "category": "recipe",
+      "title": "桂花乌龙的三种拼配比例（待审核样例）",
+      "summary": "这条故意保留为待审核状态，用于演示\"未审核不展示\"。",
+      "content": "草稿内容：待补充来源与审核意见后发布。",
+      "source": "团队草稿",
+      "reviewer": "",
+      "review_status": "pending",
+      "published_at": "",
+      "tags": [
+        "配方",
+        "待审核"
+      ],
+      "related_recipe_ids": [
+        "R003"
+      ],
+      "related_product_ids": []
+    }
+  ],
+  "recipes": [
+    {
+      "_id": "R001",
+      "recipe_id": "R001",
+      "name": "百合茯苓茶",
+      "ingredients": [
+        {
+          "name": "干百合",
+          "amount": "5g"
+        },
+        {
+          "name": "茯苓片",
+          "amount": "5g"
+        },
+        {
+          "name": "红枣片",
+          "amount": "2 片"
+        }
+      ],
+      "servings": 1,
+      "water_ml": 350,
+      "water_temp_c": 95,
+      "brew_minutes": 8,
+      "taste": "甘甜",
+      "scene": "睡前",
+      "tips": "不含茶叶，晚间也可饮用。孕期、哺乳期或正在服药者，饮用前请先咨询医生。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P001"
+      ]
+    },
+    {
+      "_id": "R002",
+      "recipe_id": "R002",
+      "name": "陈皮普洱",
+      "ingredients": [
+        {
+          "name": "熟普洱",
+          "amount": "5g"
+        },
+        {
+          "name": "陈皮",
+          "amount": "1.5g"
+        }
+      ],
+      "servings": 1,
+      "water_ml": 300,
+      "water_temp_c": 100,
+      "brew_minutes": 1,
+      "taste": "醇厚",
+      "scene": "饭后",
+      "tips": "含咖啡因，睡前 4 小时不建议饮用。胃部敏感者请勿空腹饮用。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P002"
+      ]
+    },
+    {
+      "_id": "R003",
+      "recipe_id": "R003",
+      "name": "桂花乌龙",
+      "ingredients": [
+        {
+          "name": "乌龙茶",
+          "amount": "5g"
+        },
+        {
+          "name": "干桂花",
+          "amount": "0.5g"
+        }
+      ],
+      "servings": 1,
+      "water_ml": 300,
+      "water_temp_c": 95,
+      "brew_minutes": 2,
+      "taste": "清香",
+      "scene": "办公室",
+      "tips": "含咖啡因，下午晚些时候饮用可能影响入睡。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P003"
+      ]
+    },
+    {
+      "_id": "R004",
+      "recipe_id": "R004",
+      "name": "玫瑰红枣茶",
+      "ingredients": [
+        {
+          "name": "干玫瑰花",
+          "amount": "3 朵"
+        },
+        {
+          "name": "红枣片",
+          "amount": "3 片"
+        },
+        {
+          "name": "枸杞",
+          "amount": "5g"
+        }
+      ],
+      "servings": 1,
+      "water_ml": 350,
+      "water_temp_c": 90,
+      "brew_minutes": 5,
+      "taste": "甘甜",
+      "scene": "下午茶",
+      "tips": "不含茶叶。孕期请先咨询医生后再决定是否饮用。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P004"
+      ]
+    },
+    {
+      "_id": "R005",
+      "recipe_id": "R005",
+      "name": "桂花酸梅汤",
+      "ingredients": [
+        {
+          "name": "乌梅",
+          "amount": "10g"
+        },
+        {
+          "name": "山楂片",
+          "amount": "5g"
+        },
+        {
+          "name": "干桂花",
+          "amount": "0.5g"
+        },
+        {
+          "name": "冰糖",
+          "amount": "10g"
+        }
+      ],
+      "servings": 2,
+      "water_ml": 800,
+      "water_temp_c": 100,
+      "brew_minutes": 20,
+      "taste": "酸甜",
+      "scene": "夏日",
+      "tips": "含糖，控糖人群请减量或不加冰糖。胃酸过多者建议稀释后饮用。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P005"
+      ]
+    },
+    {
+      "_id": "R006",
+      "recipe_id": "R006",
+      "name": "姜枣暖饮",
+      "ingredients": [
+        {
+          "name": "生姜片",
+          "amount": "3 片"
+        },
+        {
+          "name": "红枣片",
+          "amount": "3 片"
+        },
+        {
+          "name": "红糖",
+          "amount": "8g"
+        }
+      ],
+      "servings": 1,
+      "water_ml": 400,
+      "water_temp_c": 100,
+      "brew_minutes": 10,
+      "taste": "辛甜",
+      "scene": "换季",
+      "tips": "含糖；辛辣刺激，胃部不适或口腔溃疡期间不建议饮用。",
+      "source": "团队配方整理（经内容审核）",
+      "review_status": "published",
+      "linked_product_ids": [
+        "P006"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "_id": "P001",
+      "product_id": "P001",
+      "recipe_id": "R001",
+      "name": "百合茯苓茶包",
+      "images": [],
+      "ingredients": [
+        "干百合",
+        "茯苓片",
+        "红枣片"
+      ],
+      "tags": [
+        "无茶叶",
+        "甘甜",
+        "睡前"
+      ],
+      "status": "on_sale",
+      "cover_text": "百",
+      "cover_tone": "green",
+      "skus": [
+        {
+          "sku_id": "S001",
+          "specs": "10 包/盒",
+          "price_cents": 2990,
+          "stock": 42,
+          "status": "on_sale"
+        }
+      ]
+    },
+    {
+      "_id": "P002",
+      "product_id": "P002",
+      "recipe_id": "R002",
+      "name": "陈皮普洱茶包",
+      "images": [],
+      "ingredients": [
+        "熟普洱",
+        "陈皮"
+      ],
+      "tags": [
+        "含茶叶",
+        "醇厚",
+        "饭后"
+      ],
+      "status": "on_sale",
+      "cover_text": "陈",
+      "cover_tone": "brown",
+      "skus": [
+        {
+          "sku_id": "S002",
+          "specs": "12 包/盒",
+          "price_cents": 3580,
+          "stock": 0,
+          "status": "on_sale"
+        }
+      ]
+    },
+    {
+      "_id": "P003",
+      "product_id": "P003",
+      "recipe_id": "R003",
+      "name": "桂花乌龙茶包",
+      "images": [],
+      "ingredients": [
+        "乌龙茶",
+        "干桂花"
+      ],
+      "tags": [
+        "含茶叶",
+        "清香",
+        "办公室"
+      ],
+      "status": "on_sale",
+      "cover_text": "桂",
+      "cover_tone": "gold",
+      "skus": [
+        {
+          "sku_id": "S003",
+          "specs": "8 包/罐",
+          "price_cents": 4200,
+          "stock": 18,
+          "status": "on_sale"
+        }
+      ]
+    },
+    {
+      "_id": "P004",
+      "product_id": "P004",
+      "recipe_id": "R004",
+      "name": "玫瑰红枣茶包",
+      "images": [],
+      "ingredients": [
+        "干玫瑰花",
+        "红枣片",
+        "枸杞"
+      ],
+      "tags": [
+        "无茶叶",
+        "甘甜",
+        "下午茶"
+      ],
+      "status": "on_sale",
+      "cover_text": "玫",
+      "cover_tone": "rose",
+      "skus": [
+        {
+          "sku_id": "S004",
+          "specs": "10 包/盒",
+          "price_cents": 2680,
+          "stock": 25,
+          "status": "on_sale"
+        },
+        {
+          "sku_id": "S005",
+          "specs": "20 包/礼盒",
+          "price_cents": 4680,
+          "stock": 0,
+          "status": "off_shelf"
+        }
+      ]
+    },
+    {
+      "_id": "P005",
+      "product_id": "P005",
+      "recipe_id": "R005",
+      "name": "桂花酸梅汤原料包",
+      "images": [],
+      "ingredients": [
+        "乌梅",
+        "山楂片",
+        "干桂花",
+        "冰糖"
+      ],
+      "tags": [
+        "无茶叶",
+        "酸甜",
+        "夏日"
+      ],
+      "status": "on_sale",
+      "cover_text": "酸",
+      "cover_tone": "plum",
+      "skus": [
+        {
+          "sku_id": "S006",
+          "specs": "6 包/袋",
+          "price_cents": 1980,
+          "stock": 60,
+          "status": "on_sale"
+        }
+      ]
+    },
+    {
+      "_id": "P006",
+      "product_id": "P006",
+      "recipe_id": "R006",
+      "name": "姜枣暖饮包",
+      "images": [],
+      "ingredients": [
+        "生姜片",
+        "红枣片",
+        "红糖"
+      ],
+      "tags": [
+        "无茶叶",
+        "辛甜",
+        "换季"
+      ],
+      "status": "on_sale",
+      "cover_text": "姜",
+      "cover_tone": "amber",
+      "skus": [
+        {
+          "sku_id": "S007",
+          "specs": "10 包/盒",
+          "price_cents": 2880,
+          "stock": 3,
+          "status": "on_sale"
+        }
+      ]
+    }
+  ],
+  "symptoms": [
+    {
+      "_id": "SYM01",
+      "keyword": "上火",
+      "aliases": [
+        "热气",
+        "上火气"
+      ],
+      "brief": "日常口语里的说法，不是医学诊断名词。",
+      "plain": "“上火”是民间对身体出现口腔溃疡、咽喉干痛、长痘、便秘等情况的一个笼统说法。这些表现背后的原因各不相同，可能是熬夜、饮水少、饮食辛辣，也可能是感染或其他疾病。",
+      "care": "可以先做的：保证饮水、早点睡、减少辛辣与酒精。不要自己长期吃清热类中成药。",
+      "see_doctor": "如果发热超过 38.5℃、溃疡两周不愈、咽痛影响吞咽，请及时就医。",
+      "related_knowledge_ids": [
+        "K004",
+        "K006"
+      ],
+      "related_recipe_ids": [
+        "R005"
+      ]
+    },
+    {
+      "_id": "SYM02",
+      "keyword": "湿气重",
+      "aliases": [
+        "湿气",
+        "祛湿"
+      ],
+      "brief": "同样是民间说法，没有统一的判定标准。",
+      "plain": "“湿气重”常被用来形容身体沉重、容易困倦、大便黏、舌苔厚等感受。这些感受可能与作息、饮食结构、运动量有关，也可能与其他健康状况有关，不能仅凭感觉判断。",
+      "care": "可以先做的：规律作息、减少高糖高油饮食、每周有氧运动 3 次以上。",
+      "see_doctor": "如果长期乏力、水肿、体重异常变化，建议到正规医院做基础检查。",
+      "related_knowledge_ids": [
+        "K005"
+      ],
+      "related_recipe_ids": [
+        "R002",
+        "R006"
+      ]
+    },
+    {
+      "_id": "SYM03",
+      "keyword": "睡不好",
+      "aliases": [
+        "失眠",
+        "入睡困难",
+        "熬夜"
+      ],
+      "brief": "偶尔睡不好很常见，持续两周以上需要重视。",
+      "plain": "入睡慢、夜醒、早醒都属于睡眠问题。常见诱因包括咖啡因摄入过晚、睡前使用手机、作息不固定、压力大。含咖啡因的茶（绿茶、乌龙、普洱）在下午之后饮用，对部分人会影响入睡。",
+      "care": "可以先做的：下午 2 点后改喝不含茶叶的饮品，睡前一小时放下手机，固定起床时间。",
+      "see_doctor": "如果每周有 3 天以上睡不好并持续两周以上，或已经影响白天工作，建议就诊。",
+      "related_knowledge_ids": [
+        "K004"
+      ],
+      "related_recipe_ids": [
+        "R001"
+      ]
+    },
+    {
+      "_id": "SYM04",
+      "keyword": "吃撑了",
+      "aliases": [
+        "胃胀",
+        "积食",
+        "不消化"
+      ],
+      "brief": "饭后饱胀感，多数与进食量和速度有关。",
+      "plain": "吃得太快、太多，或一次摄入大量油腻食物，容易出现上腹饱胀。偶尔一次通常几小时内会缓解，走动、顺时针轻揉腹部可能有帮助。",
+      "care": "可以先做的：下一餐减量、细嚼慢咽、饭后散步 15 分钟。不要立刻躺下。",
+      "see_doctor": "如果腹痛剧烈、反复呕吐、超过 24 小时不缓解，请及时就医。",
+      "related_knowledge_ids": [
+        "K006"
+      ],
+      "related_recipe_ids": [
+        "R002",
+        "R005"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "_id": "office",
+      "key": "office",
+      "label": "办公室",
+      "desc": "能续杯、不挑器具",
+      "order": 1
+    },
+    {
+      "_id": "after_meal",
+      "key": "after_meal",
+      "label": "饭后一杯",
+      "desc": "醇厚解腻，含茶叶",
+      "order": 2
+    },
+    {
+      "_id": "late_night",
+      "key": "late_night",
+      "label": "熬夜后",
+      "desc": "低咖啡因，口感温和",
+      "order": 3
+    },
+    {
+      "_id": "season",
+      "key": "season",
+      "label": "换季",
+      "desc": "温热甜润，暖手暖胃",
+      "order": 4
+    }
+  ]
+}
