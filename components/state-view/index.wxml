@@ -1,0 +1,23 @@
+<view class="state {{compact ? 'state--compact' : ''}}">
+  <!-- 加载态：用三个呼吸点，不用花哨动画，弱网下也不掉帧 -->
+  <view wx:if="{{type === 'loading'}}" class="state__dots">
+    <view class="dot dot--1"></view>
+    <view class="dot dot--2"></view>
+    <view class="dot dot--3"></view>
+  </view>
+
+  <!-- 断网态：一条断开的线 -->
+  <view wx:elif="{{type === 'offline'}}" class="state__icon state__icon--offline">
+    <view class="line line--break"></view>
+  </view>
+
+  <!-- 空态：空杯子 -->
+  <view wx:else class="state__icon state__icon--cup">
+    <view class="cup"></view>
+  </view>
+
+  <view class="state__title">{{title || defaultTitle}}</view>
+  <view class="state__desc">{{desc || defaultDesc}}</view>
+
+  <view wx:if="{{actionText}}" class="state__action" bindtap="onAction">{{actionText}}</view>
+</view>

@@ -1,0 +1,57 @@
+<view class="page">
+  <!-- 分类筛选 -->
+  <scroll-view class="cats" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="cat {{activeCat === item.key ? 'cat--on' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTapCat"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <state-view
+    wx:elif="{{error}}"
+    type="error"
+    action-text="重新加载"
+    bind:action="onRetry"
+  />
+
+  <block wx:else>
+    <view class="list" wx:if="{{list.length}}">
+      <view
+        class="item"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onTapItem"
+        hover-class="item--hover"
+      >
+        <view class="item__top">
+          <text class="item__cat">{{item.category_text}}</text>
+          <text class="badge badge--ok">{{item.review_status_text}}</text>
+        </view>
+        <view class="item__title">{{item.title}}</view>
+        <view class="item__summary">{{item.summary}}</view>
+        <view class="item__foot">
+          <text class="item__source">来源 · {{item.source}}</text>
+          <text class="item__date">{{item.date_text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <state-view
+      wx:else
+      type="empty"
+      title="这个分类下还没有内容"
+      desc="换个分类看看，或下拉刷新"
+    />
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+  <view class="space"></view>
+</view>

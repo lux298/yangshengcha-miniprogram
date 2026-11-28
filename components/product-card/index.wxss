@@ -1,0 +1,151 @@
+.pcard {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  border: 1rpx solid #f0ece2;
+}
+
+.pcard--hover {
+  opacity: 0.86;
+}
+
+/* 封面：纯色 + 首字，零图片依赖 */
+.pcard__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200rpx;
+}
+
+.pcard__cover--green {
+  background: linear-gradient(140deg, #dfe9dc, #c3d5c1);
+}
+.pcard__cover--brown {
+  background: linear-gradient(140deg, #e6dccb, #cbb99c);
+}
+.pcard__cover--gold {
+  background: linear-gradient(140deg, #f3e7c9, #e0cb9d);
+}
+.pcard__cover--rose {
+  background: linear-gradient(140deg, #f2e0de, #dfc0bd);
+}
+.pcard__cover--plum {
+  background: linear-gradient(140deg, #e8dfe6, #cdbccc);
+}
+.pcard__cover--amber {
+  background: linear-gradient(140deg, #f4e4cd, #e3c49d);
+}
+
+.pcard__cover-text {
+  font-size: 64rpx;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 4rpx;
+}
+
+.pcard__cover-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(35, 42, 36, 0.42);
+}
+
+.pcard__body {
+  padding: 20rpx;
+}
+
+.pcard__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #232a24;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+}
+
+.pcard__tag {
+  margin-right: 8rpx;
+  margin-bottom: 6rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: #f4f1e9;
+  color: #7d7a6c;
+  font-size: 20rpx;
+  line-height: 1.8;
+}
+
+.pcard__recipe {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8577;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.pcard__price {
+  display: flex;
+  align-items: baseline;
+  color: #8c3b2e;
+}
+
+.pcard__price-symbol {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.pcard__price-num {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: -0.5rpx;
+}
+
+.pcard__stock {
+  font-size: 22rpx;
+  color: #8a8577;
+}
+
+.pcard__stock--out {
+  color: #b4763a;
+}
+
+/* 横向形态（商城列表用） */
+.pcard--row {
+  display: flex;
+  align-items: stretch;
+}
+
+.pcard--row .pcard__cover {
+  width: 200rpx;
+  height: auto;
+  min-height: 200rpx;
+  flex-shrink: 0;
+}
+
+.pcard--row .pcard__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

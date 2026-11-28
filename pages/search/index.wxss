@@ -1,0 +1,168 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+}
+
+.bar__box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border-radius: 38rpx;
+  background: #fff;
+  border: 1rpx solid #eae5d8;
+}
+
+.bar__icon {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 14rpx;
+  border: 3rpx solid #9aa294;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bar__icon::after {
+  content: '';
+  position: absolute;
+  right: -9rpx;
+  bottom: -7rpx;
+  width: 12rpx;
+  height: 3rpx;
+  background: #9aa294;
+  transform: rotate(45deg);
+}
+
+.bar__input {
+  flex: 1;
+  font-size: 27rpx;
+  color: #232a24;
+}
+
+.bar__ph {
+  color: #a9a696;
+}
+
+.bar__clear {
+  font-size: 22rpx;
+  color: #9aa294;
+  padding-left: 12rpx;
+}
+
+.bar__btn {
+  margin-left: 20rpx;
+  font-size: 27rpx;
+  color: #3f6b4f;
+}
+
+.hint-title {
+  margin: 20rpx 32rpx 16rpx;
+  font-size: 24rpx;
+  color: #8a8577;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 32rpx;
+}
+
+.hint {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 28rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 32rpx;
+  background: #fff;
+  border: 1rpx solid #e6e1d4;
+  font-size: 25rpx;
+  color: #4a5148;
+}
+
+.tip {
+  margin: 8rpx 32rpx;
+  font-size: 22rpx;
+  color: #a09b8a;
+  line-height: 1.7;
+}
+
+.count {
+  margin: 4rpx 32rpx 12rpx;
+  font-size: 22rpx;
+  color: #a09b8a;
+}
+
+.group-title {
+  margin: 28rpx 32rpx 14rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #4a5148;
+  letter-spacing: 1rpx;
+}
+
+.row {
+  margin: 0 32rpx 14rpx;
+  padding: 24rpx 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #f0ece2;
+}
+
+.row__title {
+  font-size: 28rpx;
+  color: #232a24;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.row__sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8577;
+}
+
+.srow {
+  margin: 0 32rpx 14rpx;
+  padding: 24rpx 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx dashed #d9d2be;
+}
+
+.srow__kw {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #33503c;
+}
+
+.srow__brief {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8a8577;
+}
+
+.prow {
+  margin: 0 32rpx 14rpx;
+}
+
+.disclaimer {
+  margin: 28rpx 32rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f6efe0;
+  color: #7a6a4a;
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+.space {
+  height: 20rpx;
+}

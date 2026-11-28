@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "搜索",
+  "usingComponents": {
+    "state-view": "/components/state-view/index",
+    "product-card": "/components/product-card/index"
+  }
+}

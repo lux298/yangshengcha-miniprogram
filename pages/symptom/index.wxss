@@ -1,0 +1,139 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.safe {
+  margin: 24rpx 32rpx 0;
+  padding: 24rpx 28rpx;
+  border-radius: 16rpx;
+  background: #eef3e9;
+  border-left: 6rpx solid #3f6b4f;
+}
+
+.safe__title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #33503c;
+}
+
+.safe__text {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #5c6b5a;
+  line-height: 1.7;
+}
+
+.title-row {
+  padding: 36rpx 32rpx 8rpx;
+}
+
+.title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 600;
+  color: #1f2621;
+  letter-spacing: 2rpx;
+}
+
+.title__brief {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8a8577;
+  line-height: 1.6;
+}
+
+.block {
+  margin: 24rpx 32rpx 0;
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  border: 1rpx solid #f0ece2;
+}
+
+.block__label {
+  font-size: 24rpx;
+  color: #4d7a5c;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.block__text {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #2f3730;
+}
+
+.doctor {
+  margin: 24rpx 32rpx 0;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  background: #fbf0e6;
+  border: 1rpx solid #eeddc7;
+}
+
+.doctor__label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #9a5f26;
+  letter-spacing: 1rpx;
+}
+
+.doctor__text {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #6b4a25;
+}
+
+.rel-title {
+  margin: 40rpx 32rpx 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4a5148;
+}
+
+.rel {
+  margin: 0 32rpx 14rpx;
+  padding: 26rpx 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #f0ece2;
+}
+
+.rel__title {
+  font-size: 28rpx;
+  color: #232a24;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.rel__sum {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #8a8577;
+  line-height: 1.6;
+}
+
+.disclaimer {
+  margin: 32rpx 32rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f6efe0;
+  color: #7a6a4a;
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+.foot-note {
+  margin: 14rpx 32rpx 0;
+  font-size: 21rpx;
+  color: #a9a696;
+  line-height: 1.7;
+}
+
+.space {
+  height: 20rpx;
+}

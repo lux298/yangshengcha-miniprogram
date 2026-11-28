@@ -1,0 +1,99 @@
+<view class="page">
+  <!-- 搜索框 -->
+  <view class="bar">
+    <view class="bar__box">
+      <view class="bar__icon"></view>
+      <input
+        class="bar__input"
+        value="{{keyword}}"
+        placeholder="搜知识、配方、茶包"
+        placeholder-class="bar__ph"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+      />
+      <text wx:if="{{keyword}}" class="bar__clear" bindtap="onClear">清空</text>
+    </view>
+    <text class="bar__btn" bindtap="onConfirm">搜索</text>
+  </view>
+
+  <!-- 未搜索：给引导 -->
+  <block wx:if="{{!searched}}">
+    <view class="hint-title">可以先从这些词看看</view>
+    <view class="hints">
+      <view class="hint" wx:for="{{hints}}" wx:key="*this" data-kw="{{item}}" bindtap="onTapHint">
+        {{item}}
+      </view>
+    </view>
+    <view class="tip">也可以搜茶名，比如「乌龙」「普洱」「百合」。</view>
+  </block>
+
+  <state-view wx:elif="{{loading}}" type="loading" />
+
+  <block wx:else>
+    <view wx:if="{{total === 0}}">
+      <state-view
+        type="empty"
+        title="没有找到「{{keyword}}」"
+        desc="换个词试试，或看看首页的知识精选"
+      />
+    </view>
+
+    <block wx:else>
+      <view class="count">共 {{total}} 条结果</view>
+
+      <!-- 症状词：放在最前，并且明确标注只做科普 -->
+      <block wx:if="{{result.symptoms.length}}">
+        <view class="group-title">症状词 · 仅科普</view>
+        <view
+          class="srow"
+          wx:for="{{result.symptoms}}"
+          wx:key="keyword"
+          data-kw="{{item.keyword}}"
+          bindtap="onTapSymptom"
+        >
+          <view class="srow__kw">{{item.keyword}}</view>
+          <view class="srow__brief">{{item.brief}}</view>
+        </view>
+      </block>
+
+      <block wx:if="{{result.knowledge.length}}">
+        <view class="group-title">知识</view>
+        <view
+          class="row"
+          wx:for="{{result.knowledge}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onTapKnowledge"
+        >
+          <view class="row__title">{{item.title}}</view>
+          <view class="row__sub">{{item.category_text}} · {{item.source}}</view>
+        </view>
+      </block>
+
+      <block wx:if="{{result.recipes.length}}">
+        <view class="group-title">配方</view>
+        <view
+          class="row"
+          wx:for="{{result.recipes}}"
+          wx:key="recipe_id"
+          data-name="{{item.name}}"
+          bindtap="onTapRecipe"
+        >
+          <view class="row__title">{{item.name}}</view>
+          <view class="row__sub">{{item.taste}} · {{item.scene}}</view>
+        </view>
+      </block>
+
+      <block wx:if="{{result.products.length}}">
+        <view class="group-title">茶包</view>
+        <view class="prow" wx:for="{{result.products}}" wx:key="product_id">
+          <product-card product="{{item}}" layout="row" bind:select="onTapProduct" />
+        </view>
+      </block>
+    </block>
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+  <view class="space"></view>
+</view>

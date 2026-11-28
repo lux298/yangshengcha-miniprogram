@@ -1,0 +1,75 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <state-view
+    wx:elif="{{notFound}}"
+    type="empty"
+    title="这条内容看不到"
+    desc="可能已下架或还在审核中"
+    action-text="回到首页"
+    bind:action="onBackHome"
+  />
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__meta">
+        <text class="head__cat">{{categoryText}}</text>
+        <text class="badge badge--ok">{{statusText}}</text>
+      </view>
+      <view class="head__title">{{detail.title}}</view>
+      <view class="head__summary">{{detail.summary}}</view>
+    </view>
+
+    <view class="body">
+      <view class="para" wx:for="{{paragraphs}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 溯源信息：来源 / 审核人 / 更新时间，集中一块，便于核查 -->
+    <view class="trace">
+      <view class="trace__row">
+        <text class="trace__k">来源</text>
+        <text class="trace__v">{{sourceText}}</text>
+      </view>
+      <view class="trace__row">
+        <text class="trace__k">审核</text>
+        <text class="trace__v">{{reviewerText}}</text>
+      </view>
+      <view class="trace__row">
+        <text class="trace__k">更新时间</text>
+        <text class="trace__v">{{dateText}}</text>
+      </view>
+    </view>
+
+    <!-- 关联内容 -->
+    <block wx:if="{{relatedRecipes.length}}">
+      <view class="rel-title">相关配方</view>
+      <view
+        class="rel"
+        wx:for="{{relatedRecipes}}"
+        wx:key="recipe_id"
+        data-name="{{item.name}}"
+        bindtap="onTapRecipe"
+      >
+        <view class="rel__name">{{item.name}}</view>
+        <view class="rel__desc">{{item.taste}} · {{item.scene}}</view>
+      </view>
+    </block>
+
+    <block wx:if="{{relatedProducts.length}}">
+      <view class="rel-title">相关茶包</view>
+      <view
+        class="rel"
+        wx:for="{{relatedProducts}}"
+        wx:key="product_id"
+        data-id="{{item.product_id}}"
+        bindtap="onTapProductCard"
+      >
+        <view class="rel__name">{{item.name}}</view>
+        <view class="rel__desc">¥ {{item.price_text}}</view>
+      </view>
+    </block>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+  </block>
+</view>

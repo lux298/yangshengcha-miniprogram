@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "症状词科普",
+  "usingComponents": {
+    "state-view": "/components/state-view/index"
+  }
+}

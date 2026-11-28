@@ -1,39 +1,90 @@
 /**
- * 配方演示数据
+ * 配方卡数据（正式录入版 v2）
+ *
+ * 来源：docs/06-知识条目录入文档.docx 的 R001—R006
+ * 文档里的配方是"讲清楚这个配方"的科普文章，代码里这张表是"能下单的配方卡"，
+ * 两者一一对应：knowledge.js 的 K007—K012 通过 related_recipe_ids 指向这里的 R001—R006。
+ *
  * 字段严格对齐《7.3 recipe》：
  *   recipe_id / name / ingredients[{name, amount}] / servings / water_ml /
  *   water_temp_c / brew_minutes / taste / scene / tips / source /
  *   review_status / linked_product_ids
  *
- * tips 里写的是"使用提示/禁忌"，属于必要安全提示，不构成诊断或建议用药。
+ * scene 只取四个值：换季 / 办公室 / 饭后 / 睡前。
+ * 选茶页的四个快捷筛选就按这四个词匹配，写别的词筛不出来。
+ *
+ * tips 写的是安全提示与禁忌，属于必要风险告知，不构成诊断或用药建议。
+ * 第 4 周（刘琪）要做口味、场景、原料、有无茶叶四维筛选，
+ * 届时可在此结构上补 taste_tags / material_tags 字段，不必改已有字段。
  */
 
 const RECIPES = [
   {
     recipe_id: 'R001',
-    name: '百合茯苓茶',
+    name: '生姜红枣茶',
     ingredients: [
-      { name: '干百合', amount: '5g' },
-      { name: '茯苓片', amount: '5g' },
-      { name: '红枣片', amount: '2 片' }
+      { name: '生姜', amount: '3 片（约 5g）' },
+      { name: '红枣', amount: '3 颗（去核）' }
     ],
     servings: 1,
-    water_ml: 350,
-    water_temp_c: 95,
-    brew_minutes: 8,
-    taste: '甘甜',
-    scene: '睡前',
-    tips: '不含茶叶，晚间也可饮用。孕期、哺乳期或正在服药者，饮用前请先咨询医生。',
-    source: '团队配方整理（经内容审核）',
+    water_ml: 500,
+    water_temp_c: 100,
+    brew_minutes: 10,
+    taste: '辛甜',
+    scene: '换季',
+    tips:
+      '受寒后暖身用，属于饮食调理，不能替代感冒药或就医。口干、咽痛、口腔溃疡、便秘或容易长痘时不宜。' +
+      '睡前不建议。糖尿病人群不加红糖，红枣本身每杯约含 5—8 克糖，需计入当天碳水。',
+    source: '《中华人民共和国药典》2020 年版；《按照传统既是食品又是中药材的物质目录》',
     review_status: 'published',
     linked_product_ids: ['P001']
   },
   {
     recipe_id: 'R002',
+    name: '桂圆枸杞茶',
+    ingredients: [
+      { name: '桂圆肉', amount: '5 颗' },
+      { name: '枸杞子', amount: '10 粒' }
+    ],
+    servings: 1,
+    water_ml: 400,
+    water_temp_c: 80,
+    brew_minutes: 5,
+    taste: '甜',
+    scene: '办公室',
+    tips:
+      '不含添加糖，可作为奶茶、含糖饮料的替代。但桂圆肉含糖 60% 以上，一杯约十克糖起步，血糖偏高者需计入当日碳水。' +
+      '感冒发热、咽痛、口腔溃疡期间不建议；体质偏热、易上火者少喝。',
+    source: '《按照传统既是食品又是中药材的物质目录》；《中国食物成分表》第 6 版',
+    review_status: 'published',
+    linked_product_ids: ['P002']
+  },
+  {
+    recipe_id: 'R003',
+    name: '菊花决明子茶',
+    ingredients: [
+      { name: '杭白菊', amount: '5 朵' },
+      { name: '炒决明子', amount: '3g' }
+    ],
+    servings: 1,
+    water_ml: 300,
+    water_temp_c: 100,
+    brew_minutes: 5,
+    taste: '清香微苦',
+    scene: '办公室',
+    tips:
+      '决明子有通便作用，脾虚易腹泻者、孕妇不建议。含蒽醌类成分，不建议天天大量当水喝。' +
+      '眼干持续一周以上、伴视力下降、眼痛畏光或单眼发红，请到眼科检查，不要靠茶饮拖延。',
+    source: '《中华人民共和国药典》2020 年版；《按照传统既是食品又是中药材的物质目录》',
+    review_status: 'published',
+    linked_product_ids: ['P003']
+  },
+  {
+    recipe_id: 'R004',
     name: '陈皮普洱',
     ingredients: [
-      { name: '熟普洱', amount: '5g' },
-      { name: '陈皮', amount: '1.5g' }
+      { name: '陈皮', amount: '2g' },
+      { name: '熟普洱', amount: '5g' }
     ],
     servings: 1,
     water_ml: 300,
@@ -41,84 +92,54 @@ const RECIPES = [
     brew_minutes: 1,
     taste: '醇厚',
     scene: '饭后',
-    tips: '含咖啡因，睡前 4 小时不建议饮用。胃部敏感者请勿空腹饮用。',
-    source: '团队配方整理（经内容审核）',
-    review_status: 'published',
-    linked_product_ids: ['P002']
-  },
-  {
-    recipe_id: 'R003',
-    name: '桂花乌龙',
-    ingredients: [
-      { name: '乌龙茶', amount: '5g' },
-      { name: '干桂花', amount: '0.5g' }
-    ],
-    servings: 1,
-    water_ml: 300,
-    water_temp_c: 95,
-    brew_minutes: 2,
-    taste: '清香',
-    scene: '办公室',
-    tips: '含咖啡因，下午晚些时候饮用可能影响入睡。',
-    source: '团队配方整理（经内容审核）',
-    review_status: 'published',
-    linked_product_ids: ['P003']
-  },
-  {
-    recipe_id: 'R004',
-    name: '玫瑰红枣茶',
-    ingredients: [
-      { name: '干玫瑰花', amount: '3 朵' },
-      { name: '红枣片', amount: '3 片' },
-      { name: '枸杞', amount: '5g' }
-    ],
-    servings: 1,
-    water_ml: 350,
-    water_temp_c: 90,
-    brew_minutes: 5,
-    taste: '甘甜',
-    scene: '下午茶',
-    tips: '不含茶叶。孕期请先咨询医生后再决定是否饮用。',
-    source: '团队配方整理（经内容审核）',
+    tips:
+      '第一泡快速洗茶后倒掉，第二泡开始喝。反流性食管炎、胃酸过多者少喝浓的；熟普含咖啡因，睡前 4 小时不建议。' +
+      '饭后建议隔 30 分钟再喝，以免茶多酚影响铁吸收。不要用吃剩的新鲜橘皮代替陈皮。',
+    source: '《茶叶分类》GB/T 30766—2014；《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》',
     review_status: 'published',
     linked_product_ids: ['P004']
   },
   {
     recipe_id: 'R005',
-    name: '桂花酸梅汤',
+    name: '山楂荷叶茶',
     ingredients: [
-      { name: '乌梅', amount: '10g' },
-      { name: '山楂片', amount: '5g' },
-      { name: '干桂花', amount: '0.5g' },
-      { name: '冰糖', amount: '10g' }
+      { name: '干山楂', amount: '3 片' },
+      { name: '干荷叶', amount: '2g' }
     ],
-    servings: 2,
-    water_ml: 800,
+    servings: 1,
+    water_ml: 500,
     water_temp_c: 100,
-    brew_minutes: 20,
-    taste: '酸甜',
-    scene: '夏日',
-    tips: '含糖，控糖人群请减量或不加冰糖。胃酸过多者建议稀释后饮用。',
-    source: '团队配方整理（经内容审核）',
+    brew_minutes: 8,
+    taste: '微酸',
+    scene: '饭后',
+    tips:
+      '空腹或胃酸多的人容易反酸，不建议空腹饮用。孕妇不建议。' +
+      '没有可靠证据表明它能减少体脂，不能当减肥茶长期大量喝；体重管理靠的是总摄入与总消耗的差。',
+    source: '《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》',
     review_status: 'published',
     linked_product_ids: ['P005']
   },
   {
     recipe_id: 'R006',
-    name: '姜枣暖饮',
+    name: '山药莲子芡实粥',
     ingredients: [
-      { name: '生姜片', amount: '3 片' },
-      { name: '红枣片', amount: '3 片' },
-      { name: '红糖', amount: '8g' }
+      { name: '粳米', amount: '50g' },
+      { name: '鲜山药', amount: '80g' },
+      { name: '莲子（去心）', amount: '15g' },
+      { name: '芡实', amount: '15g' },
+      { name: '红枣', amount: '3 枚' },
+      { name: '生姜', amount: '2 片' }
     ],
     servings: 1,
-    water_ml: 400,
+    water_ml: 800,
     water_temp_c: 100,
-    brew_minutes: 10,
-    taste: '辛甜',
-    scene: '换季',
-    tips: '含糖；辛辣刺激，胃部不适或口腔溃疡期间不建议饮用。',
-    source: '团队配方整理（经内容审核）',
+    brew_minutes: 40,
+    taste: '软糯',
+    scene: '睡前',
+    tips:
+      '可作早餐或夜宵主食。粥的升糖速度比同重量米饭快，血糖偏高者不宜天天当主食，也不宜煮得过烂。' +
+      '不加糖。芡实需提前泡两小时，莲子去心以免发涩。',
+    source: '《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》；《药膳学》贵州中医药大学公开课',
     review_status: 'published',
     linked_product_ids: ['P006']
   }

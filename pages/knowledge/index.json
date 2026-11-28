@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "知识库",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "state-view": "/components/state-view/index"
+  }
+}
