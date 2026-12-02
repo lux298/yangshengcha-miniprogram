@@ -12,7 +12,7 @@
 const { KNOWLEDGE } = require('./knowledge')
 const { RECIPES } = require('./recipes')
 const { PRODUCTS } = require('./products')
-const { SYMPTOMS } = require('./symptoms')
+const { SYMPTOMS, GENERAL_SEE_DOCTOR_TIP } = require('./symptoms')
 const { SCENES, BANNER } = require('./scenes')
 
 /** 只保留已发布 */
@@ -102,7 +102,15 @@ function listProducts() {
 
 function getProduct(id) {
   const p = PRODUCTS.find((item) => item.product_id === id)
-  return p ? decorateProduct(p) : null
+  if (!p) return null
+  const decorated = decorateProduct(p)
+  // 商品详情页要展示完整配方（原料用量 / 冲泡参数 / 禁忌 / 来源），
+  // 按 recipe_id 把对应配方卡一起返回，页面不用再二次查询
+  const recipe = RECIPES.find((r) => r.recipe_id === p.recipe_id)
+  if (recipe && recipe.review_status === 'published') {
+    decorated.recipe_detail = recipe
+  }
+  return decorated
 }
 
 function getSymptoms() {
@@ -116,6 +124,12 @@ function getSymptom(keyword) {
 /**
  * 全站搜索：知识 / 配方 / 商品 / 症状词
  * 只搜已发布内容，命中字段：标题、摘要、标签、名称、原料
+ *
+ * 合规边界（保守方案）：
+ *   - 症状详情页（pages/symptom）永远不挂商品，保留"本页不含商品推荐"的红线
+ *   - 搜索结果页允许把"原料相近的茶包"作为相关项展示，必须配强免责
+ *   - 关联关系通过 symptoms[].related_recipe_ids 派生到 products（product.recipe_id），
+ *     不在 symptoms.js 里手写 product 映射，避免数据漂移
  */
 function searchAll(keyword) {
   const kw = (keyword || '').trim()
@@ -136,7 +150,17 @@ function searchAll(keyword) {
   )
   const symptoms = SYMPTOMS.filter((s) => hit(s.keyword) || hitArr(s.aliases) || hit(s.brief))
 
-  return { keyword: kw, knowledge: knowledge, recipes: recipes, products: products, symptoms: symptoms }
+  // 命中的症状挂上"原料相近"的商品卡片，供搜索结果页渲染；
+  // 严格按 related_recipe_ids 顺序匹配，找不到 recipe 关联的商品自动跳过
+  const symptomsWithProducts = symptoms.map((s) => {
+    const related = (s.related_recipe_ids || [])
+      .map((rid) => PRODUCTS.find((p) => p.recipe_id === rid))
+      .filter((p) => p && p.status === 'on_sale')
+      .map(decorateProduct)
+    return Object.assign({}, s, { related_products: related })
+  })
+
+  return { keyword: kw, knowledge: knowledge, recipes: recipes, products: products, symptoms: symptomsWithProducts }
 }
 
 module.exports = {
@@ -149,5 +173,6 @@ module.exports = {
   getProduct,
   getSymptoms,
   getSymptom,
-  searchAll
+  searchAll,
+  GENERAL_SEE_DOCTOR_TIP
 }
