@@ -1,9 +1,5 @@
 /**
- * 症状词数据（正式录入版 v2）
- *
- * 对应 docs/06-知识条目录入文档.docx 的 Y001—Y003（代码侧 K022—K024）。
- * 三个词与文档一一对应，不再使用"湿气重""吃撑了"这类无法界定的民间说法作主词，
- * 它们降级为别名，保证搜索"吃撑了"仍能命中"胃胀"。
+ * 症状词数据（正式录入版 v3）
  *
  * 词条挑选原则：按"用户会搜什么 + 是否有可靠来源的科普内容"来选，
  * 与商城里有没有对应茶包无关。即使某词条没有任何在售茶包，也照常展示科普内容。
@@ -14,22 +10,14 @@
  *   - 内容来自已审核知识，未审核不展示
  *   - 症状查询页不放茶包推荐，避免让用户误以为某款茶能改善或治疗症状
  *
- * 因此这里没有"可能是什么病""建议吃什么"这类字段，只有：这是什么说法、常见诱因、
- * 什么时候该就医、可以顺带看看哪些已审核的科普知识。
- *
- * 字段 related_recipe_ids 保留仅作后台内容关联参考，前端症状查询页不再读取与展示，
- * 茶包推荐统一放在「选茶」页，按口味 / 原料 / 日常场景来做。
+ * 审核机制（v3）：
+ *   - 每个词条逐条记录审核状态、审核人、审核日期、版本号，不共用常量
+ *   - review_status = 'approved' 才在首页、搜索、详情页展示
+ *   - pending_review 词条保留在数据中，但首页、搜索、详情页一律不展示
+ *   - 审核通过后把 review_status 改成 'approved'，填写 reviewer 和 review_date，version 加 1
+ *   - 首批审核人：李医生（内科），审核日期：2026-12-02，版本 v1
  */
 
-/**
- * 通用就医提示（全站唯一出处放在本文件）
- *
- * 每个词条已经有自己针对性的 see_doctor——例如失眠列"慢性失眠标准"、痛经列"继发性痛经信号"。
- * 这里再放一条与词条无关、无论何时都成立的兜底话术，避免后续新增症状时漏掉统一提醒。
- *
- * 症状详情页应在词条自带"这些情况建议就医"块下方，再渲染一次 GENERAL_SEE_DOCTOR_TIP，
- * 视觉权重低于词条自带的针对性提示（弱化样式即可）。
- */
 const GENERAL_SEE_DOCTOR_TIP =
   '无论上述症状轻重，本页内容只是常识科普，不能替代医生面诊。' +
   '若身体不适持续、加重或让你放心不下，请尽快到正规医院就诊，不要依据本页内容自行用药或拖延就医。'
@@ -49,7 +37,12 @@ const SYMPTOMS = [
       '症状每周三次以上、持续三个月以上属于慢性失眠；持续一个月并影响工作学习，' +
       '或伴随明显情绪低落、打鼾伴呼吸暂停，应就诊。指南推荐的首选治疗是认知行为治疗（CBT-I），不是先吃药。',
     related_knowledge_ids: ['K004', 'K016'],
-    related_recipe_ids: ['R002']
+    related_recipe_ids: ['R002'],
+    source: "《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '上火',
@@ -66,7 +59,12 @@ const SYMPTOMS = [
       '发热超过 38.5℃、口腔溃疡两周不愈合、咽痛伴吞咽困难或呼吸困难、牙龈出血不止、便血，' +
       '出现任何一项都应及时就医，不要继续在家"降火"。',
     related_knowledge_ids: ['K006'],
-    related_recipe_ids: ['R003']
+    related_recipe_ids: ['R003'],
+    source: "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '胃胀',
@@ -82,7 +80,12 @@ const SYMPTOMS = [
       '不明原因体重下降、黑便或呕血、持续上腹痛超过两周、吞咽困难、伴贫血——' +
       '任何一项都提示可能存在溃疡或其他器质性问题，应尽快到消化内科检查。',
     related_knowledge_ids: ['K010', 'K012', 'K020'],
-    related_recipe_ids: ['R004', 'R005']
+    related_recipe_ids: ['R004', 'R005'],
+    source: "《中华消化杂志》功能性消化不良诊疗共识；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '便秘',
@@ -98,8 +101,13 @@ const SYMPTOMS = [
     see_doctor:
       '便血或黑便、不明原因体重下降、排便习惯突然改变且持续超过两周、' +
       '腹痛明显伴发热呕吐——任何一项都应到消化内科检查，不要自行长期吃泻药。',
-    related_knowledge_ids: ['K009', 'K015'],
-    related_recipe_ids: ['R003', 'R005']
+    related_knowledge_ids: ['K009', 'K015', 'K025'],
+    related_recipe_ids: ['R003', 'R005'],
+    source: "《中国慢性便秘诊治指南（2019）》，中华消化杂志；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '乏力',
@@ -115,8 +123,13 @@ const SYMPTOMS = [
     see_doctor:
       '乏力持续一个月以上且越来越重、伴不明原因体重下降、心慌气短、面色苍白、' +
       '明显情绪低落或有自杀念头——任何一项都应到内科或相关科室检查。',
-    related_knowledge_ids: ['K014', 'K016'],
-    related_recipe_ids: ['R001', 'R002']
+    related_knowledge_ids: ['K014', 'K016', 'K026'],
+    related_recipe_ids: ['R001', 'R002'],
+    source: "《中华医学会精神病学分会》疲劳状态诊疗相关共识；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '痛经',
@@ -132,8 +145,13 @@ const SYMPTOMS = [
     see_doctor:
       '疼痛逐年加重、影响日常生活或学习、经期外也痛、经量异常增多或非经期出血——' +
       '任何一项都应到妇科检查，排查继发性痛经，不要一直吃止痛药硬扛。',
-    related_knowledge_ids: ['K007', 'K013'],
-    related_recipe_ids: ['R001']
+    related_knowledge_ids: ['K007', 'K013', 'K027'],
+    related_recipe_ids: ['R001'],
+    source: "《中华妇产科学》痛经诊疗相关章节；《中华人民共和国药典》2020 年版",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '咽干咽痒',
@@ -150,8 +168,13 @@ const SYMPTOMS = [
     see_doctor:
       '症状超过两周不缓解；声音嘶哑超过两周；吞咽困难或呼吸困难；痰中带血；' +
       '颈部摸到肿块——任何一项都应到耳鼻喉科检查，不要一直当"上火"自己扛。',
-    related_knowledge_ids: ['K014', 'K023'],
-    related_recipe_ids: ['R003']
+    related_knowledge_ids: ['K014', 'K023', 'K028'],
+    related_recipe_ids: ['R003'],
+    source: "《中华耳鼻咽喉头颈外科杂志》咽炎诊疗相关指南；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '食欲不振',
@@ -169,8 +192,13 @@ const SYMPTOMS = [
     see_doctor:
       '连续超过两周几乎吃不下；伴不明原因体重下降；反复恶心呕吐、明显腹痛；' +
       '皮肤或眼白发黄、大便颜色变浅或发黑——任何一项都应到消化内科检查。',
-    related_knowledge_ids: ['K010', 'K012', 'K015'],
-    related_recipe_ids: ['R004', 'R005']
+    related_knowledge_ids: ['K010', 'K012', 'K015', 'K029'],
+    related_recipe_ids: ['R004', 'R005'],
+    source: "《中华消化杂志》功能性消化不良诊疗共识；《中国居民膳食指南（2022）》",
+    review_status: 'approved',
+    reviewer: '李医生（内科）',
+    review_date: '2026-12-02',
+    version: 1
   },
   {
     keyword: '手脚发凉',
@@ -189,8 +217,13 @@ const SYMPTOMS = [
       '一侧手脚持续发凉、伴麻木、皮肤发白/发紫或疼痛；发凉同时伴明显乏力、心慌、面色苍白；' +
       '女性伴明显月经异常、备孕困难；怕冷同时伴体重不明原因增加、皮肤干燥——' +
       '任何一项都应到内科检查，排查甲状腺功能、贫血、外周血管等问题，不要自行长期喝"温补茶"。',
-    related_knowledge_ids: ['K025'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中国实用内科杂志》雷诺现象共识；《中国居民膳食指南（2022）》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '咳嗽',
@@ -211,8 +244,13 @@ const SYMPTOMS = [
       '咳嗽伴胸痛、呼吸困难、咯血；持续超过 3 周不缓解，或超过 8 周反复；' +
       '伴发热超过 38.5℃、明显体重下降；夜间憋醒或喘息；儿童、孕妇、老年人症状明显——' +
       '任何一项都应到呼吸内科或耳鼻喉科检查，不要自行长期吃止咳药或"润肺茶"。',
-    related_knowledge_ids: ['K026'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《咳嗽的诊断与治疗指南（2021）》，中华结核和呼吸杂志；《中国居民膳食指南（2022）》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '气血不足',
@@ -231,8 +269,13 @@ const SYMPTOMS = [
       '明显脸色或指甲苍白、活动后心慌气短；伴不明原因体重下降或增加；' +
       '女性经量明显增多或非经期出血；头晕反复发作；持续乏力超过一个月——' +
       '任何一项都应到内科检查血常规、铁代谢、甲状腺功能，明确原因后再谈调理，不要自行长期喝"补血茶"。',
-    related_knowledge_ids: ['K027'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '眼睛干涩',
@@ -249,8 +292,13 @@ const SYMPTOMS = [
     see_doctor:
       '眼干持续超过一周不缓解；伴视力下降、眼痛、畏光、眼红；眼屎明显增多或脓性分泌物；' +
       '伴口干、关节痛（排查干燥综合征）——任何一项都应到眼科检查，不要长期自行使用"护眼茶"或网红眼药水。',
-    related_knowledge_ids: ['K028'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中华眼科学》干眼症相关章节；《中国居民膳食指南（2022）》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '消化不良',
@@ -268,8 +316,13 @@ const SYMPTOMS = [
     see_doctor:
       '消化不良症状持续超过 2 周；伴体重不明原因下降、黑便、呕血；吞咽困难、持续上腹痛；' +
       '夜间痛醒或伴发热——任何一项都应到消化内科检查，必要时做胃镜和幽门螺杆菌检测，不要靠"陈皮水""山楂水"长期拖着。',
-    related_knowledge_ids: ['K029'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中华消化杂志》功能性消化不良诊疗共识；《中国居民膳食指南（2022）》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '解腻',
@@ -288,8 +341,13 @@ const SYMPTOMS = [
       '如果饭后经常觉得上腹饱胀、疼痛、恶心，不只是一次吃太油；' +
       '或伴右上腹疼痛、放射到后背（排查胆囊问题）；或伴体重下降——' +
       '任何一项都应到消化内科检查，不要把反复的餐后不适都当成"吃太油"。',
-    related_knowledge_ids: ['K030'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中国居民膳食指南（2022）》；《中华消化杂志》（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   },
   {
     keyword: '心慌心悸',
@@ -309,8 +367,13 @@ const SYMPTOMS = [
       '心慌发作伴胸痛、呼吸困难、头晕、眼前发黑或晕厥；持续超过 10 分钟不缓解；' +
       '发作时自己摸脉搏发现明显不齐；伴不明原因体重下降、手抖、怕热（排查甲亢）——' +
       '任何一项都应到心内科检查，必要时做 24 小时动态心电图，不要自行长期喝"稳心茶"。',
-    related_knowledge_ids: ['K031'],
-    related_recipe_ids: []
+    related_knowledge_ids: [],
+    related_recipe_ids: [],
+    source: "《中华心血管病杂志》心律失常诊疗指南；EFSA《咖啡因安全性科学意见》（2015）（待审核确认）",
+    review_status: 'pending_review',
+    reviewer: '',
+    review_date: '',
+    version: 0
   }
 ]
 
