@@ -69,7 +69,7 @@ function getHomeRaw() {
   return {
     banner: BANNER,
     knowledge: kn,
-    symptoms: SYMPTOMS.map((s) => ({ keyword: s.keyword, brief: s.brief })),
+    symptoms: SYMPTOMS.filter((s) => s.review_status === 'approved').map((s) => ({ keyword: s.keyword, brief: s.brief })),
     scenes: SCENES,
     products: recommend
   }
@@ -114,11 +114,14 @@ function getProduct(id) {
 }
 
 function getSymptoms() {
-  return SYMPTOMS
+  return SYMPTOMS.filter((s) => s.review_status === 'approved')
 }
 
 function getSymptom(keyword) {
-  return SYMPTOMS.find((s) => s.keyword === keyword || (s.aliases || []).indexOf(keyword) >= 0) || null
+  const hit = SYMPTOMS.find((s) => s.keyword === keyword || (s.aliases || []).indexOf(keyword) >= 0)
+  // 待审词条即使拿到直达链接也不展示
+  if (!hit || hit.review_status !== 'approved') return null
+  return hit
 }
 
 /**
@@ -148,7 +151,7 @@ function searchAll(keyword) {
   const products = listProducts().filter(
     (p) => hit(p.name) || hitArr(p.tags) || hitArr(p.ingredients)
   )
-  const symptoms = SYMPTOMS.filter((s) => hit(s.keyword) || hitArr(s.aliases) || hit(s.brief))
+  const symptoms = SYMPTOMS.filter((s) => s.review_status === 'approved' && (hit(s.keyword) || hitArr(s.aliases) || hit(s.brief)))
 
   // 命中的症状挂上"原料相近"的商品卡片，供搜索结果页渲染；
   // 严格按 related_recipe_ids 顺序匹配，找不到 recipe 关联的商品自动跳过
