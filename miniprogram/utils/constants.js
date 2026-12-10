@@ -27,6 +27,28 @@ const KNOWLEDGE_CATEGORY_TEXT = {
   symptom: '症状词'
 }
 
+// 配方口味枚举（第 4 周筛选用）：枚举值英文小写，中文只做展示映射
+// 与 mock/recipes.js 现有 taste 文案的对应关系：
+//   辛甜 -> spicy_sweet，甜 -> sweet，清香微苦 -> fresh（弱化"微苦"，筛选按主调）
+//   醇厚 -> mellow，微酸 -> sour，软糯 -> mild
+const TASTE_TAG = {
+  SWEET: 'sweet',
+  SPICY_SWEET: 'spicy_sweet',
+  FRESH: 'fresh',
+  MELLOW: 'mellow',
+  SOUR: 'sour',
+  MILD: 'mild'
+}
+
+const TASTE_TAG_TEXT = {
+  sweet: '甘甜',
+  spicy_sweet: '辛甜',
+  fresh: '清香',
+  mellow: '醇厚',
+  sour: '酸甜',
+  mild: '清淡'
+}
+
 // 商品 / SKU 上下架状态
 const PRODUCT_STATUS = {
   ON_SALE: 'on_sale',
@@ -58,6 +80,8 @@ module.exports = {
   REVIEW_STATUS,
   REVIEW_STATUS_TEXT,
   KNOWLEDGE_CATEGORY_TEXT,
+  TASTE_TAG,
+  TASTE_TAG_TEXT,
   PRODUCT_STATUS,
   PRODUCT_STATUS_TEXT,
   ORDER_STATUS_TEXT,

@@ -81,12 +81,7 @@ Page({
   },
 
   onTapRecipe(e) {
-    wx.showModal({
-      title: e.currentTarget.dataset.name,
-      content: '配方详情页在第 3 周开发完成，暂时先在「选茶」页按口味浏览。',
-      showCancel: false,
-      confirmText: '知道了'
-    })
+    wx.navigateTo({ url: '/pages/recipe/detail?id=' + e.currentTarget.dataset.id })
   },
 
   onClear() {

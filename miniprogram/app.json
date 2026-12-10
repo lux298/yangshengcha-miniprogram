@@ -8,7 +8,8 @@
     "pages/knowledge/detail",
     "pages/search/index",
     "pages/symptom/index",
-    "pages/product/detail"
+    "pages/product/detail",
+    "pages/recipe/detail"
   ],
   "window": {
     "backgroundTextStyle": "dark",

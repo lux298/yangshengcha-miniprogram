@@ -14,8 +14,9 @@
  * 选茶页的四个快捷筛选就按这四个词匹配，写别的词筛不出来。
  *
  * tips 写的是安全提示与禁忌，属于必要风险告知，不构成诊断或用药建议。
- * 第 4 周（刘琪）要做口味、场景、原料、有无茶叶四维筛选，
- * 届时可在此结构上补 taste_tags / material_tags 字段，不必改已有字段。
+ * 第 4 周四维筛选字段已补齐：taste_tags（口味枚举，见 utils/constants.js）/
+ * material_tags（原料标签，由 ingredients 归一化，去"干/鲜/炒"等前缀）/ has_tea（是否含茶叶）。
+ * 已有字段保持不变，scene 仍只取四个值：换季 / 办公室 / 饭后 / 睡前。
  */
 
 const RECIPES = [
@@ -37,7 +38,10 @@ const RECIPES = [
       '睡前不建议。糖尿病人群不加红糖，红枣本身每杯约含 5—8 克糖，需计入当天碳水。',
     source: '《中华人民共和国药典》2020 年版；《按照传统既是食品又是中药材的物质目录》',
     review_status: 'published',
-    linked_product_ids: ['P001']
+    linked_product_ids: ['P001'],
+    taste_tags: ['spicy_sweet'],
+    material_tags: ['生姜', '红枣'],
+    has_tea: false
   },
   {
     recipe_id: 'R002',
@@ -57,7 +61,10 @@ const RECIPES = [
       '感冒发热、咽痛、口腔溃疡期间不建议；体质偏热、易上火者少喝。',
     source: '《按照传统既是食品又是中药材的物质目录》；《中国食物成分表》第 6 版',
     review_status: 'published',
-    linked_product_ids: ['P002']
+    linked_product_ids: ['P002'],
+    taste_tags: ['sweet'],
+    material_tags: ['桂圆', '枸杞'],
+    has_tea: false
   },
   {
     recipe_id: 'R003',
@@ -77,7 +84,10 @@ const RECIPES = [
       '眼干持续一周以上、伴视力下降、眼痛畏光或单眼发红，请到眼科检查，不要靠茶饮拖延。',
     source: '《中华人民共和国药典》2020 年版；《按照传统既是食品又是中药材的物质目录》',
     review_status: 'published',
-    linked_product_ids: ['P003']
+    linked_product_ids: ['P003'],
+    taste_tags: ['fresh'],
+    material_tags: ['菊花', '决明子'],
+    has_tea: false
   },
   {
     recipe_id: 'R004',
@@ -97,7 +107,10 @@ const RECIPES = [
       '饭后建议隔 30 分钟再喝，以免茶多酚影响铁吸收。不要用吃剩的新鲜橘皮代替陈皮。',
     source: '《茶叶分类》GB/T 30766—2014；《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》',
     review_status: 'published',
-    linked_product_ids: ['P004']
+    linked_product_ids: ['P004'],
+    taste_tags: ['mellow'],
+    material_tags: ['陈皮', '普洱'],
+    has_tea: true
   },
   {
     recipe_id: 'R005',
@@ -117,7 +130,10 @@ const RECIPES = [
       '没有可靠证据表明它能减少体脂，不能当减肥茶长期大量喝；体重管理靠的是总摄入与总消耗的差。',
     source: '《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》',
     review_status: 'published',
-    linked_product_ids: ['P005']
+    linked_product_ids: ['P005'],
+    taste_tags: ['sour'],
+    material_tags: ['山楂', '荷叶'],
+    has_tea: false
   },
   {
     recipe_id: 'R006',
@@ -141,7 +157,10 @@ const RECIPES = [
       '不加糖。芡实需提前泡两小时，莲子去心以免发涩。',
     source: '《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》；《药膳学》贵州中医药大学公开课',
     review_status: 'published',
-    linked_product_ids: ['P006']
+    linked_product_ids: ['P006'],
+    taste_tags: ['mild'],
+    material_tags: ['粳米', '山药', '莲子', '芡实', '红枣', '生姜'],
+    has_tea: false
   }
 ]
 

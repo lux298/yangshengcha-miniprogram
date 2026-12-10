@@ -62,6 +62,11 @@ async function listRecipes() {
   return { list: res.data || [], dataSource: res.dataSource }
 }
 
+async function getRecipe(id) {
+  const res = await callOrLocal('get_recipe', { id: id }, () => mock.getRecipe(id))
+  return { detail: res.data || null, dataSource: res.dataSource }
+}
+
 async function searchAll(keyword) {
   const res = await callOrLocal('search', { keyword: keyword }, () => mock.searchAll(keyword))
   const data = res.data || { knowledge: [], recipes: [], products: [], symptoms: [] }
@@ -91,6 +96,7 @@ module.exports = {
   listProducts,
   getProduct,
   listRecipes,
+  getRecipe,
   searchAll,
   getSymptom,
   listSymptoms

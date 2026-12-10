@@ -47,7 +47,7 @@
         class="rel"
         wx:for="{{relatedRecipes}}"
         wx:key="recipe_id"
-        data-name="{{item.name}}"
+        data-id="{{item.recipe_id}}"
         bindtap="onTapRecipe"
       >
         <view class="rel__name">{{item.name}}</view>
