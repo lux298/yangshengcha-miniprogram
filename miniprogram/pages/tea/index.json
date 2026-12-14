@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "选茶",
   "usingComponents": {
-    "state-view": "/components/state-view/index",
-    "product-card": "/components/product-card/index"
+    "state-view": "/components/state-view/index"
   }
 }

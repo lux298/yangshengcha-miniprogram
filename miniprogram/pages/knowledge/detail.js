@@ -100,14 +100,7 @@ Page({
   },
 
   onTapRecipe(e) {
-    const name = e.currentTarget.dataset.name
-    // 配方详情页在第 3 周开发，这里先给明确提示，不假装能跳
-    wx.showModal({
-      title: name,
-      content: '配方详情页在第 3 周开发完成，当前可先在「选茶」页按口味与场景筛选查看。',
-      showCancel: false,
-      confirmText: '知道了'
-    })
+    wx.navigateTo({ url: '/pages/recipe/detail?id=' + e.currentTarget.dataset.id })
   },
 
   onBackHome() {

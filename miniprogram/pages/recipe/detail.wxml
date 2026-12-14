@@ -1,0 +1,83 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <state-view
+    wx:elif="{{notFound}}"
+    type="empty"
+    title="配方已下架"
+    desc="这个配方暂时不可查看，去看看其他配方"
+    action-text="去选茶"
+    bind:action="onGoTea"
+  />
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__name">{{detail.name}}</view>
+      <view class="head__tags">
+        <text class="htag">{{detail.taste}}</text>
+        <text class="htag" wx:if="{{tasteTagText}}">{{tasteTagText}}</text>
+        <text class="htag htag--scene">{{detail.scene}}</text>
+        <text class="htag {{detail.has_tea ? 'htag--tea' : ''}}">{{detail.has_tea ? '含茶叶' : '不含茶叶'}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block__title">原料与用量</view>
+      <view class="ing" wx:for="{{detail.ingredients}}" wx:key="name">
+        <text class="ing__name">{{item.name}}</text>
+        <text class="ing__amount">{{item.amount}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block__title">份量与冲泡</view>
+      <view class="brew">
+        <view class="brew__item">
+          <view class="brew__num">{{detail.servings}}</view>
+          <view class="brew__label">人份</view>
+        </view>
+        <view class="brew__item">
+          <view class="brew__num">{{detail.water_ml}}</view>
+          <view class="brew__label">水量 ml</view>
+        </view>
+        <view class="brew__item">
+          <view class="brew__num">{{detail.water_temp_c}}</view>
+          <view class="brew__label">水温 ℃</view>
+        </view>
+        <view class="brew__item">
+          <view class="brew__num">{{detail.brew_minutes}}</view>
+          <view class="brew__label">时长 分钟</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block__title">提示与禁忌</view>
+      <view class="block__text">{{detail.tips}}</view>
+    </view>
+
+    <view class="block">
+      <view class="block__title">来源与审核</view>
+      <view class="block__text">{{detail.source}}</view>
+      <view class="block__meta">审核状态：{{statusText}}</view>
+    </view>
+
+    <view class="block" wx:if="{{linkedProducts.length}}">
+      <view class="block__title">对应商品</view>
+      <view
+        class="prod"
+        wx:for="{{linkedProducts}}"
+        wx:key="product_id"
+        data-id="{{item.product_id}}"
+        bindtap="onTapProduct"
+      >
+        <view class="prod__name">{{item.name}}</view>
+        <view class="prod__price" wx:if="{{item.price_text}}">¥{{item.price_text}}</view>
+        <view class="prod__go">›</view>
+      </view>
+    </view>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+  </block>
+</view>

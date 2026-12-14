@@ -1,36 +1,112 @@
 <view class="page">
   <view class="intro">
-    <view class="intro__title">按场景挑一包</view>
-    <view class="intro__sub">口味、原料与有无茶叶的完整筛选在第 4 周上线，先按场景看看。</view>
+    <view class="intro__title">按偏好挑配方</view>
+    <view class="intro__sub">口味 / 场景 / 原料 / 有无茶叶，可组合筛选；点卡片看冲泡方法与禁忌提示。</view>
   </view>
 
-  <scroll-view class="filters" scroll-x enable-flex show-scrollbar="{{false}}">
+  <!-- 口味是一级筛选（第一周文档 2.6 调研结论），放在第一组 -->
+  <view class="group">
+    <view class="group__title">口味</view>
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip {{!active.taste ? 'chip--on' : ''}}" data-value="" bindtap="onTapTaste">全部</view>
+      <view
+        class="chip {{active.taste === item.key ? 'chip--on' : ''}}"
+        wx:for="{{tasteOptions}}"
+        wx:key="key"
+        data-value="{{item.key}}"
+        bindtap="onTapTaste"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="group">
+    <view class="group__title">场景</view>
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip {{!active.scene ? 'chip--on' : ''}}" data-value="" bindtap="onTapScene">全部</view>
+      <view
+        class="chip {{active.scene === item ? 'chip--on' : ''}}"
+        wx:for="{{sceneOptions}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onTapScene"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="group">
+    <view class="group__title">原料</view>
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip {{!active.material ? 'chip--on' : ''}}" data-value="" bindtap="onTapMaterial">全部</view>
+      <view
+        class="chip {{active.material === item ? 'chip--on' : ''}}"
+        wx:for="{{materialOptions}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onTapMaterial"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="group">
+    <view class="group__title">有无茶叶</view>
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chip {{!active.tea ? 'chip--on' : ''}}" data-value="" bindtap="onTapTea">全部</view>
+      <view
+        class="chip {{active.tea === item.key ? 'chip--on' : ''}}"
+        wx:for="{{teaOptions}}"
+        wx:key="key"
+        data-value="{{item.key}}"
+        bindtap="onTapTea"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="active-bar" wx:if="{{conditions.length}}">
     <view
-      class="filter {{activeScene === item.key ? 'filter--on' : ''}}"
-      wx:for="{{filters}}"
-      wx:key="key"
-      data-key="{{item.key}}"
-      bindtap="onTapFilter"
-    >
-      {{item.label}}
-    </view>
-  </scroll-view>
+      class="active-chip"
+      wx:for="{{conditions}}"
+      wx:key="dim"
+      data-dim="{{item.dim}}"
+      bindtap="onRemoveCondition"
+    >{{item.label}} ✕</view>
+    <view class="active-clear" bindtap="onReset">清除全部</view>
+  </view>
 
   <state-view wx:if="{{loading}}" type="loading" />
 
   <block wx:else>
+    <view class="result-count" wx:if="{{list.length}}">共 {{list.length}} 个配方</view>
+
     <view class="list" wx:if="{{list.length}}">
-      <view class="row" wx:for="{{list}}" wx:key="product_id">
-        <product-card product="{{item}}" layout="row" bind:select="onTapProduct" />
+      <view class="card" wx:for="{{list}}" wx:key="recipe_id" data-id="{{item.recipe_id}}" bindtap="onTapCard">
+        <view class="card__head">
+          <view class="card__name">{{item.name}}</view>
+          <view class="card__scene">{{item.scene}}</view>
+        </view>
+        <view class="card__meta">{{item.taste}} · {{item.servings}} 人份 · 约 {{item.brew_minutes}} 分钟</view>
+        <view class="card__materials">
+          <text class="tag" wx:for="{{item.material_tags}}" wx:for-item="m" wx:key="*this">{{m}}</text>
+        </view>
+        <view class="card__reason" wx:if="{{item.reason}}">{{item.reason}}</view>
+
+        <view class="card__foot">
+          <view
+            class="card__product"
+            wx:if="{{item.linked_products.length}}"
+            data-id="{{item.linked_products[0].product_id}}"
+            catchtap="onTapProduct"
+          >对应商品 · {{item.linked_products[0].name}} ›</view>
+          <view class="card__go">详情 ›</view>
+        </view>
       </view>
     </view>
 
     <state-view
       wx:else
       type="empty"
-      title="这个场景下还没有茶包"
-      desc="换个场景看看，或先看看全部"
-      action-text="看全部"
+      title="没有完全匹配的茶"
+      desc="试试放宽口味 / 场景 / 原料"
+      action-text="清空筛选"
       bind:action="onReset"
     />
   </block>

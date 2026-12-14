@@ -1,0 +1,146 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.head {
+  padding: 32rpx 32rpx 8rpx;
+}
+
+.head__name {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1f2621;
+}
+
+.head__tags {
+  margin-top: 14rpx;
+}
+
+.htag {
+  display: inline-block;
+  padding: 4rpx 18rpx;
+  margin: 0 10rpx 10rpx 0;
+  border-radius: 20rpx;
+  background: #f4f2ec;
+  color: #6c7166;
+  font-size: 21rpx;
+}
+
+.htag--scene {
+  background: #f6efe0;
+  color: #7a6a4a;
+}
+
+.htag--tea {
+  background: #e8efe9;
+  color: #3f6b4f;
+}
+
+.block {
+  margin: 24rpx 32rpx 0;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  border: 1rpx solid #eae5d8;
+}
+
+.block__title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2621;
+  margin-bottom: 14rpx;
+}
+
+.block__text {
+  font-size: 24rpx;
+  color: #4a4f45;
+  line-height: 1.8;
+}
+
+.block__meta {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8a8577;
+}
+
+.ing {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  border-bottom: 1rpx dashed #eee8da;
+}
+
+.ing:last-child {
+  border-bottom: none;
+}
+
+.ing__name {
+  font-size: 25rpx;
+  color: #4a4f45;
+}
+
+.ing__amount {
+  font-size: 25rpx;
+  color: #8a8577;
+}
+
+.brew {
+  display: flex;
+  justify-content: space-between;
+}
+
+.brew__item {
+  flex: 1;
+  text-align: center;
+}
+
+.brew__num {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #3f6b4f;
+}
+
+.brew__label {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #8a8577;
+}
+
+.prod {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.prod__name {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2621;
+}
+
+.prod__price {
+  margin-right: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #b0623a;
+}
+
+.prod__go {
+  font-size: 30rpx;
+  color: #8a8577;
+}
+
+.disclaimer {
+  margin: 24rpx 32rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f6efe0;
+  color: #7a6a4a;
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+.space {
+  height: 20rpx;
+}

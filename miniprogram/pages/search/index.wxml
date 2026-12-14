@@ -77,7 +77,7 @@
           class="row"
           wx:for="{{result.recipes}}"
           wx:key="recipe_id"
-          data-name="{{item.name}}"
+          data-id="{{item.recipe_id}}"
           bindtap="onTapRecipe"
         >
           <view class="row__title">{{item.name}}</view>
