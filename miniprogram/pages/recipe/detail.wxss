@@ -13,6 +13,12 @@
   color: #1f2621;
 }
 
+.head__sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a8577;
+}
+
 .head__tags {
   margin-top: 14rpx;
 }

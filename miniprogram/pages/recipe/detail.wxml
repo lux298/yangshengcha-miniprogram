@@ -13,8 +13,8 @@
   <block wx:else>
     <view class="head">
       <view class="head__name">{{detail.name}}</view>
+      <view class="head__sub" wx:if="{{detail.taste}}">{{detail.taste}}</view>
       <view class="head__tags">
-        <text class="htag">{{detail.taste}}</text>
         <text class="htag" wx:if="{{tasteTagText}}">{{tasteTagText}}</text>
         <text class="htag htag--scene">{{detail.scene}}</text>
         <text class="htag {{detail.has_tea ? 'htag--tea' : ''}}">{{detail.has_tea ? '含茶叶' : '不含茶叶'}}</text>
