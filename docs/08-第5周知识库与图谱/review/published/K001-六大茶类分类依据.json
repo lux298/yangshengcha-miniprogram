@@ -1,0 +1,46 @@
+{
+  "id": "K001",
+  "title": "六大茶类是按什么分的",
+  "category": "tea",
+  "theme": "茶底辨识",
+  "conclusion": "按 GB/T 30766—2014，茶叶依加工工艺与发酵程度分为绿茶、白茶、黄茶、青茶（乌龙）、红茶、黑茶六大基础茶类；发酵指茶多酚酶促氧化，并非微生物发酵（仅黑茶后发酵有微生物参与）。",
+  "scope": {
+    "applies_to": "六大基础茶类的分类认知；选茶时判断茶底属性",
+    "conditions": "分类依据为现行国标工艺 / 发酵程度；同一片鲜叶可用不同工艺做成不同茶",
+    "excludes": "不适用于再加工茶（如花茶）的细分；不按茶树树种划分"
+  },
+  "evidence": {
+    "source_ids": [
+      "S01",
+      "S02"
+    ],
+    "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",
+    "locator_status": "partial",
+    "excerpt": "国家标准 GB/T 30766—2014《茶叶分类》按加工工艺和产品品质特征，把茶叶分为绿茶、白茶、黄茶、青茶（乌龙茶）、红茶、黑茶六大基础茶类。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S01 在线可核；S02 页码待补。发酵度百分比不写死数字（见来源核验表口径分歧）。"
+      }
+    ]
+  }
+}

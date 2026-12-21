@@ -1,0 +1,43 @@
+{
+  "id": "K032",
+  "title": "【反例】某养生茶宣称治失眠（来源链接已失效）",
+  "category": "myth",
+  "theme": "其他（症状科普）",
+  "conclusion": "原型反例：原始出处链接已 404 失效，编号与定位均无法回到原文，「喝此茶可治失眠」的结论不予采信、暂停使用。本条目仅用于演示来源失效后的级联拦截，不是真实在售或可引用内容。",
+  "scope": {
+    "applies_to": "仅作 D5 级联失效演示样本，不面向任何用户展示",
+    "conditions": "来源链接失效后无法复核原文，依据三要素缺失，按状态机置 suspended",
+    "excludes": "不构成任何诊疗建议；不得被新结论引用；不得出现在检索与推荐结果中"
+  },
+  "evidence": {
+    "source_ids": [],
+    "source_locator": "原网页链接 404 失效；无可用页码/章节定位；摘录无法回到原文",
+    "locator_status": "missing",
+    "excerpt": ""
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-18",
+    "version": "v0.1",
+    "status": "suspended",
+    "return_reason": "G03 来源失效反例：原始资料链接失效、依据无法闭合；标记 suspended，验证检索排除、引用拦截、关联关系停用。复核通过前不可对外引用。",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "构造来源失效样例，用于 D5 级联失效验证"
+      },
+      {
+        "at": "2026-12-18",
+        "by": "复核人B",
+        "action": "确认暂停",
+        "note": "依据失效，置 suspended；不作为正向词条"
+      }
+    ]
+  }
+}

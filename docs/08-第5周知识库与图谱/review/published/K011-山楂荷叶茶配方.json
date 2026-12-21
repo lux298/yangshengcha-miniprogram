@@ -1,0 +1,46 @@
+{
+  "id": "K011",
+  "title": "山楂荷叶茶",
+  "category": "recipe",
+  "theme": "配料比较",
+  "conclusion": "干山楂 3 片、干荷叶 2g、水 500ml 煮 8 分钟；不能刮油减脂，体重管理核心是能量平衡；孕妇不建议。",
+  "scope": {
+    "applies_to": "饭后助消化的体感配方参考",
+    "conditions": "山楂、荷叶在首批目录内；山楂有机酸促进胃酸分泌",
+    "excludes": "不得宣称减脂/刮油；空腹或胃酸多者易反酸；孕妇回避；不靠减肥茶替代饮食与运动控制"
+  },
+  "evidence": {
+    "source_ids": [
+      "S04",
+      "S05"
+    ],
+    "source_locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补",
+    "locator_status": "partial",
+    "excerpt": "目前没有可靠证据表明喝山楂荷叶茶能减少体脂。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S05 页码待补；S04 在线可核。关联 R005 / P005。"
+      }
+    ]
+  }
+}

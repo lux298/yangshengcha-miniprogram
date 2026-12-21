@@ -1,0 +1,47 @@
+{
+  "id": "K020",
+  "title": "茶越浓越养生",
+  "category": "myth",
+  "theme": "其他（辟谣）",
+  "conclusion": "投茶量大、浸泡久使咖啡因与茶多酚倍增，易心悸、手抖、胃灼热、头晕、失眠（茶醉）；参考比例 1–1.5g/100ml，200ml 杯放 2–3g，泡 2–3 分钟出汤，绿茶再淡些。",
+  "scope": {
+    "applies_to": "日常饮茶浓度与投茶量参考",
+    "conditions": "茶醉本质是咖啡因过量 + 血糖偏低；空腹更明显",
+    "excludes": "养生不来自浓度；规律作息、均衡饮食、适量运动作用更大"
+  },
+  "evidence": {
+    "source_ids": [
+      "S02",
+      "S05",
+      "S06"
+    ],
+    "source_locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）；\n[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937",
+    "locator_status": "partial",
+    "excerpt": "每一百毫升水投茶一到一点五克，也就是二百毫升的杯子放两三克，大约一平茶匙。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S06 在线可核；S02、S05 页码待补。"
+      }
+    ]
+  }
+}

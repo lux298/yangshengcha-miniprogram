@@ -1,0 +1,576 @@
+[
+ {
+  "id": "K001",
+  "category": "tea",
+  "title": "六大茶类是按什么分的",
+  "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",
+  "source_ids": [
+   "S01",
+   "S02"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-26T10:00:00+08:00",
+  "tags": [
+   "分类",
+   "基础认知"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K002",
+  "category": "tea",
+  "title": "绿茶为什么常用八十度左右的水",
+  "source": "陈宗懋主编《中国茶经》；《中国食物成分表》第 6 版",
+  "source_ids": [
+   "S02",
+   "S09"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-25T10:00:00+08:00",
+  "tags": [
+   "冲泡",
+   "口感"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K003",
+  "category": "tea",
+  "title": "红茶和绿茶到底差在哪",
+  "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",
+  "source_ids": [
+   "S01",
+   "S02"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-24T10:00:00+08:00",
+  "tags": [
+   "对比",
+   "工艺"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K004",
+  "category": "tea",
+  "title": "一杯茶里到底有多少咖啡因",
+  "source": "EFSA《咖啡因安全性科学意见》（2015）；《中国食物成分表》第 6 版",
+  "source_ids": [
+   "S06",
+   "S09"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-23T10:00:00+08:00",
+  "tags": [
+   "咖啡因",
+   "睡眠"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K005",
+  "category": "tea",
+  "title": "隔夜茶到底能不能喝",
+  "source": "陈宗懋主编《中国茶经》",
+  "source_ids": [
+   "S02"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-22T10:00:00+08:00",
+  "tags": [
+   "食品安全",
+   "存放"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K006",
+  "category": "tea",
+  "title": "药食同源名单里到底有多少种",
+  "source": "《按照传统既是食品又是中药材的物质目录》（2002 年 87 种；2019 年第 8 号公告 6 种；2023 年第 9 号公告 9 种；2024 年第 4 号公告 4 种，累计 106 种）；《中华人民共和国食品安全法》第三十八条",
+  "source_ids": [
+   "S04",
+   "S03"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-21T10:00:00+08:00",
+  "tags": [
+   "原料",
+   "合规"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K007",
+  "category": "recipe",
+  "title": "生姜红枣茶",
+  "source": "国家卫健委《既是食品又是中药材的物质目录》；《中华人民共和国药典》2020 年版",
+  "source_ids": [
+   "S03",
+   "S04"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-20T10:00:00+08:00",
+  "tags": [
+   "暖身",
+   "冬季"
+  ],
+  "related_recipe_ids": [
+   "R001"
+  ]
+ },
+ {
+  "id": "K008",
+  "category": "recipe",
+  "title": "桂圆枸杞茶",
+  "source": "国家卫健委《既是食品又是中药材的物质目录》；《中国食物成分表》第 6 版",
+  "source_ids": [
+   "S04",
+   "S09"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-19T10:00:00+08:00",
+  "tags": [
+   "甜味",
+   "代糖饮"
+  ],
+  "related_recipe_ids": [
+   "R002"
+  ]
+ },
+ {
+  "id": "K009",
+  "category": "recipe",
+  "title": "菊花决明子茶",
+  "source": "《中华人民共和国药典》2020 年版；国家卫健委《既是食品又是中药材的物质目录》",
+  "source_ids": [
+   "S03",
+   "S04"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-18T10:00:00+08:00",
+  "tags": [
+   "用眼",
+   "久坐办公"
+  ],
+  "related_recipe_ids": [
+   "R003"
+  ]
+ },
+ {
+  "id": "K010",
+  "category": "recipe",
+  "title": "陈皮普洱茶",
+  "source": "《茶叶分类》GB/T 30766—2014；国家卫健委《既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S01",
+   "S04",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-17T10:00:00+08:00",
+  "tags": [
+   "饭后",
+   "解腻"
+  ],
+  "related_recipe_ids": [
+   "R004"
+  ]
+ },
+ {
+  "id": "K011",
+  "category": "recipe",
+  "title": "山楂荷叶茶",
+  "source": "国家卫健委《既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S04",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-16T10:00:00+08:00",
+  "tags": [
+   "饭后",
+   "消食"
+  ],
+  "related_recipe_ids": [
+   "R005"
+  ]
+ },
+ {
+  "id": "K012",
+  "category": "recipe",
+  "title": "山药莲子芡实粥",
+  "source": "《按照传统既是食品又是中药材的物质目录》；《中国居民膳食指南（2022）》；《药膳学》贵州中医药大学公开课",
+  "source_ids": [
+   "S04",
+   "S05",
+   "V13"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-15T10:00:00+08:00",
+  "tags": [
+   "主食",
+   "温和",
+   "早餐"
+  ],
+  "related_recipe_ids": [
+   "R006"
+  ]
+ },
+ {
+  "id": "K013",
+  "category": "recipe",
+  "title": "节气茶怎么搭（以春分为例）",
+  "source": "《茶叶分类》GB/T 30766—2014；《按照传统既是食品又是中药材的物质目录》；二十四节气茶（茶学科普）",
+  "source_ids": [
+   "S01",
+   "S04",
+   "V12"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-14T10:00:00+08:00",
+  "tags": [
+   "搭配",
+   "风味",
+   "节气"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K014",
+  "category": "scene",
+  "title": "熬夜之后喝什么",
+  "source": "《中国居民膳食指南（2022）》；EFSA《咖啡因安全性科学意见》（2015）",
+  "source_ids": [
+   "S05",
+   "S06"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-13T10:00:00+08:00",
+  "tags": [
+   "熬夜",
+   "提神"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K015",
+  "category": "scene",
+  "title": "饭后想喝茶",
+  "source": "《中国居民膳食指南（2022）》；《中国食物成分表》第 6 版",
+  "source_ids": [
+   "S05",
+   "S09"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-12T10:00:00+08:00",
+  "tags": [
+   "饭后",
+   "铁吸收"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K016",
+  "category": "scene",
+  "title": "睡前三小时",
+  "source": "EFSA《咖啡因安全性科学意见》（2015）；《中国成人失眠诊断与治疗指南（2017 版）》",
+  "source_ids": [
+   "S06",
+   "S07"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-11T10:00:00+08:00",
+  "tags": [
+   "睡眠",
+   "咖啡因"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K017",
+  "category": "scene",
+  "title": "办公室久坐",
+  "source": "《中国居民膳食指南（2022）》；EFSA《咖啡因安全性科学意见》（2015）",
+  "source_ids": [
+   "S05",
+   "S06"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-10T10:00:00+08:00",
+  "tags": [
+   "办公",
+   "饮水"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K018",
+  "category": "myth",
+  "title": "喝茶能减肥",
+  "source": "《中国居民膳食指南（2022）》；《中国食物成分表》第 6 版",
+  "source_ids": [
+   "S05",
+   "S09"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-09T10:00:00+08:00",
+  "tags": [
+   "减肥",
+   "辟谣"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K019",
+  "category": "myth",
+  "title": "浓茶解酒",
+  "source": "《中国居民膳食指南（2022）》；EFSA《咖啡因安全性科学意见》（2015）",
+  "source_ids": [
+   "S05",
+   "S06"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-08T10:00:00+08:00",
+  "tags": [
+   "解酒",
+   "辟谣"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K020",
+  "category": "myth",
+  "title": "茶越浓越养生",
+  "source": "陈宗懋主编《中国茶经》；《中国居民膳食指南（2022）》；EFSA《咖啡因安全性科学意见》（2015）",
+  "source_ids": [
+   "S02",
+   "S05",
+   "S06"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-07T10:00:00+08:00",
+  "tags": [
+   "浓茶",
+   "茶醉"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K021",
+  "category": "myth",
+  "title": "中药奶茶算不算养生",
+  "source": "《中国居民膳食指南（2022）》；《按照传统既是食品又是中药材的物质目录》",
+  "source_ids": [
+   "S05",
+   "S04",
+   "V14"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "pending",
+  "published_at": "2026-11-06T10:00:00+08:00",
+  "tags": [
+   "含糖饮料",
+   "营销话术"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K022",
+  "category": "symptom",
+  "title": "失眠",
+  "source": "《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期",
+  "source_ids": [
+   "S07"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-05T10:00:00+08:00",
+  "tags": [
+   "睡眠",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K023",
+  "category": "symptom",
+  "title": "上火",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-04T10:00:00+08:00",
+  "tags": [
+   "口腔溃疡",
+   "咽痛"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K024",
+  "category": "symptom",
+  "title": "胃胀",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-11-03T10:00:00+08:00",
+  "tags": [
+   "腹胀",
+   "消化"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K025",
+  "category": "symptom",
+  "title": "手脚发凉",
+  "source": "《中国实用内科杂志》雷诺现象诊治相关共识；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "末梢循环",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K026",
+  "category": "symptom",
+  "title": "咳嗽",
+  "source": "《咳嗽的诊断与治疗指南（2021）》，中华结核和呼吸杂志；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S05",
+   "S07"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "呼吸道",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K027",
+  "category": "symptom",
+  "title": "气血不足",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "贫血",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K028",
+  "category": "symptom",
+  "title": "眼睛干涩",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "用眼",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K029",
+  "category": "symptom",
+  "title": "消化不良",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "消化",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K030",
+  "category": "symptom",
+  "title": "解腻",
+  "source": "《中国居民膳食指南（2022）》；《中华人民共和国药典》2020 年版",
+  "source_ids": [
+   "S05",
+   "S03"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "解腻",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ },
+ {
+  "id": "K031",
+  "category": "symptom",
+  "title": "心慌心悸",
+  "source": "《中华人民共和国药典》2020 年版；《中国居民膳食指南（2022）》",
+  "source_ids": [
+   "S03",
+   "S05"
+  ],
+  "reviewer": "团队内容审核",
+  "status": "published",
+  "published_at": "2026-12-02T10:00:00+08:00",
+  "tags": [
+   "心血管",
+   "就医提示"
+  ],
+  "related_recipe_ids": []
+ }
+]

@@ -1,0 +1,46 @@
+{
+  "id": "K016",
+  "title": "睡前三小时",
+  "category": "scene",
+  "theme": "冲泡方法",
+  "conclusion": "睡前 3 小时内不喝含咖啡因的茶；咖啡因半衰期约 5 小时，单次约 100mg 接近入睡可影响入睡与深睡眠；不含咖啡因的花草茶可替代但控制量。",
+  "scope": {
+    "applies_to": "睡前饮品选择与咖啡因时点判断",
+    "conditions": "个体半衰期 3–7 小时不等；睡前 1 小时大量饮水会夜尿打断睡眠",
+    "excludes": "慢性失眠（每周 3 次以上、持续 3 个月）应就诊睡眠门诊/神内，不靠安神茶"
+  },
+  "evidence": {
+    "source_ids": [
+      "S06",
+      "S07"
+    ],
+    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补",
+    "locator_status": "partial",
+    "excerpt": "咖啡因的半衰期大约五小时，个体差异很大，从三小时到七小时都有。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S06 在线可核；S07 期刊页码待补。归冲泡主题（饮用时点）。"
+      }
+    ]
+  }
+}

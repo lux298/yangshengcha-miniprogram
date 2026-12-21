@@ -1,0 +1,46 @@
+{
+  "id": "K018",
+  "title": "喝茶能减肥",
+  "category": "myth",
+  "theme": "其他（辟谣）",
+  "conclusion": "茶对能量代谢影响很小，靠喝茶减重可忽略；减肥茶多靠番泻叶等刺激性泻药减水分，停用反弹；核心是能量平衡（少摄入 + 多活动）。",
+  "scope": {
+    "applies_to": "纠正「喝茶燃脂/减肥」认知",
+    "conditions": "EGCG 人体试验结果不一致、效应量小，且多用高浓度提取物而非日常泡茶",
+    "excludes": "茶的价值是替代含糖饮料；BMI≥24 或腰围超标应咨询营养科/内分泌科"
+  },
+  "evidence": {
+    "source_ids": [
+      "S05",
+      "S09"
+    ],
+    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",
+    "locator_status": "partial",
+    "excerpt": "体重管理的核心是能量平衡：每天摄入的能量小于消耗的能量。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S05、S09 页码待补。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "K004",
+  "title": "一杯茶里到底有多少咖啡因",
+  "category": "tea",
+  "theme": "冲泡方法",
+  "conclusion": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",
+  "scope": {
+    "applies_to": "日常饮茶的咖啡因量级与安全限量参考",
+    "conditions": "含量随茶类、投茶量、水温、浸泡时间变化，数字仅为量级参考",
+    "excludes": "不适用于个体耐受差异判断；不构成医疗建议；敏感者下午 3 点后避免含咖啡因茶"
+  },
+  "evidence": {
+    "source_ids": [
+      "S06",
+      "S09"
+    ],
+    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",
+    "locator_status": "partial",
+    "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S06 EFSA 在线可核；S09 页码待补。咖啡因限量只认 EFSA 口径，不采健康问答站说法。"
+      }
+    ]
+  }
+}

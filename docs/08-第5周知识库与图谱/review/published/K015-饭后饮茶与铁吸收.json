@@ -1,0 +1,46 @@
+{
+  "id": "K015",
+  "title": "饭后想喝茶",
+  "category": "scene",
+  "theme": "其他（场景）",
+  "conclusion": "饭后马上喝浓茶，多酚结合非血红素铁降低吸收率；健康人偶尔一次影响有限，贫血者、孕妇、素食者建议餐后 1 小时再喝且避免浓茶。",
+  "scope": {
+    "applies_to": "饭后饮茶时机与人群提示",
+    "conditions": "对植物性食物非血红素铁影响更明显；服铁剂前后 1 小时不喝茶",
+    "excludes": "不夸大对血红素铁的影响；不建议饭后大量饮茶稀释胃液"
+  },
+  "evidence": {
+    "source_ids": [
+      "S05",
+      "S09"
+    ],
+    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",
+    "locator_status": "partial",
+    "excerpt": "茶里的多酚类物质能与铁形成络合物，降低铁的吸收率。"
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-18",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-19",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-18",
+        "by": "于江楠",
+        "action": "初筛整理",
+        "note": "按规范字段整理结论、适用范围、出处定位与摘录"
+      },
+      {
+        "at": "2026-12-19",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S05、S09 页码待补。"
+      }
+    ]
+  }
+}
