@@ -49,3 +49,15 @@ node test.js
 
 - `isReferencable()` 曾用状态字符串查暂停集合（集合存的是词条 ID），导致暂停对状态判断失效——已修复为同时支持状态串和词条 ID 入参。
 - 主题分类原把药食同源、配方原料类归到「其他」，导致「配料比较」主题为 0 条——已修复 `_generate.py` 的 `theme_of()`，三主题现有词条：茶底辨识 3 / 冲泡方法 3 / 配料比较 9。这是截图第 1 天「选定三个主题」的真实 bug，已加回归测试锁定。
+
+## 2026-12-21 整改后的模块约定
+
+| 项 | 约定 |
+|---|---|
+| 数据规模 | 词条 36（真源 35 + 反例 1）、实体 197、关系 237 |
+| 关系证据 | 每条关系带 `evidence`：`paragraph`（段落号）/ `excerpt`（该段原文）/ `locator`（K00X 正文第 N 段 + 来源）/ `source_ids` |
+| 依据等级 | `support` = direct / card / derived；**只有 direct、card 计入有效关系** |
+| 关系可用性 | `relAvailable(r)`：随**所属词条的实时状态**判定，不再看关系自身的 status 字符串 |
+| 验收口径 | `acceptanceCount()`：目标取 `meta.targets`（30/50/100），通过条件 `count >= target`，未达标输出 `deficit` 与 `excluded_reasons` |
+| 构建链 | `node _dump_knowledge.js _knowledge_dump.json` → `py -3.14 _graph_build.py`（读 `_relations.py` + `review/**/*.json`）→ `py -3.14 _sync_delivery_xlsx.py` |
+| 回归 | `node test.js`，77 条断言，含暂停级联、证据错配、阈值不可下调 |

@@ -15,9 +15,18 @@
       "S04",
       "S05"
     ],
-    "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补",
+    "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补\n[S05·在线核验] 原文可查（中国营养学会·中国居民膳食指南官网，准则五/六）：http://dg.cnsoc.org/article/04/J4-AsD_DR3OLQMnHG0-jZA.html",
     "locator_status": "partial",
-    "excerpt": "饭后立刻大量喝茶，茶多酚会和非血红素铁结合，影响铁吸收。建议饭后三十分钟再喝。"
+    "excerpt": "饭后立刻大量喝茶，茶多酚会和非血红素铁结合，影响铁吸收。建议饭后三十分钟再喝。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "S01/S04 可核，S05 页码待补；茶多酚影响铁吸收另有 S12 支撑"
+    }
   },
   "review": {
     "editor": "于江楠",

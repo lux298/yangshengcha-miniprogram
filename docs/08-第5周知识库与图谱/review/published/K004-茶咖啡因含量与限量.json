@@ -14,9 +14,20 @@
       "S06",
       "S09"
     ],
-    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",
-    "locator_status": "partial",
-    "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。"
+    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）\n[S06·在线核验] 原文可查（EFSA 官方通俗版）：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；科学意见全文：https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf",
+    "locator_status": "verified",
+    "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "verified",
+      "verified_sources": [
+        "S06"
+      ],
+      "load_bearing_source": "S06",
+      "pending_sources": "S09 单杯含量页码待补"
+    }
   },
   "review": {
     "editor": "于江楠",

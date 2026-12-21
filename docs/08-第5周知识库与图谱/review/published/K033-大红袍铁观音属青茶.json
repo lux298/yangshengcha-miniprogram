@@ -1,0 +1,55 @@
+{
+  "id": "K033",
+  "title": "大红袍和铁观音是红茶吗",
+  "category": "tea",
+  "theme": "茶底辨识",
+  "conclusion": "大红袍、铁观音都属于青茶（乌龙茶），半发酵，不是红茶也不是绿茶；分类只看加工工艺与发酵程度，不看名字里的颜色字。",
+  "scope": {
+    "applies_to": "常见名茶的类别判断（大红袍、铁观音、冻顶乌龙等青茶）",
+    "conditions": "按 GB/T 30766—2014 以工艺与发酵程度分类：青茶为半发酵，核心工序含萎凋、做青、杀青、揉捻、干燥",
+    "excludes": "不用于判断具体商品的真伪与等级；不适用于再加工茶（如花茶）"
+  },
+  "evidence": {
+    "source_ids": [
+      "S01",
+      "S02"
+    ],
+    "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款（青茶＝半发酵）；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；\n[S02] 陈宗懋主编《中国茶经》，乌龙茶加工工序章节 / 页码待补（纸质书，无权威在线全文）",
+    "locator_status": "partial",
+    "excerpt": "国家标准 GB/T 30766—2014《茶叶分类》按加工工艺和产品品质特征，把茶叶分为绿茶、白茶、黄茶、青茶（乌龙茶）、红茶、黑茶六大基础茶类；青茶为半发酵茶。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "S01 青茶＝半发酵可核；S02 工序页码待补"
+    }
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-21",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-21",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-21",
+        "by": "于江楠",
+        "action": "新增词条",
+        "note": "整改补充第 1 条：补常见名茶分类误区，避免文案把大红袍写成红茶"
+      },
+      {
+        "at": "2026-12-21",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S01 青茶＝半发酵可在线核对；S02 工序细节页码待补，仅作参考，不单独承担结论"
+      }
+    ]
+  }
+}

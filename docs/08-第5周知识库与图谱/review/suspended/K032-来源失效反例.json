@@ -13,7 +13,16 @@
     "source_ids": [],
     "source_locator": "原网页链接 404 失效；无可用页码/章节定位；摘录无法回到原文",
     "locator_status": "missing",
-    "excerpt": ""
+    "excerpt": "",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "依据不足，未通过核验",
+      "status": "missing",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "G03 来源失效反例：原始资料链接失效、依据无法闭合；标记 suspended，验证检索排除、引用拦截、关联关系停用。复核通过前不可对外引用。"
+    }
   },
   "review": {
     "editor": "于江楠",

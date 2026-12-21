@@ -16,7 +16,16 @@
     ],
     "source_locator": "[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）；\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml",
     "locator_status": "partial",
-    "excerpt": "决明子含蒽醌类成分，有通便作用。脾虚容易腹泻的人、孕妇不建议喝。"
+    "excerpt": "决明子含蒽醌类成分，有通便作用。脾虚容易腹泻的人、孕妇不建议喝。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "S03 药典蒽醌条目页码待补"
+    }
   },
   "review": {
     "editor": "于江楠",

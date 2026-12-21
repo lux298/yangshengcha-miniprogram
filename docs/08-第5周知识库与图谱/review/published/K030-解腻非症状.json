@@ -14,9 +14,18 @@
       "S05",
       "S03"
     ],
-    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）",
+    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）\n[S05·在线核验] 原文可查（中国营养学会·中国居民膳食指南官网，准则五/六）：http://dg.cnsoc.org/article/04/J4-AsD_DR3OLQMnHG0-jZA.html",
     "locator_status": "partial",
-    "excerpt": "脂肪一旦吃进肚子里，是被消化吸收的，不会被茶“冲掉”。"
+    "excerpt": "脂肪一旦吃进肚子里，是被消化吸收的，不会被茶“冲掉”。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "概念澄清条目：不涉及疾病判断"
+    }
   },
   "review": {
     "editor": "于江楠",

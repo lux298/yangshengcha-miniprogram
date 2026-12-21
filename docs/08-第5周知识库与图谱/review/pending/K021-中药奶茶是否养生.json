@@ -17,7 +17,16 @@
     ],
     "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[V14] 编号待确认，未找到权威出处，待处置",
     "locator_status": "missing",
-    "excerpt": "“药食同源”回答的是原料身份，不是功效。"
+    "excerpt": "“药食同源”回答的是原料身份，不是功效。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "依据不足，未通过核验",
+      "status": "missing",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "状态 pending 待复核；另挂 V14（C 级，编号待确认、无权威出处），依据未闭合。作为「未审核不展示」演示反例，复核通过前不可对外引用。"
+    }
   },
   "review": {
     "editor": "于江楠",

@@ -16,7 +16,16 @@
     ],
     "source_locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",
     "locator_status": "partial",
-    "excerpt": "桂圆肉是干制品，含糖量在百分之六十以上，五颗大约八到十克糖；枸杞也含糖。"
+    "excerpt": "桂圆肉是干制品，含糖量在百分之六十以上，五颗大约八到十克糖；枸杞也含糖。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "S09 含糖量页码待补；配料与参数可由配方卡 R002 复核"
+    }
   },
   "review": {
     "editor": "于江楠",

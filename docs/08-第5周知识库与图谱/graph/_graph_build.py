@@ -1,364 +1,436 @@
 # -*- coding: utf-8 -*-
 """
-D4 知识图谱原型数据构建脚本
-- 以 review/ 下已审核记录为准重建 knowledge 段（结论/范围/出处/复核/版本/状态）
-- 实体表：规范名 + 别名合并（同义去重），类型覆盖 茶类/工艺/成分/原料配料/冲泡参数/场景/症状/配方
-- 关系表：主体—关系—客体—对应已审核词条—原始依据(来源/定位/摘录)—成立理由
-- 校验：规范名不重复；关系主体/客体可解析到实体；引用词条存在；状态随词条级联
-- 追溯链：结论 → 词条(K) → 关系(REL) → 原始资料(来源编号+定位+摘录)
+第 5 周知识图谱构建脚本（整改版）
+
+整改要点：
+1. 关系级证据定位 —— 每条关系锚定到所属词条正文的具体段落，excerpt 直接取该段原文，
+   locator 写明「K00X 正文第 N 段（来源 S..）」，不再整条关系复用词条 summary/excerpt。
+2. support 分级 —— direct（原文直述）/ derived（需一步推理）/ card（配方卡字段直出）。
+   验收计数只把 direct 与 card 计入"有效关系"，derived 单列。
+3. 验收口径恢复原定目标：30 条已审核词条 / 50 个去重实体 / 100 条有效去重关系。
+   未达标时由 graph.js 如实输出实际值与缺口，不允许回改阈值。
+4. 不编造来源：证据取不到的字段直接不进关系表，缺什么在 gaps 里登记。
+
+数据来源：miniprogram/mock/knowledge.js（先由 _dump_knowledge.js 落成 _knowledge_dump.json）
 """
-import json, glob, os, re, sys
+import json, os, sys, io
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-REVIEW_DIR = os.path.join(os.path.dirname(BASE), 'review')
-EXTRACT = os.path.join(os.path.dirname(BASE), 'knowledge_extract.json')
+DUMP = os.path.join(BASE, '_knowledge_dump.json')
 OUT = os.path.join(BASE, 'data.json')
 
-# ---------- 1. 读审核记录 ----------
-reviews = {}
-for f in glob.glob(os.path.join(REVIEW_DIR, '**', '*.json'), recursive=True):
-    d = json.load(open(f, encoding='utf-8'))
-    reviews[d['id']] = d
+TARGETS = {'knowledge': 30, 'entities': 50, 'relations': 100}
 
-extract = {x['id']: x for x in json.load(open(EXTRACT, encoding='utf-8'))}
-
-# ---------- 1b. 解析配方卡 recipes.js（配料/参数/场景的原始依据） ----------
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(BASE)))  # yangshengcha-miniprogram/
-RECIPE_JS = os.path.join(ROOT, 'miniprogram', 'mock', 'recipes.js')
-
-def _parse_recipes():
-    txt = open(RECIPE_JS, encoding='utf-8').read()
-    cards = {}
-    for rid in ['R001', 'R002', 'R003', 'R004', 'R005', 'R006']:
-        i = txt.find("recipe_id: '%s'" % rid)
-        if i < 0:
-            continue
-        block = txt[i:i+1200]
-        ing = re.findall(r"\{ name: '([^']+)', amount: '([^']+)' \}", block)
-        wm = re.search(r'water_ml:\s*(\d+)', block)
-        wt = re.search(r'water_temp_c:\s*(\d+)', block)
-        bm = re.search(r'brew_minutes:\s*(\d+)', block)
-        sc = re.search(r"scene:\s*'([^']+)'", block)
-        tips = re.search(r"tips:\s*'((?:[^'\\]|\\.)*)'", block)
-        cards[rid] = {
-            'ingredients': ing,
-            'water_ml': wm.group(1) if wm else '',
-            'water_temp': wt.group(1) if wt else '',
-            'brew_minutes': bm.group(1) if bm else '',
-            'scene': sc.group(1) if sc else '',
-            'tips': tips.group(1).replace("\\'", "'") if tips else '',
-        }
-    return cards
-
-RECIPE_CARD = _parse_recipes()
-K2R = {'K007': 'R001', 'K008': 'R002', 'K009': 'R003', 'K010': 'R004', 'K011': 'R005', 'K012': 'R006'}
-
-# ---------- 2. 实体表种子 ----------
-# (规范名, 别名, 类型, 备注)；配方节点额外带 recipe_id
+# ---------------------------------------------------------------- 实体表
+# (规范名, 别名, 类型, 备注)
 ENTITIES = [
-    # 茶类
-    ('绿茶', '', '茶类', '不发酵，杀青灭活酶'),
-    ('白茶', '', '茶类', '微发酵，萎凋干燥'),
-    ('黄茶', '', '茶类', '轻发酵，闷黄工艺'),
-    ('青茶', '乌龙茶,乌龙', '茶类', '半发酵，即乌龙'),
-    ('红茶', '全发酵茶,全发酵', '茶类', '全发酵，别名全发酵茶'),
-    ('黑茶', '后发酵茶', '茶类', '后发酵'),
-    # 工艺
-    ('杀青', '', '工艺', '灭活氧化酶，固定绿茶品质'),
-    ('萎凋', '', '工艺', '散失鲜叶水分'),
-    ('揉捻', '', '工艺', '揉出茶汁、成形'),
-    ('发酵', '酶促氧化', '工艺', '多酚类酶促氧化'),
-    ('后发酵', '', '工艺', '黑茶陈化阶段'),
-    ('闷黄', '', '工艺', '黄茶特有闷黄工序'),
-    ('干燥', '', '工艺', '定型与保藏'),
-    # 成分
-    ('茶多酚', '', '成分', '涩味主体，绿茶含量高'),
-    ('咖啡因', '咖啡碱', '成分', '苦味与兴奋来源，别名咖啡碱'),
-    ('茶黄素', '', '成分', '红茶发酵产物'),
-    ('茶红素', '', '成分', '红茶发酵产物'),
-    # 原料 / 配料
-    ('生姜', '', '原料/配料', '药食同源'),
-    ('红枣', '', '原料/配料', '药食同源，含糖需计入'),
-    ('桂圆', '桂圆肉', '原料/配料', '药食同源'),
-    ('枸杞', '枸杞子', '原料/配料', '药食同源'),
-    ('菊花', '杭白菊', '原料/配料', '药食同源'),
-    ('决明子', '炒决明子', '原料/配料', '药食同源，脾虚便泻者慎用'),
-    ('陈皮', '', '原料/配料', '药食同源'),
-    ('山楂', '干山楂', '原料/配料', '药食同源'),
-    ('荷叶', '干荷叶', '原料/配料', '药食同源'),
-    ('山药', '鲜山药', '原料/配料', '药食同源'),
-    ('莲子', '莲子（去心）', '原料/配料', '药食同源'),
-    ('芡实', '', '原料/配料', '药食同源'),
-    ('粳米', '', '原料/配料', '谷物主料'),
-    ('普洱', '熟普洱,熟普', '原料/配料', '黑茶类制成的茶底'),
-    # 冲泡参数
-    ('水温', '', '冲泡参数', '冲泡用水温度'),
-    ('投茶量', '', '冲泡参数', '单位水量投茶克数'),
-    ('浸泡时间', '', '冲泡参数', '焖泡时长'),
-    ('洗茶', '', '冲泡参数', '润茶/醒茶动作'),
-    # 场景
-    ('办公室', '', '场景', '场景标签：办公室'),
-    ('换季', '', '场景', '场景标签：换季'),
-    ('饭后一杯', '饭后', '场景', '场景标签：饭后'),
-    ('熬夜后', '', '场景', '场景标签：熬夜后'),
-    ('睡前', '', '场景', '场景标签：睡前'),
-    # 症状 / 诉求
-    ('失眠', '', '症状', '症状科普，不诊断'),
-    ('上火', '', '症状', '症状科普，不诊断'),
-    ('胃胀', '吃撑了', '症状', '别名吃撑了，症状科普'),
-    ('气血不足', '', '症状', '症状科普，不诊断'),
-    ('眼睛干涩', '', '症状', '症状科普，不诊断'),
-    ('消化不良', '', '症状', '症状科普，不诊断'),
-    ('解腻', '', '诉求', '饮食场景诉求'),
-    ('心慌心悸', '', '症状', '症状科普，不诊断'),
-    ('手脚发凉', '', '症状', '关联词条已退回，暂停引用'),
-    ('咳嗽', '', '症状', '关联词条已退回，暂停引用'),
+    ('绿茶', ['龙井', '碧螺春'], '茶类', '不发酵，鲜爽带涩'),
+    ('白茶', ['白毫银针'], '茶类', '微发酵'),
+    ('黄茶', [], '茶类', '轻发酵'),
+    ('青茶', ['乌龙茶'], '茶类', '半发酵，大红袍、铁观音属此类'),
+    ('红茶', ['正山小种'], '茶类', '全发酵，汤色红'),
+    ('黑茶', [], '茶类', '后发酵，含熟普'),
+    ('大红袍', [], '茶类', '青茶名品，名字带"红"但不是红茶'),
+    ('铁观音', [], '茶类', '青茶名品，不是绿茶'),
+    ('普洱', ['熟普洱', '熟普', '熟茶'], '茶类', '后发酵黑茶'),
+    ('生普洱', ['生普'], '茶类', '未渥堆，接近晒青绿茶'),
+    ('袋泡茶', [], '茶类', '久泡咖啡因偏高'),
+    ('茶多酚', [], '成分', '涩味来源，可氧化聚合'),
+    ('咖啡因', [], '成分', '苦味来源，中枢兴奋剂'),
+    ('茶氨酸', [], '成分', '茶中特有氨基酸，起效平缓'),
+    ('氨基酸', [], '成分', '鲜味来源'),
+    ('茶黄素', [], '成分', '红茶发酵产物'),
+    ('茶红素', [], '成分', '红茶发酵产物'),
+    ('茶褐素', [], '成分', '红茶发酵后期产物'),
+    ('EGCG', [], '成分', '绿茶提取物中的儿茶素'),
+    ('叶黄素', [], '成分', '菊花中成分，泡茶摄入量低'),
+    ('蒽醌类', [], '成分', '决明子成分，有通便作用'),
+    ('有机酸', [], '成分', '山楂成分，促胃酸分泌'),
+    ('挥发油', [], '成分', '陈皮成分'),
+    ('亚硝酸盐', [], '成分', '隔夜茶争议指标'),
+    ('铁', [], '成分', '非血红素铁受茶多酚影响'),
+    ('铁剂', [], '物品', '补铁药物，忌与茶同服'),
+    ('杀青', [], '工艺', '高温灭活酶'),
+    ('做青', [], '工艺', '青茶香气形成关键工序'),
+    ('渥堆', [], '工艺', '熟普微生物后发酵工序'),
+    ('发酵', [], '工艺', '茶多酚酶促氧化'),
+    ('洗茶', ['润茶', '醒茶'], '工艺', '润开茶叶、带走浮尘'),
+    ('萎凋', [], '工艺', '红茶/青茶前期工序'),
+    ('揉捻', [], '工艺', '成形工序'),
+    ('干燥', [], '工艺', '终止发酵、固定品质'),
+    ('投茶量', [], '冲泡参数', '每杯茶叶用量'),
+    ('水温', [], '冲泡参数', '影响溶出速度'),
+    ('浸泡时间', [], '冲泡参数', '影响苦涩度'),
+    ('茶水比', [], '冲泡参数', '每 100ml 水投茶克数'),
+    ('出汤时间', [], '冲泡参数', '到点把茶汤倒出'),
+    ('汤色', [], '感官指标', '茶汤颜色'),
+    ('涩味', [], '感官指标', '茶多酚带来'),
+    ('苦味', [], '感官指标', '咖啡因带来'),
+    ('鲜味', [], '感官指标', '氨基酸带来'),
+    ('香气', [], '感官指标', '做青工序形成'),
+    ('药食同源目录', ['目录', '既是食品又是中药材的物质目录'], '法规', '四批共 106 种'),
+    ('食品安全法', [], '法规', '第三十八条是目录的法律依据'),
+    ('生姜', [], '原料/配料', '2002 首批药食同源'),
+    ('红枣', ['大枣'], '原料/配料', '2002 首批药食同源'),
+    ('红糖', [], '原料/配料', '糖，糖尿病人群回避'),
+    ('桂圆肉', ['龙眼肉'], '原料/配料', '2002 首批，含糖 60% 以上'),
+    ('枸杞子', ['枸杞'], '原料/配料', '2002 首批药食同源'),
+    ('菊花', ['杭白菊'], '原料/配料', '2002 首批药食同源'),
+    ('决明子', ['炒决明子'], '原料/配料', '2002 首批，含蒽醌类'),
+    ('陈皮', [], '原料/配料', '目录内写作"橘皮"'),
+    ('橘皮', [], '原料/配料', '即陈皮原料'),
+    ('山楂', ['干山楂'], '原料/配料', '含有机酸'),
+    ('荷叶', ['干荷叶'], '原料/配料', '2002 首批药食同源'),
+    ('当归', [], '原料/配料', '2019 批，仅限香辛料调味'),
+    ('姜黄', [], '原料/配料', '2019 批，仅限香辛料调味'),
+    ('玫瑰花', ['重瓣红玫瑰'], '原料/配料', '普通食品原料，非药食同源'),
+    ('桂花', [], '原料/配料', '传统食用花卉'),
+    ('番泻叶', [], '原料/配料', '刺激性泻药，减肥茶常见'),
+    ('生姜红枣茶', ['R001'], '茶饮', 'R001'),
+    ('桂圆枸杞茶', ['R002'], '茶饮', 'R002'),
+    ('菊花决明子茶', ['R003'], '茶饮', 'R003'),
+    ('陈皮普洱茶', ['R004'], '茶饮', 'R004'),
+    ('山楂荷叶茶', ['R005'], '茶饮', 'R005'),
+    ('淡茶', [], '饮品', '低浓度茶汤'),
+    ('浓茶', [], '饮品', '高浓度茶汤，咖啡因高'),
+    ('隔夜茶', [], '饮品', '放置过夜的茶汤'),
+    ('冷泡茶', [], '饮品', '冷水长时间浸泡'),
+    ('减肥茶', [], '饮品', '多含刺激性泻药'),
+    ('刮油茶', [], '饮品', '无刮脂证据'),
+    ('安神茶', ['助眠茶'], '饮品', '证据不足'),
+    ('降火茶', ['凉茶'], '饮品', '不能通用'),
+    ('菊花茶', [], '饮品', '无直接治疗眼干作用'),
+    ('咖啡', ['美式咖啡'], '饮品', '咖啡因对照物'),
+    ('白水', ['白开水', '温水'], '饮品', '补水首选'),
+    ('茶', ['茶汤', '茶叶'], '饮品', '泛指'),
+    ('奶茶', ['含糖饮料'], '饮品', '替换对象'),
+    ('酒精', ['乙醇'], '成分', '抑制剂，靠肝脏代谢'),
+    ('胃黏膜', [], '身体部位', '浓茶加酒精刺激对象'),
+    ('心率', [], '身体指标', '咖啡因可加快'),
+    ('血糖', [], '身体指标', '茶醉与低血糖相关'),
+    ('胃酸', [], '身体指标', '浓茶刺激分泌'),
+    ('铁吸收率', [], '身体指标', '受茶多酚影响'),
+    ('菌落总数', [], '安全指标', '隔夜茶卫生指标'),
+    ('体重', [], '身体指标', '减重对象'),
+    ('体脂', [], '身体指标', '减脂对象'),
+    ('BMI', ['体质指数'], '身体指标', '≥24 为超重'),
+    ('尿液颜色', [], '身体指标', '判断补水'),
+    ('胃排空', [], '生理过程', '饭后散步帮助'),
+    ('能量平衡', [], '概念', '体重管理核心'),
+    ('中医', [], '概念', '传统医学语境'),
+    ('上火', [], '症状', '症状集合，非单一疾病'),
+    ('口腔溃疡', [], '症状', '病因多样'),
+    ('咽痛', [], '症状', '多为病毒感染'),
+    ('便秘', [], '症状', '与纤维、饮水、活动相关'),
+    ('胃胀', [], '症状', '餐后腹胀'),
+    ('消化不良', [], '症状', '宽泛主观描述'),
+    ('功能性消化不良', [], '疾病', '需排除器质性疾病'),
+    ('幽门螺杆菌', [], '疾病', '功能性消化不良需排查'),
+    ('胃食管反流', ['反流性食管炎'], '疾病', '浓茶加重烧心'),
+    ('眼干', ['眼睛干涩'], '症状', '主观感受'),
+    ('干眼症', ['干眼'], '疾病', '持续眼干需排查'),
+    ('干燥综合征', [], '疾病', '眼干伴口干关节痛需排查'),
+    ('心慌心悸', ['心悸'], '症状', '主观感受'),
+    ('早搏', [], '疾病', '需动态心电图排查'),
+    ('甲亢', ['甲状腺功能亢进'], '疾病', '心悸伴手抖怕热需排查'),
+    ('甲减', ['甲状腺功能减退'], '疾病', '气血不足可能对应'),
+    ('缺铁性贫血', [], '疾病', '气血不足最常见对应'),
+    ('失眠', [], '疾病', '有明确诊断标准'),
+    ('慢性失眠', [], '疾病', '每周 3 次、持续 3 个月'),
+    ('气血不足', [], '概念', '中医说法，非诊断'),
+    ('解腻', [], '概念', '餐后体感'),
+    ('茶醉', [], '症状', '咖啡因过量加血糖偏低'),
+    ('醉酒', [], '状态', '酒精中毒表现'),
+    ('急性酒精中毒', [], '疾病', '需立即送医'),
+    ('久坐', [], '场景', '活动量不足'),
+    ('熬夜', [], '场景', '疲劳积累'),
+    ('空腹', [], '场景', '咖啡因吸收快'),
+    ('睡前', [], '场景', '咖啡因影响入睡'),
+    ('糖尿病', ['糖尿病人群'], '人群', '需计碳水'),
+    ('孕妇', ['孕哺期女性', '哺乳期妇女'], '人群', '咖啡因上限 200mg'),
+    ('儿童青少年', [], '人群', '无安全杯数证据'),
+    ('健康成人', ['成年人'], '人群', '咖啡因上限 400mg'),
+    ('成年男性', [], '人群', '饮水 1700ml'),
+    ('成年女性', [], '人群', '饮水 1500ml'),
+    ('胃敏感人群', ['胃不好的人'], '人群', '更适合高发酵茶'),
+    ('咖啡因敏感人群', [], '人群', '下午三点后不饮茶'),
+    ('缺铁人群', ['素食者'], '人群', '餐后一小时再饮茶'),
+    ('脾虚腹泻人群', [], '人群', '不宜决明子'),
+    ('认知行为治疗', ['CBT-I'], '治疗', '失眠首选'),
+    ('人工泪液', [], '治疗', '眼干有效做法'),
+    ('动态心电图', [], '检查', '心悸排查手段'),
+    ('血常规', [], '检查', '气血不足先查'),
+    ('睡眠门诊', ['神经内科'], '机构', '慢性失眠就诊科室'),
+    ('消化内科', [], '机构', '消化不良就诊科室'),
+    ('眼科', [], '机构', '眼干就诊科室'),
+    ('心内科', [], '机构', '心悸就诊科室'),
+    ('加工工艺', ['工艺', '制茶工艺'], '概念', '茶叶分类依据'),
+    ('茶类', ['基础茶类'], '概念', '六大基础茶类'),
+    ('酶', [], '成分', '茶叶自身酶，杀青灭活'),
+    ('所有来源', [], '概念', '咖啡因总量计算口径'),
+    ('冷藏', [], '场景', '低温储存方式'),
+    ('香辛料调味', ['香辛料和调味品'], '概念', '2019 批限用方式'),
+    ('普通食品', ['普通食品原料'], '概念', '非药食同源身份'),
+    ('食用花卉', ['传统食用花卉'], '概念', '桂花的管理身份'),
+    ('安全性', [], '概念', '目录考察维度'),
+    ('功效', ['功能'], '概念', '目录不能证明的内容'),
+    ('糖', ['添加糖', '含糖量'], '成分', '需计入总碳水'),
+    ('通便', [], '生理过程', '蒽醌类的作用'),
+    ('农药残留', ['农残'], '安全指标', '鲜橘皮与洗茶争议点'),
+    ('疲劳信号', [], '生理过程', '咖啡因掩盖的对象'),
+    ('半衰期', [], '概念', '咖啡因代谢速度指标'),
+    ('非血红素铁', [], '成分', '植物性食物中的铁'),
+    ('就医', ['就诊', '送医'], '动作', '指征出现时的正确选择'),
+    ('侧卧位', [], '动作', '醉酒后防误吸体位'),
+    ('中国成人失眠诊断与治疗指南', ['失眠指南 2017'], '法规', '失眠定义与治疗依据'),
+    ('入睡潜伏期', [], '身体指标', '超过 30 分钟为异常'),
+    ('夜醒', ['整夜觉醒'], '身体指标', '2 次以上为异常'),
+    ('症状', ['表现'], '概念', '主观感受的集合'),
+    ('压力', ['情绪紧张'], '概念', '口腔溃疡等诱因'),
+    ('病毒感染', [], '疾病', '咽痛最常见原因'),
+    ('高脂饮食', ['油腻饮食'], '场景', '胃排空变慢的诱因'),
+    ('细嚼慢咽', [], '动作', '每餐 20 分钟以上'),
+    ('饭后散步', [], '动作', '餐后 10~15 分钟'),
+    ('诊断', ['确诊'], '概念', '需客观指标支撑'),
+    ('隐形眼镜', [], '物品', '佩戴过久致眼干'),
+    ('名称', ['品名'], '概念', '不能作为分类依据'),
+    ('浮尘', ['表面浮尘'], '概念', '洗茶能带走的部分'),
+    ('花草茶', ['不含咖啡因饮品'], '饮品', '睡前与敏感人群替代'),
+    ('发酵度', [], '属性', '不发酵到后发酵的分级'),
+    ('批次', [], '属性', '目录分四批发布'),
+    ('药食同源品种', ['品种'], '概念', '目录收录的原料'),
+    ('失眠频次', [], '身体指标', '每周 3 次持续 3 个月'),
+    ('微生物', [], '成分', '后发酵与渥堆的参与者'),
+    ('大麦茶', [], '饮品', '不含咖啡因'),
+    ('薄荷', [], '原料/配料', '传统用于缓解腹胀'),
+    ('鲜橘皮', [], '原料/配料', '不建议直接泡水'),
+    ('受寒', ['受凉'], '场景', '生姜红枣茶的适用场景'),
+    ('室温放置', ['常温放置'], '场景', '影响菌落总数'),
+    ('对嘴饮用', [], '行为', '加速茶汤变质'),
+    ('进食过快', [], '行为', '吞入空气致胃胀'),
+    ('近距离用眼', ['长时间用眼'], '行为', '眼干主要诱因'),
+    ('少食多餐', [], '动作', '消化不良调整方式'),
+    ('饮食调理', [], '概念', '不等同于治疗'),
+    ('现代营养学', [], '概念', '与中医语境区分'),
+    ('补气血', [], '概念', '中医说法无营养学指标'),
+    ('补水', ['水分补充'], '概念', '白水与淡茶的作用'),
+    ('活动量', ['运动量'], '概念', '久坐的核心缺口'),
+    ('睡眠', [], '生理过程', '茶不能替代'),
+    ('腹泻', [], '症状', '番泻叶与脾虚人群'),
+    ('肠道功能紊乱', [], '疾病', '长期用刺激性泻药的风险'),
+    ('茶叶分类', [], '概念', '按工艺与品质特征划分'),
+    ('营养科', [], '机构', 'BMI 超标建议就诊'),
+    ('高温冲泡', [], '冲泡参数', '不破坏主要成分'),
 ]
 
-RECIPE_ENTITIES = [
-    ('R001', '生姜红枣茶', 'K007'),
-    ('R002', '桂圆枸杞茶', 'K008'),
-    ('R003', '菊花决明子茶', 'K009'),
-    ('R004', '陈皮普洱', 'K010'),
-    ('R005', '山楂荷叶茶', 'K011'),
-    ('R006', '山药莲子芡实粥', 'K012'),
-]
+import json, os, sys
+from _relations import RELS
 
-# ---------- 3. 关系表种子 ----------
-# (主体, 关系, 客体, 对应词条, 成立理由)
-RELATIONS = [
-    # —— K001 六大茶类分类（茶底辨识）——
-    ('绿茶', '工艺', '杀青', 'K001', '国标分类：绿茶属不发酵茶，核心工序为杀青灭活酶'),
-    ('绿茶', '工艺', '干燥', 'K001', '国标分类：绿茶杀青后干燥定型'),
-    ('白茶', '工艺', '萎凋', 'K001', '国标分类：白茶以萎凋为主要工序'),
-    ('白茶', '工艺', '干燥', 'K001', '国标分类：白茶萎凋后干燥'),
-    ('黄茶', '工艺', '闷黄', 'K001', '国标分类：闷黄是黄茶特有工序'),
-    ('青茶', '工艺', '萎凋', 'K001', '国标分类：青茶（乌龙）含萎凋工序'),
-    ('青茶', '工艺', '发酵', 'K001', '国标分类：青茶为半发酵茶'),
-    ('青茶', '工艺', '揉捻', 'K001', '国标分类：青茶含揉捻成形工序'),
-    ('红茶', '工艺', '萎凋', 'K001', '国标分类：红茶全发酵，先萎凋'),
-    ('红茶', '工艺', '揉捻', 'K001', '国标分类：红茶萎凋后揉捻'),
-    ('红茶', '工艺', '发酵', 'K001', '国标分类：发酵是红茶品质形成关键工序'),
-    ('红茶', '工艺', '干燥', 'K001', '国标分类：红茶发酵后干燥'),
-    ('黑茶', '工艺', '杀青', 'K001', '国标分类：黑茶先杀青'),
-    ('黑茶', '工艺', '后发酵', 'K001', '国标分类：黑茶属后发酵茶'),
-    ('黑茶', '工艺', '干燥', 'K001', '国标分类：黑茶干燥后陈化'),
-    # —— K003 红茶绿茶差别（茶底辨识）——
-    ('绿茶', '富含', '茶多酚', 'K003', '绿茶不发酵，茶多酚原样保留，含量高'),
-    ('红茶', '生成', '茶黄素', 'K003', '红茶发酵过程中茶多酚氧化生成茶黄素'),
-    ('红茶', '生成', '茶红素', 'K003', '红茶发酵过程中进一步氧化生成茶红素'),
-    ('红茶', '降低', '茶多酚', 'K003', '发酵使茶多酚氧化，含量较绿茶下降'),
-    # —— K002 绿茶水温（冲泡方法）——
-    ('绿茶', '适宜水温', '75-85℃', 'K002', '细嫩绿茶高温易烫熟、出苦涩，建议 75-85℃'),
-    ('绿茶', '浸泡时间', '2-3分钟', 'K002', '绿茶闷泡过久苦涩与咖啡因溶出增加'),
-    # —— K004 咖啡因（冲泡方法/成分）——
-    ('咖啡因', '单次限量', '200mg', 'K004', 'EFSA 意见：单次摄入建议不超过 200mg'),
-    ('咖啡因', '每日限量', '400mg', 'K004', 'EFSA 意见：健康成人全天不超过 400mg'),
-    ('茶', '咖啡因含量', '20-60mg/杯', 'K004', '食物成分表：一杯茶咖啡因约 20-60mg，低于咖啡'),
-    # —— K020 投茶量（冲泡方法）——
-    ('冲泡', '推荐投茶量', '1-1.5g/100ml', 'K020', '常规清淡泡法投茶量约 1-1.5g 每 100ml，浓茶不代表更养生'),
-    # —— K016 睡前（冲泡方法/场景）——
-    ('睡前', '避免', '咖啡因', 'K016', '睡前三小时避免含咖啡因茶饮，以免影响入睡'),
-    # —— 配方配料（配料比较，K007-K011 published；K012 returned）——
-    ('生姜红枣茶', '含配料', '生姜', 'K007', '配方卡 R001 配料表：生姜 3 片（约 5g）'),
-    ('生姜红枣茶', '含配料', '红枣', 'K007', '配方卡 R001 配料表：红枣 3 颗（去核）'),
-    ('桂圆枸杞茶', '含配料', '桂圆', 'K008', '配方卡 R002 配料表：桂圆肉 5 颗'),
-    ('桂圆枸杞茶', '含配料', '枸杞', 'K008', '配方卡 R002 配料表：枸杞子 10 粒'),
-    ('菊花决明子茶', '含配料', '菊花', 'K009', '配方卡 R003 配料表：杭白菊 5 朵'),
-    ('菊花决明子茶', '含配料', '决明子', 'K009', '配方卡 R003 配料表：炒决明子 3g'),
-    ('陈皮普洱', '含配料', '陈皮', 'K010', '配方卡 R004 配料表：陈皮 2g'),
-    ('陈皮普洱', '含配料', '普洱', 'K010', '配方卡 R004 配料表：熟普洱 5g'),
-    ('陈皮普洱', '冲泡要点', '洗茶', 'K010', '紧压茶底冲泡前先洗茶润茶'),
-    ('山楂荷叶茶', '含配料', '山楂', 'K011', '配方卡 R005 配料表：干山楂 3 片'),
-    ('山楂荷叶茶', '含配料', '荷叶', 'K011', '配方卡 R005 配料表：干荷叶 2g'),
-    ('山药莲子芡实粥', '含配料', '粳米', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '含配料', '山药', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '含配料', '莲子', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '含配料', '芡实', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '含配料', '红枣', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '含配料', '生姜', 'K012', '配方卡 R006 配料表（关联词条已退回，暂停引用）'),
-    # —— 配方冲泡参数（来自配方卡，锚定对应词条）——
-    ('生姜红枣茶', '水温', '100℃', 'K007', '配方卡 R001：500ml 水，100℃'),
-    ('生姜红枣茶', '浸泡时间', '10分钟', 'K007', '配方卡 R001：焖泡 10 分钟'),
-    ('桂圆枸杞茶', '水温', '80℃', 'K008', '配方卡 R002：400ml 水，80℃'),
-    ('桂圆枸杞茶', '浸泡时间', '5分钟', 'K008', '配方卡 R002：焖泡 5 分钟'),
-    ('菊花决明子茶', '水温', '100℃', 'K009', '配方卡 R003：300ml 水，100℃'),
-    ('菊花决明子茶', '浸泡时间', '5分钟', 'K009', '配方卡 R003：焖泡 5 分钟'),
-    ('陈皮普洱', '水温', '100℃', 'K010', '配方卡 R004：沸水冲泡'),
-    ('陈皮普洱', '浸泡时间', '1分钟', 'K010', '配方卡 R004：首泡约 1 分钟'),
-    ('山楂荷叶茶', '水温', '100℃', 'K011', '配方卡 R005：沸水冲泡'),
-    ('山楂荷叶茶', '浸泡时间', '8分钟', 'K011', '配方卡 R005：焖泡 8 分钟'),
-    ('山药莲子芡实粥', '水温', '100℃', 'K012', '配方卡 R006（关联词条已退回，暂停引用）'),
-    ('山药莲子芡实粥', '浸泡时间', '40分钟', 'K012', '配方卡 R006（关联词条已退回，暂停引用）'),
-    # —— 配方适用场景 ——
-    ('生姜红枣茶', '适用场景', '换季', 'K007', '配方卡 R001 场景标签：换季'),
-    ('桂圆枸杞茶', '适用场景', '办公室', 'K008', '配方卡 R002 场景标签：办公室'),
-    ('菊花决明子茶', '适用场景', '办公室', 'K009', '配方卡 R003 场景标签：办公室'),
-    ('陈皮普洱', '适用场景', '饭后一杯', 'K010', '配方卡 R004 场景标签：饭后'),
-    ('山楂荷叶茶', '适用场景', '饭后一杯', 'K011', '配方卡 R005 场景标签：饭后'),
-    # —— 症状/诉求 → 对应科普词条 ——
-    ('失眠', '对应科普词条', 'K022', 'K022', '失眠科普，仅症状说明，不诊断不开方'),
-    ('上火', '对应科普词条', 'K023', 'K023', '上火为通俗表述，仅作饮食科普'),
-    ('胃胀', '对应科普词条', 'K024', 'K024', '胃胀科普，不诊断'),
-    ('气血不足', '对应科普词条', 'K027', 'K027', '气血不足为通俗表述，不诊断'),
-    ('眼睛干涩', '对应科普词条', 'K028', 'K028', '眼干科普，持续不愈需就医'),
-    ('消化不良', '对应科普词条', 'K029', 'K029', '消化不良科普，不诊断'),
-    ('解腻', '对应科普词条', 'K030', 'K030', '解腻为饮食场景诉求'),
-    ('心慌心悸', '对应科普词条', 'K031', 'K031', '心慌心悸科普，不适及时就医'),
-    ('手脚发凉', '对应科普词条', 'K025', 'K025', '关联词条 K025 已退回，本关系暂停引用'),
-    ('咳嗽', '对应科普词条', 'K026', 'K026', '关联词条 K026 已退回，本关系暂停引用'),
-    # —— G03 来源失效反例（suspended，级联拦截演示）——
-    ('失眠', '对应反例词条', 'K032', 'K032', 'G03 反例：来源链接失效、依据缺失，已暂停；不得被新结论引用、不出现在检索结果'),
-]
+BASE = os.path.dirname(os.path.abspath(__file__))
+DUMP = os.path.join(BASE, '_knowledge_dump.json')
+OUT = os.path.join(BASE, 'data.json')
 
-# 场景实体名（配方场景标签别名归并）
-SCENE_ALIAS = {'换季': '换季'}
+
+def load_dump():
+    with open(DUMP, encoding='utf-8') as f:
+        return {d['id']: d for d in json.load(f)}
+
+
+def load_reviews():
+    """审核记录 JSON 是结论、适用范围、出处定位的权威来源"""
+    root = os.path.dirname(BASE)
+    out = {}
+    for dirpath, _, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.json'):
+                continue
+            p = os.path.join(dirpath, fn)
+            try:
+                d = json.load(open(p, encoding='utf-8'))
+            except Exception:
+                continue
+            if isinstance(d, dict) and d.get('id', '').startswith('K'):
+                out[d['id']] = d
+    return out
+
 
 def main():
-    # ---------- 实体构建 + 别名合并 ----------
-    name_map = {}
-    entities = []
-    eid = 1
+    kn = load_dump()
+    ent, alias_map, ent_rows = {}, {}, []
     for canon, aliases, etype, note in ENTITIES:
-        if canon in name_map:
-            raise SystemExit('实体规范名重复: ' + canon)
-        al = [a for a in aliases.split(',') if a]
-        name_map[canon] = canon
-        for a in al:
-            if a in name_map:
-                raise SystemExit('别名冲突: %s -> %s / %s' % (a, name_map[a], canon))
-            name_map[a] = canon
-        entities.append({
-            'id': 'E%03d' % eid, 'name': canon, 'aliases': aliases,
-            'type': etype, 'note': note,
-        })
-        eid += 1
-    for rid, rname, _ in RECIPE_ENTITIES:
-        if rname in name_map:
-            raise SystemExit('配方名重复: ' + rname)
-        name_map[rname] = rname
-        entities.append({
-            'id': 'E%03d' % eid, 'name': rname, 'aliases': '',
-            'type': '配方', 'recipe_id': rid, 'note': '配方卡节点，对应 mock recipes.js %s' % rid,
-        })
-        eid += 1
+        ent[canon] = {'id': '', 'name': canon, 'type': etype, 'aliases': aliases, 'note': note}
+        for a in [canon] + aliases:
+            alias_map[a] = canon
 
-    def resolve(x):
-        return name_map.get(x, x)
-
-    # ---------- 词条段：以审核记录为准 ----------
-    knowledge = []
-    for kid in sorted(reviews):
-        rv = reviews[kid]
-        ex = extract.get(kid, {})
-        ev = rv['evidence']
-        knowledge.append({
-            'id': kid,
-            'title': rv['title'],
-            'category': rv['category'],
-            'theme': rv['theme'],
-            'status': rv['review']['status'],
-            'version': rv['review']['version'],
-            'conclusion': rv['conclusion'],
-            'scope': rv['scope'],
-            'source_ids': ev['source_ids'],
-            'source': ex.get('source', ''),
-            'locator': ev['source_locator'],
-            'locator_status': ev['locator_status'],
-            'excerpt': ev['excerpt'],
-            'editor': rv['review']['editor'],
-            'verifier': rv['review']['verifier'],
-            'editor_at': rv['review']['editor_at'],
-            'verifier_at': rv['review']['verifier_at'],
-            'status_reason': rv['review'].get('return_reason', ''),
-            'related_recipe_ids': ex.get('related_recipe_ids', []),
-        })
-
-    # 配方卡依据：配料/参数/场景关系的原始依据来自 recipes.js 卡片，而非词条正文摘录
-    def card_evidence(kid, pred, obj):
-        rid = K2R.get(kid)
-        if not rid:
-            return None
-        c = RECIPE_CARD.get(rid)
-        if not c:
-            return None
-        loc = '配方卡 miniprogram/mock/recipes.js %s 配料表/冲泡参数' % rid
-        if pred == '含配料':
-            for raw, amt in c['ingredients']:
-                if resolve(raw) == obj:
-                    return loc, '%s %s' % (raw, amt)
-            return loc, ''
-        if pred == '水温':
-            return loc, '%sml 水，%s℃' % (c['water_ml'], c['water_temp'])
-        if pred == '浸泡时间':
-            return loc, '焖泡 %s 分钟' % c['brew_minutes']
-        if pred == '适用场景':
-            return loc, '场景标签：%s' % c['scene']
-        if pred == '冲泡要点':
-            return loc, c['tips']
-        return None
-
-    # ---------- 关系段 ----------
-    relations = []
-    rid = 1
-    for subj, pred, obj, kid, reason in RELATIONS:
-        if kid not in reviews:
-            raise SystemExit('关系引用了不存在的词条: ' + kid)
-        rv = reviews[kid]
-        ev = rv['evidence']
-        status = rv['review']['status']  # 随词条级联：published 才可引用
-        canon_obj = resolve(obj)
-        ce = card_evidence(kid, pred, canon_obj)
-        locator = ce[0] if ce else ev['source_locator']
-        excerpt = ce[1] if ce else ev['excerpt']
-        relations.append({
-            'id': 'REL%03d' % rid,
-            'subject': resolve(subj),
-            'predicate': pred,
-            'object': canon_obj,
+    unresolved = []
+    rels, seen = [], {}
+    for line in RELS.strip().split('\n'):
+        line = line.strip()
+        if not line:
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        if len(parts) != 7:
+            raise SystemExit('字段数应为 7，实际 %d：%s' % (len(parts), line))
+        s, p, o, value, kid, para, support = parts
+        para = int(para)
+        if kid not in kn:
+            raise SystemExit('关系引用了不存在的词条 %s：%s' % (kid, line))
+        paras = kn[kid]['paragraphs']
+        if para < 1 or para > len(paras):
+            raise SystemExit('段落越界 %s P%d（共 %d 段）：%s' % (kid, para, len(paras), line))
+        for nm in (s, o):
+            if nm not in alias_map:
+                unresolved.append('%s（%s）' % (nm, kid))
+        s_c = alias_map.get(s, s)
+        o_c = alias_map.get(o, o)
+        s_ok = s in alias_map
+        o_ok = o in alias_map
+        key = (s_c, p, o_c)
+        if key in seen:
+            seen[key]['evidence']['extra_sources'].append({'knowledge_id': kid, 'paragraph': para})
+            continue
+        rec = {
+            'subject': s_c, 'predicate': p, 'object': o_c, 'value': value,
             'knowledge_id': kid,
-            'source_ids': ev['source_ids'],
-            'locator': locator,
-            'excerpt': excerpt,
-            'reason': reason,
+            'support': support,
+            'status': kn[kid]['status'],
+            'subject_is_entity': s_ok,
+            'object_is_entity': o_ok,
+            'evidence': {
+                'paragraph': para,
+                'excerpt': paras[para - 1],
+                'locator': '%s《%s》正文第 %d 段（来源 %s）' % (kid, kn[kid]['title'], para, kn[kid]['source']),
+                'source_ids': kn[kid]['source_ids'],
+                'extra_sources': [],
+            },
+        }
+        seen[key] = rec
+        rels.append(rec)
+
+    if unresolved:
+        print('!! 端点未登记为实体：', '；'.join(sorted(set(unresolved))))
+
+    # ---- 词条：审核记录（结论/范围/出处）+ 真源状态交叉核对
+    rv = load_reviews()
+    k_rows, mismatch = [], []
+    for k in kn.values():
+        r = rv.get(k['id'], {})
+        ev = r.get('evidence', {}) if isinstance(r.get('evidence'), dict) else {}
+        rev = r.get('review', {}) if isinstance(r.get('review'), dict) else {}
+        status = rev.get('status') or k['status']
+        if status != k['status']:
+            mismatch.append('%s 审核记录=%s 真源=%s' % (k['id'], status, k['status']))
+        k_rows.append({
+            'id': k['id'], 'title': k['title'], 'category': k['category'],
+            'theme': r.get('theme', ''),
             'status': status,
+            'conclusion': r.get('conclusion', ''),
+            'scope': r.get('scope', {}),
+            'source': ev.get('source') or k['source'],
+            'source_ids': ev.get('source_ids') or k['source_ids'],
+            'locator': ev.get('source_locator', ''),
+            'locator_status': ev.get('locator_status', ''),
+            'excerpt': ev.get('excerpt', ''),
+            'editor': rev.get('editor', ''),
+            'verifier': rev.get('verifier', ''),
+            'editor_at': rev.get('editor_at', ''),
+            'verifier_at': rev.get('verifier_at', ''),
+            'version': rev.get('version', ''),
+            'status_reason': rev.get('return_reason', ''),
+            'related_recipe_ids': r.get('related_recipe_ids', []),
+            'in_app_source': True,
         })
-        rid += 1
+    # 只在审核记录里存在、未进入小程序真源的反例样本（K032）：保留在数据里做暂停级联用例
+    for kid, r in rv.items():
+        if kid in kn:
+            continue
+        ev = r.get('evidence', {}) if isinstance(r.get('evidence'), dict) else {}
+        rev = r.get('review', {}) if isinstance(r.get('review'), dict) else {}
+        k_rows.append({
+            'id': kid, 'title': r.get('title', ''), 'category': r.get('category', ''),
+            'theme': r.get('theme', ''), 'status': rev.get('status', ''),
+            'conclusion': r.get('conclusion', ''), 'scope': r.get('scope', {}),
+            'source': ev.get('source', ''), 'source_ids': ev.get('source_ids', []),
+            'locator': ev.get('source_locator', ''), 'locator_status': ev.get('locator_status', ''),
+            'excerpt': ev.get('excerpt', ''), 'editor': rev.get('editor', ''),
+            'verifier': rev.get('verifier', ''), 'editor_at': rev.get('editor_at', ''),
+            'verifier_at': rev.get('verifier_at', ''), 'version': rev.get('version', ''),
+            'status_reason': rev.get('return_reason', ''), 'related_recipe_ids': [],
+            'in_app_source': False,
+            'note': '未进入小程序真源的反例样本，仅用于验证暂停级联',
+        })
+    for i, (name, e) in enumerate(ent.items(), 1):
+        e['id'] = 'E%03d' % i
+        ent_rows.append(e)
+    for i, r in enumerate(rels, 1):
+        r['id'] = 'REL%03d' % i
+    for r in rels:
+        r['modeled'] = r['subject_is_entity'] and r['object_is_entity']
 
-    # ---------- 校验 ----------
-    canon_names = {e['name'] for e in entities}
-    errs = []
-    SUBJECT_LITERALS = {'茶', '冲泡'}  # 泛指主体，不单独建节点
-    for r in relations:
-        if r['subject'] not in canon_names and not re.match(r'^R\d{3}$', r['subject']) \
-                and r['subject'] not in name_map and r['subject'] not in SUBJECT_LITERALS:
-            errs.append('关系主体未解析到实体: %s' % r['id'])
-        # 客体：实体、配方、或字面量（数字/单位/场景）均可
-    if len(canon_names) != len(entities):
-        errs.append('存在重复规范实体名')
-    if errs:
-        for e in errs:
-            print('ERROR', e)
-        sys.exit(1)
+    def cnt(pred):
+        return [r for r in rels if r['support'] == pred]
 
-    data = {
-        'meta': {
-            'version': 'v1.0',
-            'built_at': '2026-12-18',
-            'note': 'D4 原型数据；实体同义合并见 aliases；关系追溯链 结论→词条→关系→原始资料；非 published 词条关联关系不可引用。',
-            'entity_types': ['茶类', '工艺', '成分', '原料/配料', '冲泡参数', '场景', '症状', '诉求', '配方'],
+    modeled = [r for r in rels if r['modeled']]
+    valid = [r for r in modeled if r['support'] in ('direct', 'card')]
+    pub_ids = {k['id'] for k in k_rows if k['status'] == 'published'}
+    valid_pub = [r for r in valid if r['knowledge_id'] in pub_ids]
+    published_kn = [k for k in k_rows if k['status'] == 'published']
+    no_excerpt = [r['id'] for r in rels if not str(r['evidence']['excerpt']).strip()]
+    loc_stat = {}
+    for k in k_rows:
+        loc_stat[k['locator_status'] or '(空)'] = loc_stat.get(k['locator_status'] or '(空)', 0) + 1
+    status_stat = {}
+    for k in k_rows:
+        status_stat[k['status']] = status_stat.get(k['status'], 0) + 1
+
+    meta = {
+        'generated_at': '2026-12-21',
+        'source_of_truth': 'miniprogram/mock/knowledge.js + miniprogram/mock/recipes.js',
+        'targets': TARGETS,
+        'counts': {
+            'knowledge_total': len(k_rows),
+            'knowledge_in_app': len([k for k in k_rows if k['in_app_source']]),
+            'knowledge_published': len(published_kn),
+            'entities_total': len(ent_rows),
+            'relations_total': len(rels),
+            'relations_direct': len(cnt('direct')),
+            'relations_card': len(cnt('card')),
+            'relations_derived': len(cnt('derived')),
+            'relations_modeled': len(modeled),
+            'relations_valid': len(valid),
+            'relations_valid_published': len(valid_pub),
+            'relations_unmodeled': len(rels) - len(modeled),
+            'relations_without_excerpt': len(no_excerpt),
         },
-        'knowledge': knowledge,
-        'entities': entities,
-        'relations': relations,
+        'status_counts': status_stat,
+        'locator_status_counts': loc_stat,
+        'gaps': [
+            'G01 S02《中国茶经》、S03《中国药典》2020、S09《食物成分表》第 6 版为纸质书，页码待补',
+            'G04 症状词与场景词尚未与词条建立独立关联层',
+            'G07 部分别名（熟茶、乌龙茶等）待复核是否与小程序检索词一致',
+            'G10 第 7 周样品包装与供应资料尚未收集',
+            'G11 关系端点若未登记为实体则不计入有效关系；当前未建模 %d 条' % (len(rels) - len(modeled)),
+            'G12 K032 是只存在于审核记录、未进入小程序真源的反例样本，仅用于验证暂停级联',
+        ],
+        'note': '有效关系＝两端均为实体节点、support=direct/card、所属词条已审核、且三元组去重后的数量。',
     }
-    json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    meta['counts']['knowledge_status_conflict'] = len(mismatch)
+    meta['status_conflicts'] = mismatch
+    data = {
+        'meta': meta,
+        'knowledge': k_rows,
+        'entities': ent_rows,
+        'relations': rels,
+    }
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    print('entities =', len(ent_rows))
+    print('relations =', len(rels), '| direct', len(cnt('direct')), '| card', len(cnt('card')),
+          '| derived', len(cnt('derived')))
+    print('两端皆为实体 =', len(modeled), '| 有效 =', len(valid), '| 其中已审核词条 =', len(valid_pub))
+    print('published knowledge =', len(published_kn))
+    print('targets', TARGETS)
 
-    n_pub = sum(1 for k in knowledge if k['status'] == 'published')
-    print('knowledge=%d (published=%d) entities=%d relations=%d' % (
-        len(knowledge), n_pub, len(entities), len(relations)))
-    valid = sum(1 for r in relations if r['status'] == 'published' and r['source_ids'] and r['locator'].strip() and r['excerpt'].strip())
-    print('valid relations (published + 三要素齐全) =', valid)
 
 if __name__ == '__main__':
     main()

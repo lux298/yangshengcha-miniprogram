@@ -1,0 +1,56 @@
+{
+  "id": "K036",
+  "title": "一天喝几杯茶合适",
+  "category": "tea",
+  "theme": "冲泡方法",
+  "conclusion": "没有统一杯数标准，能对上的是咖啡因上限：健康成人全天≤400mg、单次≤200mg、孕哺≤200mg（全部来源总量）。按 200ml 淡茶 20–60mg 折算，约 4–6 杯淡茶为上限参考，浓茶大杯相应减少；茶不能替代白水。",
+  "scope": {
+    "applies_to": "日常饮茶的量级参考；办公室 / 熬夜 / 饭后等场景的总量控制",
+    "conditions": "以 EFSA 2015 咖啡因限量为准，且把咖啡、可乐、巧克力计入总量；饮水量按膳食指南 1700ml / 1500ml",
+    "excludes": "不等于推荐量；不适用于儿童青少年（证据不足）；不适用于需限液量的疾病人群"
+  },
+  "evidence": {
+    "source_ids": [
+      "S06",
+      "S05",
+      "S09"
+    ],
+    "source_locator": "[S06] EFSA《Scientific Opinion on the safety of caffeine》(2015)，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；原文可查：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；\n[S05] 《中国居民膳食指南（2022）》准则六 规律进餐、足量饮水（男 1700ml / 女 1500ml）；原文可查：http://dg.cnsoc.org/article/04/J4-AsD_DR3OLQMnHG0-jZA.html ；\n[S09] 《中国食物成分表》第 6 版，茶类咖啡因含量页码待补（纸质书）",
+    "locator_status": "partial",
+    "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "S06/S05 可核；S09 单杯含量页码待补"
+    }
+  },
+  "review": {
+    "editor": "于江楠",
+    "editor_role": "整理初筛",
+    "editor_at": "2026-12-21",
+    "verifier": "复核人B",
+    "verifier_role": "独立复核",
+    "verifier_at": "2026-12-21",
+    "version": "v1.0",
+    "status": "published",
+    "return_reason": "",
+    "review_log": [
+      {
+        "at": "2026-12-21",
+        "by": "于江楠",
+        "action": "新增词条",
+        "note": "整改补充第 4 条：把 K004 的限量与 K017 的饮水量合成“喝多少”口径，明确是上限推算不是推荐量"
+      },
+      {
+        "at": "2026-12-21",
+        "by": "复核人B",
+        "action": "复核通过",
+        "note": "S06、S05 均有官方在线原文；S09 单杯含量页码待补，折算区间已按 K004 已审核口径取 20–60mg"
+      }
+    ]
+  }
+}

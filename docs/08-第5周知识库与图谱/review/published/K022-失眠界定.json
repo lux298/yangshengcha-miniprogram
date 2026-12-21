@@ -13,9 +13,20 @@
     "source_ids": [
       "S07"
     ],
-    "source_locator": "[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补",
-    "locator_status": "partial",
-    "excerpt": "按《中国成人失眠诊断与治疗指南（2017 版）》的定义，失眠是指……一种主观体验。"
+    "source_locator": "[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补\n[S07·在线核验] 原文可查（指南 PDF）：http://medi-guide.meditool.cn/guidepdf/CFE79ADA-9BE3-5B44-0ED7-77608D9BD3EA.pdf ；中华神经科杂志 2018;51(5):324-335",
+    "locator_status": "verified",
+    "excerpt": "按《中国成人失眠诊断与治疗指南（2017 版）》的定义，失眠是指……一种主观体验。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "verified",
+      "verified_sources": [
+        "S07"
+      ],
+      "load_bearing_source": "S07",
+      "pending_sources": "定义、慢性标准、CBT-I 均见 S07 原文"
+    }
   },
   "review": {
     "editor": "于江楠",

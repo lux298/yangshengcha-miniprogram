@@ -15,7 +15,16 @@
     ],
     "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补",
     "locator_status": "partial",
-    "excerpt": "持续一侧手脚发凉、伴麻木、皮肤发白或发紫，要排查雷诺现象。"
+    "excerpt": "持续一侧手脚发凉、伴麻木、皮肤发白或发紫，要排查雷诺现象。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "依据不足，未通过核验",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "来源编号错配：正文引《中国实用内科杂志》雷诺现象诊治共识，但 source_ids 仅挂 S05（膳食指南），找不到可核验出处；需补登记正确来源编号或修正引用后重进 pending。"
+    }
   },
   "review": {
     "editor": "于江楠",

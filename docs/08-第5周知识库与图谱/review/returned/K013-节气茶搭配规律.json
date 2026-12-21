@@ -17,7 +17,16 @@
     ],
     "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\n[V12] 二十四节气茶（茶学科普视频），未找到权威在线出处，待替换或降级",
     "locator_status": "missing",
-    "excerpt": "共同点在于各司其职——果类提供酸甜，花类提供香气，茶底决定浓淡。"
+    "excerpt": "共同点在于各司其职——果类提供酸甜，花类提供香气，茶底决定浓淡。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "依据不足，未通过核验",
+      "status": "missing",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "挂 V12（二十四节气茶科普视频）为 C 级，未找到权威在线出处；需替换可靠来源或隔离 V12 相关表述后重进 pending。"
+    }
   },
   "review": {
     "editor": "于江楠",

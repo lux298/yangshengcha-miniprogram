@@ -15,8 +15,19 @@
       "S02"
     ],
     "source_locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",
-    "locator_status": "partial",
-    "excerpt": "两者的咖啡因含量差别其实不大，红茶并不比绿茶“温和”多少。"
+    "locator_status": "verified",
+    "excerpt": "两者的咖啡因含量差别其实不大，红茶并不比绿茶“温和”多少。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "verified",
+      "verified_sources": [
+        "S01"
+      ],
+      "load_bearing_source": "S01",
+      "pending_sources": "S02 纸质书页码待补"
+    }
   },
   "review": {
     "editor": "于江楠",

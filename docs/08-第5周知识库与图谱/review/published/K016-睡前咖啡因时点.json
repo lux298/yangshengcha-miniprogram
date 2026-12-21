@@ -14,9 +14,21 @@
       "S06",
       "S07"
     ],
-    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补",
-    "locator_status": "partial",
-    "excerpt": "咖啡因的半衰期大约五小时，个体差异很大，从三小时到七小时都有。"
+    "source_locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\n[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补\n[S06·在线核验] 原文可查（EFSA 官方通俗版）：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；科学意见全文：https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf\n[S07·在线核验] 原文可查（指南 PDF）：http://medi-guide.meditool.cn/guidepdf/CFE79ADA-9BE3-5B44-0ED7-77608D9BD3EA.pdf ；中华神经科杂志 2018;51(5):324-335",
+    "locator_status": "verified",
+    "excerpt": "咖啡因的半衰期大约五小时，个体差异很大，从三小时到七小时都有。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "verified",
+      "verified_sources": [
+        "S06",
+        "S07"
+      ],
+      "load_bearing_source": "S06",
+      "pending_sources": "两部分均有在线原文"
+    }
   },
   "review": {
     "editor": "于江楠",

@@ -15,7 +15,16 @@
     ],
     "source_locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",
     "locator_status": "partial",
-    "excerpt": "“隔夜茶致癌”，目前没有可靠证据支持。茶汤里的亚硝酸盐含量远低于饮用水和加工肉制品的限量。"
+    "excerpt": "“隔夜茶致癌”，目前没有可靠证据支持。茶汤里的亚硝酸盐含量远低于饮用水和加工肉制品的限量。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "仅 S02 纸质书，页码待补"
+    }
   },
   "review": {
     "editor": "于江楠",

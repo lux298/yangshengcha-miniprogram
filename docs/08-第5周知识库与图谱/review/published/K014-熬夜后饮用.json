@@ -14,9 +14,21 @@
       "S05",
       "S06"
     ],
-    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937",
-    "locator_status": "partial",
-    "excerpt": "熬夜后用浓茶提神，本质是用咖啡因把疲劳信号盖住。"
+    "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937\n[S05·在线核验] 原文可查（中国营养学会·中国居民膳食指南官网，准则五/六）：http://dg.cnsoc.org/article/04/J4-AsD_DR3OLQMnHG0-jZA.html\n[S06·在线核验] 原文可查（EFSA 官方通俗版）：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；科学意见全文：https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf",
+    "locator_status": "verified",
+    "excerpt": "熬夜后用浓茶提神，本质是用咖啡因把疲劳信号盖住。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "逐条打开来源核对：结论句是否出现在所引原文/条款中",
+      "status": "verified",
+      "verified_sources": [
+        "S06",
+        "S05"
+      ],
+      "load_bearing_source": "S06",
+      "pending_sources": "半衰期与限量以 S06 为准，饮水口径以 S05 为准"
+    }
   },
   "review": {
     "editor": "于江楠",

@@ -16,7 +16,16 @@
     ],
     "source_locator": "[S05] 《中国居民膳食指南（2022）》，人民卫生出版社，章节 / 页码待补；\n[S07] 《中国成人失眠诊断与治疗指南（2017 版）》，中华神经科杂志 2018 年第 51 卷第 5 期，页码待补",
     "locator_status": "partial",
-    "excerpt": "按病程分：少于 3 周为急性咳嗽，3—8 周为亚急性，超过 8 周为慢性咳嗽。"
+    "excerpt": "按病程分：少于 3 周为急性咳嗽，3—8 周为亚急性，超过 8 周为慢性咳嗽。",
+    "verification": {
+      "checked_at": "2026-12-21",
+      "by": "于江楠",
+      "method": "依据不足，未通过核验",
+      "status": "partial",
+      "verified_sources": [],
+      "load_bearing_source": "",
+      "pending_sources": "来源编号错配：正文引《咳嗽的诊断与治疗指南（2021）》，source_ids 却挂 S07（失眠指南）；需修正来源编号后重进 pending。"
+    }
   },
   "review": {
     "editor": "于江楠",
