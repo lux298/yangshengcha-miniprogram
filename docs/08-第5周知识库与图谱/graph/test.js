@@ -6,7 +6,7 @@
  *  ① 验收阈值必须是原定的 30 / 50 / 100，且通过条件为 count >= target
  *  ② 关系级依据：excerpt/paragraph/locator/source_ids 缺一即不计入有效关系
  *  ③ REL021 证据与结论一致（回归：曾经用只讲水温的摘录证明浸泡时间）
- *  ④ 暂停机制：暂停 K002 后 REL020/REL021 从检索、按词条查、按实体查、验收计数中同时消失
+ *  ④ 暂停机制：暂停 K001 后 REL001 从检索、按词条查、按实体查、验收计数中同时消失
  *  ⑤ 暂停不误伤其他词条；未达标时如实输出缺口；derived 不计入有效关系
  */
 const g = require('./graph')
@@ -32,7 +32,7 @@ const c0 = g.acceptanceCount()
 ok('目标写死 30/50/100', c0.targets.knowledge === 30 && c0.targets.entities === 50 && c0.targets.relations === 100, c0.targets)
 ok('词条 30 达标', c0.knowledge.count === 30 && c0.knowledge.pass === true && c0.knowledge.deficit === 0, c0.knowledge)
 ok('实体 197 达标', c0.entities.count === 197 && c0.entities.pass === true, c0.entities)
-ok('有效关系 237 达标', c0.relations.count === 237 && c0.relations.pass === true, c0.relations.count)
+ok('有效关系 117 达标', c0.relations.count === 117 && c0.knowledge.citable === 15 && c0.relations.excluded === 120 && c0.relations.pass === true, c0.relations.count)
 ok('三项全过', c0.all_pass === true)
 ok('通过条件为 >= 而非 >', c0.knowledge.target === 30 && c0.knowledge.pass === (c0.knowledge.count >= 30))
 
@@ -70,15 +70,17 @@ ok('REL021 是「绿茶—适宜—浸泡时间」', rOk.subject === '绿茶' &&
 ok('REL021 结论值为 2~3 分钟', rOk.value.indexOf('2~3') >= 0, rOk.value)
 ok('REL021 摘录包含「两到三分钟」而非只讲水温', rOk.evidence.excerpt.indexOf('两到三分钟') >= 0 && rOk.evidence.excerpt.indexOf('七十五到八十五度') < 0, rOk.evidence.excerpt)
 ok('REL021 出处定位到 K002 正文第 4 段', rOk.evidence.locator.indexOf('K002') >= 0 && rOk.evidence.paragraph === 4, rOk.evidence.locator)
-ok('REL021 可用', g.relAvailable(rOk) === true)
+ok('待核 REL021 禁止引用', !g.relAvailable(rOk))
 const b21 = g.getOriginalByRelation('REL021')
-ok('按关系查原文给出该段摘录', b21.chain.excerpt === rOk.evidence.excerpt && b21.available === true)
+ok('待核关系不泄露原文', b21.chain === null && b21.available === false)
 
 // 6. 按词条 / 按关系查询
 section('6. 演示 A/B · 查询与追溯链')
 const a2 = g.getRelationsByKnowledge('K002')
-ok('K002 命中关系', a2.ok === true && a2.relations.length === 10, a2.relations.length)
-ok('K002 的关系都带依据', a2.relations.every((r) => g.checkEvidence(r).valid))
+ok('待核词条无可引用关系', !a2.referencable && a2.relations.length === 0)
+ok('待核内容不进检索', !g.search('绿茶').knowledge.some(k => k.id === 'K002') &&
+  !g.search('绿茶').relations.some(r => r.knowledge_id === 'K002') &&
+  !g.getRelationsByEntity('绿茶').relations.some(r => r.knowledge_id === 'K002'))
 const a21 = g.getRelationsByKnowledge('K021')
 ok('pending 词条不返回关系', a21.referencable === false && a21.relations.length === 0)
 ok('不存在的词条 ok=false', g.getRelationsByKnowledge('K999').ok === false)
@@ -109,49 +111,46 @@ const w6 = g.week6CitableList()
 ok('清单分三档', w6.ok === true && typeof w6.summary.citable === 'number')
 ok('可直接引用 15 条', w6.summary.citable === 15, w6.summary)
 ok('需核对后引用 15 条', w6.summary.need_check === 15, w6.summary)
-ok('清单只含可引用词条', w6.citable.concat(w6.need_check).every((k) => g.isReferencable(k.id)))
+ok('清单只含可引用词条', w6.citable.every(k => g.isReferencable(k.id)) && w6.need_check.every(k => !g.isReferencable(k.id)))
 ok('三档合计等于已审核词条数', w6.summary.citable + w6.summary.need_check + w6.summary.not_citable === 30, w6.summary)
 
-// 10. 暂停级联（整改⑤ 核心）
-section('10. 暂停机制 · 暂停 K002 的级联')
-const before = g.acceptanceCount()
-const beforeSearch = g.search('绿茶')
-const beforeEntity = g.getRelationsByEntity('绿茶')
-const beforeIds = beforeEntity.relations.map((r) => r.id)
-const k002Before = g.getRelationsByKnowledge('K002').relations.map((r) => r.id)
-ok('暂停前 K002 在检索结果中', beforeSearch.knowledge.some((k) => k.id === 'K002'))
-ok('暂停前 K002 的关系含 REL020/REL021', k002Before.includes('REL020') && k002Before.includes('REL021'))
-ok('暂停前 REL021 出现在实体「绿茶」的查询结果中', beforeIds.includes('REL021'))
-
-const sus = g.suspendKnowledge('K002')
+// 10. 暂停前确认各查询入口均命中同一条已核实关系
+section('10. 已核实词条暂停及真实缺口统计')
+const hasFirst = result => result.relations.some(r => r.id === 'REL001')
+const hasTitle = () => g.search('六大茶类').knowledge.some(k => k.id === 'K001')
+ok('暂停前检索和实体均可查', hasTitle() && hasFirst(g.search('绿茶')) &&
+  hasFirst(g.getRelationsByEntity('绿茶')) && hasFirst(g.getRelationsByKnowledge('K001')))
+ok('暂停前可追溯', g.getOriginalByRelation('REL001').available)
+const sus = g.suspendKnowledge('K001')
 const after = g.acceptanceCount()
-const afterSearch = g.search('绿茶')
-const afterEntity = g.getRelationsByEntity('绿茶')
-const afterIds = afterEntity.relations.map((r) => r.id)
-const removed = beforeIds.filter((id) => !afterIds.includes(id))
+ok('暂停影响12条关系', sus.ok && sus.cascade_ok && sus.affected_relations.length === 12)
+ok('暂停后搜索和实体排除关系', !hasTitle() && !hasFirst(g.search('绿茶')) &&
+  !hasFirst(g.getRelationsByEntity('绿茶')) && !g.getRelationsByKnowledge('K001').relations.length)
+ok('暂停后原文和引用清单同步关闭', g.getOriginalByRelation('REL001').chain === null &&
+  !g.week6CitableList().citable.some(k => k.id === 'K001'))
+ok('其他已核实词条不受影响', g.isReferencable('K003') && g.getRelationsByKnowledge('K003').relations.length > 0)
+ok('暂停后重新统计', after.relations.count === 105 && after.relations.excluded === 132 &&
+  after.relations.excluded_reasons.some(r => r.id === 'REL001') && after.knowledge.citable === 14)
 
-ok('暂停成功', sus.ok === true && sus.suspended === 'K002')
-ok('影响 10 条关系', sus.affected_relations.length === 10, sus.affected_relations.length)
-ok('级联后无关系仍可用', sus.cascade_ok === true, sus.still_available)
-ok('K002 从检索中消失', !afterSearch.knowledge.some((k) => k.id === 'K002'))
-ok('REL020 从检索关系中消失', !afterSearch.relations.some((r) => r.id === 'REL020'))
-ok('REL021 从检索关系中消失', !afterSearch.relations.some((r) => r.id === 'REL021'))
-ok('REL020 从实体查询中消失', !afterIds.includes('REL020'))
-ok('REL021 从实体查询中消失', !afterIds.includes('REL021'))
-ok('按词条查 K002 返回空', g.getRelationsByKnowledge('K002').relations.length === 0)
-ok('REL021 按关系查原文不可用', g.getOriginalByRelation('REL021').available === false)
-ok('有效关系数减少 10 条', after.relations.count === before.relations.count - 10, [before.relations.count, after.relations.count])
-ok('暂停后仍在 100 条目标之上', after.relations.pass === true && after.relations.count >= 100, after.relations.count)
-ok('其他词条未被误伤：K022 仍可引用', g.isReferencable('K022') === true)
-ok('其他词条未被误伤：绿茶其余关系仍在', removed.every((id) => sus.affected_relations.includes(id)) && afterIds.length > 0, [removed, afterIds.length])
-
-// 11. 缺口如实输出
-section('11. 未达标时如实输出缺口（整改①）')
-const fakePack = (count, target) => ({ count, target, deficit: Math.max(0, target - count), pass: count >= target })
-ok('目标不可被数据反向覆盖', g.data.meta.targets.knowledge === 30 && g.data.meta.targets.relations === 100)
-ok('缺口计算口径正确', fakePack(28, 30).deficit === 2 && fakePack(28, 30).pass === false)
-ok('数据里带缺口登记', Array.isArray(g.data.meta.gaps) && g.data.meta.gaps.length > 0, g.data.meta.gaps.length)
-ok('暂停后验收结果仍输出 excluded 明细', Array.isArray(g.acceptanceCount().relations.excluded_reasons) && g.acceptanceCount().relations.excluded === 10)
+section('11. 正式验收入口的数量不足分支')
+ok('词条不足时阻断总验收', after.knowledge.count === 29 && after.knowledge.deficit === 1 &&
+  !after.knowledge.pass && after.entities.pass && after.relations.pass && !after.all_pass)
+g._suspended.delete('K001')
+const original = g.data.relations
+const originalTargets = g.data.meta.targets
+try {
+  const subset = original.filter(g.relAvailable).slice(0, 99)
+  g.data.relations = subset.concat({ ...subset[0], id: 'REL_DUP' })
+  g.data.meta.targets = { ...originalTargets, relations: 60 }
+  const short = g.acceptanceCount()
+  ok('重复三元组不能凑满100条', short.knowledge.pass && short.entities.pass &&
+    short.relations.count === 99 && short.relations.deficit === 1 && !short.relations.pass && !short.all_pass)
+} finally {
+  g.data.meta.targets = originalTargets
+  g.data.relations = original
+}
+ok('恢复原始输入', g.acceptanceCount().all_pass)
+ok('数据里带缺口登记', Array.isArray(g.data.meta.gaps) && g.data.meta.gaps.length > 0)
 
 // 12. 第1天功能回归
 section('12. 第1天 · 盘点与接手项')

@@ -17,7 +17,7 @@
  *  3. resolveEntity(name)          别名解析 / 同义合并
  *  4. getRelationsByEntity(name)   按实体查关系（支持别名）
  *  5. checkEvidence(relation)      关系级依据完整性校验
- *  6. isReferencable(statusOrId)   状态过滤，只有 published 可引用
+ *  6. isReferencable(id)   已发布且来源核实的词条可引用
  *  7. relAvailable(relation)       关系是否可用（随所属词条实时状态）
  *  8. suspendKnowledge(id)         暂停词条 + 级联失效
  *  9. search(keyword)              检索，排除不可引用内容
@@ -57,15 +57,14 @@ function _ids(v) {
   return String(v).split(/[,，;；]/).map((s) => s.trim()).filter(Boolean)
 }
 
-/** 只有 published 可对外引用；暂停优先于其它状态。入参可为状态串或词条 ID */
-function isReferencable(statusOrId) {
-  if (suspended.has(statusOrId)) return false
-  const k = knowledgeById(statusOrId)
-  if (k) {
-    if (suspended.has(k.id)) return false
-    return k.status === REFERENCABLE
-  }
-  return statusOrId === REFERENCABLE
+function isPublished(k) {
+  return !!k && k.status === REFERENCABLE && !suspended.has(k.id)
+}
+
+function isReferencable(id) {
+  const k = knowledgeById(id)
+  return isPublished(k) && k.locator_status === 'verified' &&
+    _ids(k.source_ids).length > 0 && !!String(k.locator || '').trim()
 }
 
 /** 关系级依据：段落号 + 原文摘录 + 出处定位 + 来源编号，缺一即无效 */
@@ -73,9 +72,9 @@ function checkEvidence(relation) {
   const ev = (relation && relation.evidence) || {}
   const missing = []
   if (_ids(ev.source_ids).length === 0) missing.push('source_ids')
-  if (!ev.locator || String(ev.locator).trim() === '') missing.push('locator')
-  if (!ev.excerpt || String(ev.excerpt).trim() === '') missing.push('excerpt')
-  if (!ev.paragraph || Number(ev.paragraph) < 1) missing.push('paragraph')
+  if (typeof ev.locator !== 'string' || !ev.locator.trim()) missing.push('locator')
+  if (typeof ev.excerpt !== 'string' || !ev.excerpt.trim()) missing.push('excerpt')
+  if (!Number.isInteger(ev.paragraph) || ev.paragraph < 1) missing.push('paragraph')
   const supportOk = VALID_SUPPORT.indexOf(relation && relation.support) >= 0
   if (!supportOk) missing.push('support')
   return { valid: missing.length === 0, missing, support: relation ? relation.support : null }
@@ -88,7 +87,7 @@ function checkEvidence(relation) {
  *  3) 关系级依据完整
  */
 function relAvailable(relation) {
-  if (!relation) return false
+  if (!relation || relation.status !== REFERENCABLE) return false
   const k = relation.knowledge_id ? knowledgeById(relation.knowledge_id) : null
   if (!k || !isReferencable(k.id)) return false
   return checkEvidence(relation).valid
@@ -119,7 +118,8 @@ function getOriginalByRelation(id) {
   const available = relAvailable(r)
   let reason = ''
   if (!available) {
-    if (!k || !isReferencable(k.id)) reason = '关联词条不可引用'
+    if (r.status !== REFERENCABLE) reason = '关系未发布'
+    else if (!k || !isReferencable(k.id)) reason = '关联词条不可引用'
     else if (VALID_SUPPORT.indexOf(r.support) < 0) reason = '依据等级为 ' + r.support + '，不计入有效关系'
     else reason = '依据不完整：缺 ' + evidence.missing.join('/')
   }
@@ -127,14 +127,14 @@ function getOriginalByRelation(id) {
     ok: true,
     available,
     reason,
-    chain: {
+    chain: available ? {
       relation: { id: r.id, subject: r.subject, predicate: r.predicate, object: r.object, value: r.value || '' },
       knowledge: k ? { id: k.id, title: k.title, status: k.status, conclusion: k.conclusion, scope: k.scope } : null,
       source_ids: _ids(ev.source_ids),
       locator: ev.locator || '',
       paragraph: ev.paragraph || null,
       excerpt: ev.excerpt || '',
-    },
+    } : null,
     evidence,
   }
 }
@@ -180,7 +180,12 @@ function search(keyword) {
   if (!kw) return { ok: false, error: '关键词为空' }
   const hit = (v) => String(v || '').indexOf(kw) >= 0
   const knowledge = data.knowledge.filter((k) => isReferencable(k.id) && (hit(k.title) || hit(k.conclusion) || hit(k.source)))
-  const entities = data.entities.filter((e) => hit(e.name) || hit(e.aliases) || hit(e.type))
+  const visible = new Set()
+  data.relations.filter(relAvailable).forEach((r) => {
+    visible.add(r.subject)
+    visible.add(r.object)
+  })
+  const entities = data.entities.filter((e) => visible.has(e.name) && (hit(e.name) || hit(e.aliases) || hit(e.type)))
   const relations = data.relations.filter(
     (r) => relAvailable(r) && (hit(r.subject) || hit(r.predicate) || hit(r.object) || hit(r.value))
   )
@@ -189,11 +194,23 @@ function search(keyword) {
 
 /** 验收计数：原定目标 30 / 50 / 100，未达标如实输出缺口 */
 function acceptanceCount() {
-  const targets = data.meta.targets
-  const knowledge = data.knowledge.filter((k) => isReferencable(k.id)).length
+  const targets = { knowledge: 30, entities: 50, relations: 100 }
+  const knowledge = new Set(data.knowledge.filter(isPublished).map((k) => k.id)).size
+  const citable = new Set(data.knowledge.filter((k) => isReferencable(k.id)).map((k) => k.id)).size
   const entities = new Set(data.entities.map((e) => e.name)).size
-  const validRelations = data.relations.filter(relAvailable).length
-  const excluded = data.relations.filter((r) => !relAvailable(r))
+  const seen = new Set()
+  const excluded = []
+  for (const r of data.relations) {
+    const key = JSON.stringify([r.subject, r.predicate, r.object])
+    if (!relAvailable(r)) {
+      excluded.push({ id: r.id, reason: getOriginalByRelation(r.id).reason })
+    } else if (seen.has(key)) {
+      excluded.push({ id: r.id, reason: '重复关系' })
+    } else {
+      seen.add(key)
+    }
+  }
+  const validRelations = seen.size
   const pack = (count, target) => ({
     count,
     target,
@@ -202,11 +219,11 @@ function acceptanceCount() {
   })
   return {
     targets,
-    knowledge: pack(knowledge, targets.knowledge),
+    knowledge: { ...pack(knowledge, targets.knowledge), citable },
     entities: pack(entities, targets.entities),
     relations: Object.assign(pack(validRelations, targets.relations), {
       excluded: excluded.length,
-      excluded_reasons: excluded.map((r) => ({ id: r.id, reason: getOriginalByRelation(r.id).reason })),
+      excluded_reasons: excluded,
     }),
     all_pass: knowledge >= targets.knowledge && entities >= targets.entities && validRelations >= targets.relations,
   }
@@ -278,8 +295,8 @@ function handoverItems() {
 function week6CitableList() {
   const bucket = { verified: [], partial: [], missing: [] }
   data.knowledge.forEach((k) => {
-    if (!isReferencable(k.id)) return
-    const key = bucket[k.locator_status] ? k.locator_status : 'missing'
+    if (!isPublished(k)) return
+    const key = isReferencable(k.id) ? 'verified' : k.locator_status === 'partial' ? 'partial' : 'missing'
     bucket[key].push({ id: k.id, title: k.title, source_ids: k.source_ids, locator: k.locator })
   })
   return {
