@@ -1,6 +1,6 @@
 {
   "title": "第六周补做 · 可溯源问答核心题库实际运行记录",
-  "run_at": "2026-12-30T14:06:17.574Z",
+  "run_at": "2026-12-30T14:27:49.108Z",
   "package_version": "1.3.0",
   "production_entry": "miniprogram/services/qa.js#askQuestion（与 pages/qa/index.js 共用）",
   "evidence_source": "miniprogram/data/qa-graph.js（由 npm run sync:qa 从第五周 graph/data.json 生成）",

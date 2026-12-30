@@ -428,6 +428,7 @@ test('页面：证据加载失败退出加载并清空旧结果，恢复后重�
   assert.equal(page.data.status, 'error')
   assert.equal(page.data.loading, false)
   assert.equal(page.data.result, null)
+  assert.equal(page.data.contextLabel, '', '新问题失败时不得继续显示上一轮话题标签')
   assert.ok(page.data.errorText.includes('证据加载失败'))
 
   page.onToggleEvidenceFailure()

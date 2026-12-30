@@ -1,7 +1,7 @@
 # 第六周补做 · 可溯源问答核心题库实际运行记录
 
 > 本文件由 `node scripts/run-qa-bank.js --write` 从实际调用结果生成，不手工改写答案。
-> 运行入口：`miniprogram/services/qa.js#askQuestion（与 pages/qa/index.js 共用）`。运行时间：2026-12-30T14:06:17.574Z。
+> 运行入口：`miniprogram/services/qa.js#askQuestion（与 pages/qa/index.js 共用）`。运行时间：2026-12-30T14:27:49.108Z。
 > 证据：`miniprogram/data/qa-graph.js（由 npm run sync:qa 从第五周 graph/data.json 生成）`；运行前后均恢复正式数据；不启用暂停或故障模拟。
 
 **汇总：20 / 20 通过。**

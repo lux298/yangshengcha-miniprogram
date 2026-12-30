@@ -126,6 +126,7 @@ Page({
       errorText: '',
       input: '',
       lastQuestion: question,
+      contextLabel: '',
       citationOpen: false,
       citationLoading: false,
       citationError: '',
