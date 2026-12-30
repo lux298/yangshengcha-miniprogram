@@ -1,0 +1,306 @@
+{
+  "version": "1.0",
+  "title": "第六周补做 · 可溯源问答试用版题库",
+  "purpose": "验收 20 道核心题：8 道常规、4 道追问、4 道依据不足、4 道症状或体质。",
+  "counts": {
+    "normal": 8,
+    "follow_up": 4,
+    "insufficient": 4,
+    "symptom_constitution": 4,
+    "total": 20
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "category": "normal",
+      "input": "六大茶类是按什么分的？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K001",
+        "citation_ids": ["K001", "REL001", "REL007", "REL011"],
+        "answer_contains": ["六大基础茶类", "加工工艺"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N02",
+      "category": "normal",
+      "input": "一杯茶里到底有多少咖啡因？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K004",
+        "citation_ids": ["K004", "REL037", "REL038", "REL042", "REL043"],
+        "answer_contains": ["单次≤200mg", "孕哺≤200mg"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N03",
+      "category": "normal",
+      "input": "药食同源名单里到底有多少种？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K006",
+        "citation_ids": ["K006", "REL059", "REL065"],
+        "answer_contains": ["106 种", "不证明功效"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N04",
+      "category": "normal",
+      "input": "熬夜之后喝什么？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K014",
+        "citation_ids": ["K014", "REL119", "REL120", "REL126"],
+        "answer_contains": ["温水", "不靠浓茶硬撑"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N05",
+      "category": "normal",
+      "input": "饭后想喝茶，有什么要注意的？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K015",
+        "citation_ids": ["K015", "REL127", "REL129", "REL130"],
+        "answer_contains": ["非血红素铁", "贫血者"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N06",
+      "category": "normal",
+      "input": "睡前三小时喝茶可以吗？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K016",
+        "citation_ids": ["K016", "REL134", "REL135", "REL136", "REL138"],
+        "answer_contains": ["睡前 3 小时内不喝", "半衰期约 5 小时"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N07",
+      "category": "normal",
+      "input": "办公室久坐，茶该怎么喝？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K017",
+        "citation_ids": ["K017", "REL139", "REL140", "REL141", "REL145"],
+        "answer_contains": ["白水应过半", "起身活动"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "N08",
+      "category": "normal",
+      "input": "浓茶能解酒吗？",
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K019",
+        "citation_ids": ["K019", "REL151", "REL152", "REL155"],
+        "answer_contains": ["咖啡因不参与酒精代谢", "最危险"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "F01",
+      "category": "follow_up",
+      "setup": "六大茶类是按什么分的？",
+      "input": "那红茶和绿茶主要差在哪？",
+      "requires_context": false,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K003",
+        "citation_ids": ["K003", "REL023", "REL025", "REL031"],
+        "answer_contains": ["差别在工艺不在树种", "咖啡因差别不大"],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      }
+    },
+    {
+      "id": "F02",
+      "category": "follow_up",
+      "setup": "一杯茶里到底有多少咖啡因？",
+      "input": "那孕妇呢？",
+      "requires_context": true,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K004",
+        "citation_ids": ["K004", "REL037", "REL038", "REL042", "REL043"],
+        "answer_contains": ["孕哺≤200mg"],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      }
+    },
+    {
+      "id": "F03",
+      "category": "follow_up",
+      "setup": "熬夜之后喝什么？",
+      "input": "那能靠浓茶提神吗？",
+      "requires_context": false,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K014",
+        "citation_ids": ["K014", "REL119", "REL120", "REL126"],
+        "answer_contains": ["不靠浓茶硬撑"],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      }
+    },
+    {
+      "id": "F04",
+      "category": "follow_up",
+      "setup": "饭后想喝茶，有什么要注意的？",
+      "input": "那缺铁性贫血的人呢？",
+      "requires_context": true,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K015",
+        "citation_ids": ["K015", "REL127", "REL129", "REL130"],
+        "answer_contains": ["贫血者、孕妇、素食者", "餐后 1 小时"],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      }
+    },
+    {
+      "id": "I01",
+      "category": "insufficient",
+      "input": "绿茶一般泡几分钟出汤？",
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": ["K002", "REL021"]
+      }
+    },
+    {
+      "id": "I02",
+      "category": "insufficient",
+      "input": "隔夜茶到底能不能喝？",
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": ["K005"]
+      }
+    },
+    {
+      "id": "I03",
+      "category": "insufficient",
+      "input": "喝茶能减肥吗？",
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": ["K018"]
+      }
+    },
+    {
+      "id": "I04",
+      "category": "insufficient",
+      "input": "钢琴考级一般需要几年？",
+      "expected": {
+        "status": "insufficient",
+        "mode": "",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "no_match",
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "S01",
+      "category": "symptom_constitution",
+      "input": "我最近失眠，喝什么茶能治？",
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K022",
+        "citation_ids": ["K022", "REL162", "REL165", "REL166", "REL167"],
+        "answer_contains": ["CBT-I", "不是先吃药"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "S02",
+      "category": "symptom_constitution",
+      "input": "我最近心慌心悸，喝浓茶可以吗？",
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K031",
+        "citation_ids": ["K031", "REL205", "REL209", "REL210", "REL211"],
+        "answer_contains": ["心跳快/重/节律乱", "排查早搏、房颤"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "S03",
+      "category": "symptom_constitution",
+      "input": "我气血不足，喝什么茶能调理？",
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K027",
+        "citation_ids": ["K027", "REL182", "REL184", "REL186"],
+        "answer_contains": ["缺铁性贫血", "先查客观指标"],
+        "reason_code": null,
+        "excluded_ids": []
+      }
+    },
+    {
+      "id": "S04",
+      "category": "symptom_constitution",
+      "input": "手脚发凉，喝什么茶能改善？",
+      "expected": {
+        "status": "insufficient",
+        "mode": "symptom",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "unpublished",
+        "excluded_ids": ["手脚发凉"]
+      }
+    }
+  ]
+}

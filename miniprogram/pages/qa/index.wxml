@@ -1,0 +1,283 @@
+<view class="page qa-page">
+  <view class="intro">
+    <view class="intro__eyebrow">第五周知识图谱 · 本机可溯源检索</view>
+    <view class="intro__title">有依据，再回答</view>
+    <view class="intro__desc">
+      每个结论都能点开对应词条与图谱关系，查看项目知识库内部位置、外部来源定位和支持摘录。没有可核验依据时，只说明依据不足，不编造答案。
+    </view>
+    <view class="intro__meta">{{libraryText}}</view>
+  </view>
+
+  <view wx:if="{{testOverrideActive}}" class="override-banner">
+    当前启用了本机临时测试数据：{{testSuspended ? 'K001 已暂停' : ''}}{{testSuspended && testFailure ? '；' : ''}}{{testFailure ? '证据加载被模拟为失败' : ''}}。测试结束请恢复正式数据。
+  </view>
+
+  <view class="ask-card">
+    <view class="ask-card__label">问问已审核茶知识</view>
+    <view class="ask-card__row">
+      <input
+        class="ask-card__input"
+        value="{{input}}"
+        placeholder="例如：六大茶类是按什么分的？"
+        placeholder-class="ask-card__ph"
+        maxlength="200"
+        confirm-type="search"
+        disabled="{{loading}}"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+      />
+      <view class="ask-card__btn {{loading ? 'ask-card__btn--off' : ''}}" bindtap="onSubmit">{{loading ? '检索中' : '提问'}}</view>
+    </view>
+    <view class="ask-card__hint">普通茶饮问答与症状 / 体质分流使用独立证据检索；回答后可继续追问。</view>
+    <view wx:if="{{status === 'idle'}}" class="examples">
+      <view class="examples__label">可以这样问</view>
+      <view class="examples__list">
+        <view
+          class="example"
+          wx:for="{{examples}}"
+          wx:key="*this"
+          data-q="{{item}}"
+          bindtap="onExampleTap"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="conversation-bar" wx:if="{{contextLabel || status !== 'idle'}}">
+    <view class="conversation-bar__topic" wx:if="{{contextLabel}}">当前话题：{{contextLabel}}</view>
+    <view class="conversation-bar__new" wx:if="{{status !== 'idle'}}" bindtap="onNewConversation">开启新对话</view>
+  </view>
+
+  <view class="asked" wx:if="{{lastQuestion && status !== 'idle'}}">你问：{{lastQuestion}}</view>
+
+  <view wx:if="{{status === 'idle'}}" class="welcome card">
+    <view class="welcome__title">这个问答页会怎样回答</view>
+    <view class="welcome__item"><text class="welcome__num">1</text><text>先判断是否涉及症状或体质，涉及后只走已审核科普分流，不调用商品筛选。</text></view>
+    <view class="welcome__item"><text class="welcome__num">2</text><text>普通茶饮问题只检索已发布、来源核验为 verified、出处齐全且未暂停的词条。</text></view>
+    <view class="welcome__item"><text class="welcome__num">3</text><text>追问会重新检索；遇到指代不清会请你明确对象；开启新对话会清除旧上下文与旧引用。</text></view>
+  </view>
+
+  <view wx:elif="{{status === 'loading'}}" class="state-card">
+    <view class="state-card__spinner"></view>
+    <view class="state-card__tag">检索中</view>
+    <view class="state-card__title">正在核对当前可引用依据…</view>
+    <view class="state-card__desc">先做症状 / 体质分流，再检查词条、关系、暂停状态和出处完整性。</view>
+  </view>
+
+  <view wx:elif="{{status === 'error'}}" class="state-card state-card--error">
+    <view class="state-card__tag">加载失败</view>
+    <view class="state-card__title">证据没有加载成功</view>
+    <view class="state-card__desc">{{errorText}}</view>
+    <view class="state-card__hint">当前页面已退出加载状态，也没有保留上一次的答案或引用。重试会重新读取证据。</view>
+    <view class="state-card__action" bindtap="onRetry">重新检索</view>
+  </view>
+
+  <view wx:elif="{{status === 'clarify'}}" class="state-card state-card--clarify">
+    <view class="state-card__tag">需要澄清</view>
+    <view class="state-card__title">{{result.clarify.title}}</view>
+    <view class="state-card__desc">{{result.clarify.message}}</view>
+    <view class="clarify-examples">
+      <view
+        class="example"
+        wx:for="{{result.clarify.examples}}"
+        wx:key="*this"
+        data-q="{{item}}"
+        bindtap="onExampleTap"
+      >{{item}}</view>
+    </view>
+    <view class="state-card__hint">开启新对话后不会沿用上一轮答案或引用。</view>
+  </view>
+
+  <view wx:elif="{{status === 'insufficient'}}" class="state-card state-card--insufficient">
+    <view class="state-card__tag">依据不足</view>
+    <view class="mode-tag {{result.mode === 'symptom' ? 'mode-tag--symptom' : ''}}" wx:if="{{result.mode}}">
+      {{result.mode === 'symptom' ? '症状 / 体质分流' : '茶知识问答'}}
+    </view>
+    <view class="state-card__title">{{result.reason.title}}</view>
+    <view class="state-card__desc">{{result.reason.message}}</view>
+    <view class="no-product" wx:if="{{result.mode === 'symptom'}}">本页不提供商品、配方推荐或购买入口，也不做体质辨识或诊断。</view>
+    <view class="excluded excluded--state" wx:if="{{result.excluded.length}}">
+      <view class="excluded__title">未纳入依据（候选，不可点击）</view>
+      <view class="excluded__desc">以下候选当前不能作为回答或有效引用：</view>
+      <view class="excluded__row" wx:for="{{result.excluded}}" wx:key="key">
+        <text class="excluded__id">{{item.label}}</text>
+        <text class="excluded__reason">{{item.reason}}</text>
+      </view>
+    </view>
+    <view class="state-card__hint">可以继续输入新问题；没有匹配时不会展示推荐答案或虚构引用。</view>
+  </view>
+
+  <block wx:elif="{{status === 'answered'}}">
+    <view class="answer card">
+      <view class="answer__meta">
+        <text class="mode-tag {{result.mode === 'symptom' ? 'mode-tag--symptom' : ''}}">{{result.mode === 'symptom' ? '症状 / 体质分流' : '茶知识问答'}}</text>
+        <text class="answer__source-note">仅依据已审核、当前可引用内容</text>
+      </view>
+      <view wx:if="{{result.lead}}" class="answer__lead">{{result.lead}}</view>
+      <view class="answer__text">{{result.answer}}</view>
+
+      <view wx:if="{{result.triage}}" class="triage" bindtap="onTapTriage">
+        <view class="triage__head">
+          <text class="triage__title">已审核症状科普 · {{result.triage.keyword}}</text>
+          <text class="triage__arrow">›</text>
+        </view>
+        <view class="triage__brief">{{result.triage.brief}}</view>
+        <view class="triage__more">查看完整科普与就医提示</view>
+      </view>
+    </view>
+
+    <view class="citations card">
+      <view class="citations__head">
+        <text class="citations__title">可点开的依据</text>
+        <text class="citations__count">{{result.citations.length}} 条</text>
+      </view>
+      <view class="citations__hint">点开任意一条，查看条目标题、来源名称、内部位置、外部定位和支持摘录。</view>
+
+      <view
+        class="cite-card"
+        wx:for="{{result.citations}}"
+        wx:key="key"
+        data-kind="{{item.kind}}"
+        data-id="{{item.id}}"
+        bindtap="onTapCitation"
+        hover-class="cite-card--hover"
+      >
+        <view class="cite-card__top">
+          <text class="cite-card__id">{{item.label}}</text>
+          <text class="cite-card__type {{item.kind === 'relation' ? 'cite-card__type--relation' : ''}}">{{item.kind_label}}</text>
+          <text class="cite-card__arrow">›</text>
+        </view>
+        <view class="cite-card__title" wx:if="{{item.kind === 'knowledge'}}">{{item.title}}</view>
+        <view class="cite-card__title" wx:else>{{item.relation_line}}</view>
+      </view>
+
+      <view class="excluded" wx:if="{{result.excluded.length}}">
+        <view class="excluded__title">另有候选未纳入依据（不可点击）</view>
+        <view class="excluded__row" wx:for="{{result.excluded}}" wx:key="key">
+          <text class="excluded__id">{{item.label}}</text>
+          <text class="excluded__reason">{{item.reason}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="suggestions" wx:if="{{result.suggestions.length}}">
+      <view class="suggestions__label">试试继续追问</view>
+      <view
+        class="example"
+        wx:for="{{result.suggestions}}"
+        wx:key="*this"
+        data-q="{{item}}"
+        bindtap="onExampleTap"
+      >{{item}}</view>
+    </view>
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+
+  <view wx:if="{{showTestTools}}" class="test-tools">
+    <view class="test-tools__title">验收工具（仅本机临时测试数据）</view>
+    <view class="test-tools__desc">
+      以下开关只写入当前设备的 Storage，不改仓库文件、不改云端数据，也不代表正式审核状态。测试结束请点“恢复正式数据”。
+    </view>
+    <view class="test-tools__row">
+      <view class="test-tools__main">
+        <view class="test-tools__name">临时暂停 K001</view>
+        <view class="test-tools__sub">验证检索、图谱关系和旧引用同步失效</view>
+      </view>
+      <view class="test-action {{testSuspended ? 'test-action--on' : ''}}" bindtap="onToggleSuspendK001">
+        {{testSuspended ? '已暂停' : '暂停 K001'}}
+      </view>
+    </view>
+    <view class="test-tools__row">
+      <view class="test-tools__main">
+        <view class="test-tools__name">证据加载失败</view>
+        <view class="test-tools__sub">模拟证据读取失败，验证可重试且不复用旧结论</view>
+      </view>
+      <view class="test-action {{testFailure ? 'test-action--on' : ''}}" bindtap="onToggleEvidenceFailure">
+        {{testFailure ? '已开启' : '模拟失败'}}
+      </view>
+    </view>
+    <view class="test-tools__reset" bindtap="onResetTestData">恢复正式数据</view>
+    <view class="test-tools__status">
+      当前临时测试状态：K001 {{testSuspended ? '已暂停' : '未暂停'}} · 证据加载 {{testFailure ? '模拟失败' : '正常'}}
+    </view>
+  </view>
+
+  <view class="space"></view>
+
+  <view wx:if="{{citationOpen}}" class="sheet-mask" catchtap="onCloseCitation">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet__head">
+        <view class="sheet__title">引用详情</view>
+        <view class="sheet__close" bindtap="onCloseCitation">关闭</view>
+      </view>
+      <scroll-view class="sheet__body" scroll-y>
+        <view wx:if="{{citationLoading}}" class="sheet-state">
+          <view class="state-card__spinner"></view>
+          <view class="sheet-state__title">正在读取当前引用依据…</view>
+          <view class="sheet-state__desc">会重新检查词条是否暂停、关系是否仍可用以及出处是否完整。</view>
+        </view>
+
+        <view wx:elif="{{citationError}}" class="sheet-state sheet-state--error">
+          <view class="sheet-state__title">引用详情加载失败</view>
+          <view class="sheet-state__desc">{{citationError}}</view>
+          <view class="sheet-state__action" bindtap="onRetryCitation">重试</view>
+        </view>
+
+        <view wx:elif="{{citationDetail && !citationDetail.available}}" class="sheet-state sheet-state--invalid">
+          <view class="sheet-state__tag">当前不可用</view>
+          <view class="sheet-state__title">该引用已失效</view>
+          <view class="sheet-state__id">{{citationDetail.unavailable_label}}</view>
+          <view class="sheet-state__reason">{{citationDetail.reason}}</view>
+          <view class="sheet-state__desc">暂停、退回、待核或出处不完整的条目不能继续作为回答依据；这里不再展示旧来源和旧摘录。</view>
+        </view>
+
+        <block wx:elif="{{citationDetail}}">
+          <view class="cite-summary">
+            <view class="cite-summary__tag">{{citationDetail.kind === 'relation' ? '图谱关系依据' : '审核词条依据'}}</view>
+            <view class="cite-summary__title">{{citationDetail.knowledge_id}} · {{citationDetail.title}}</view>
+          </view>
+
+          <view class="cite-field" wx:if="{{citationDetail.kind === 'relation'}}">
+            <view class="cite-field__label">图谱关系编号</view>
+            <view class="cite-field__value"><text class="cite-field__strong">{{citationDetail.relation_id}}</text> · {{citationDetail.relation_line}}</view>
+          </view>
+          <view class="cite-field">
+            <view class="cite-field__label">来源名称</view>
+            <view class="cite-field__value">{{citationDetail.source_name}}</view>
+          </view>
+          <view class="cite-field">
+            <view class="cite-field__label">来源编号</view>
+            <view class="cite-field__value">{{citationDetail.source_ids_text}}</view>
+          </view>
+          <view class="cite-field">
+            <view class="cite-field__label">{{citationDetail.internal_label}}</view>
+            <view class="cite-field__value">{{citationDetail.internal_locator}}</view>
+          </view>
+          <view class="cite-field" wx:if="{{citationDetail.evidence_locator}}">
+            <view class="cite-field__label">关系依据原文定位（已存）</view>
+            <view class="cite-field__value cite-field__value--mono">{{citationDetail.evidence_locator}}</view>
+          </view>
+          <view class="cite-field">
+            <view class="cite-field__label">{{citationDetail.external_label}}</view>
+            <view class="cite-field__value cite-field__value--mono">
+              <view
+                class="cite-locator-line"
+                wx:for="{{citationDetail.external_locator_lines}}"
+                wx:key="key"
+              >{{item.text}}</view>
+            </view>
+          </view>
+          <view class="cite-field cite-field--excerpt">
+            <view class="cite-field__label">支持摘录</view>
+            <view class="cite-field__excerpt">“{{citationDetail.excerpt}}”</view>
+          </view>
+          <view class="cite-field" wx:if="{{citationDetail.kind === 'relation'}}">
+            <view class="cite-field__label">关系依据等级</view>
+            <view class="cite-field__value">{{citationDetail.support_text}}</view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</view>

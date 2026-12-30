@@ -11,7 +11,7 @@ const { getCartCount } = require('../../services/cart')
 
 Page({
   data: {
-    version: 'v1.2.0-experience',
+    version: 'v1.3.0-experience',
     dataSourceText: '',
     cloudEnvText: '',
     orderCount: 0,

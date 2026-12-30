@@ -53,6 +53,16 @@
       <view class="banner__deco banner__deco--2"></view>
     </view>
 
+    <!-- 可溯源问答入口：独立证据检索，不接商品搜索 -->
+    <view class="qa-entry" bindtap="onTapQa" hover-class="qa-entry--hover">
+      <view class="qa-entry__mark">问</view>
+      <view class="qa-entry__main">
+        <view class="qa-entry__title">可溯源问答</view>
+        <view class="qa-entry__desc">茶知识提问，答案可点开已审核依据</view>
+      </view>
+      <view class="qa-entry__go">去提问 ›</view>
+    </view>
+
     <!-- 知识精选：2 条，均来自已审核内容 -->
     <view class="section-head">
       <text class="section-title">知识精选</text>

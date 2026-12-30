@@ -143,6 +143,10 @@ Page({
     wx.switchTab({ url: '/pages/tea/index' })
   },
 
+  onTapQa() {
+    wx.navigateTo({ url: '/pages/qa/index' })
+  },
+
   onTapKnowledge(e) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({ url: '/pages/knowledge/detail?id=' + id })

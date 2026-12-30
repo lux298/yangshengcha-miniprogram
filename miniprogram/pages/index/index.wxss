@@ -190,6 +190,60 @@
   background: rgba(201, 169, 106, 0.14);
 }
 
+/* ================= 可溯源问答入口 ================= */
+.qa-entry {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 32rpx 8rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  border: 1rpx solid #e5e9df;
+}
+
+.qa-entry--hover {
+  background: #f9fbf7;
+}
+
+.qa-entry__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74rpx;
+  height: 74rpx;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(145deg, #e8f1e5, #c9dec9);
+  color: #3f6b4f;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.qa-entry__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.qa-entry__title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #26352b;
+}
+
+.qa-entry__desc {
+  margin-top: 5rpx;
+  font-size: 21rpx;
+  color: #8a9285;
+}
+
+.qa-entry__go {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  font-size: 22rpx;
+  color: #3f6b4f;
+}
+
 /* ================= 知识卡片 ================= */
 .kcard {
   margin: 0 32rpx 20rpx;

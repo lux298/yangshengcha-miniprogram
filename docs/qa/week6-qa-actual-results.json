@@ -1,0 +1,1789 @@
+{
+  "title": "第六周补做 · 可溯源问答核心题库实际运行记录",
+  "run_at": "2026-12-30T14:06:17.574Z",
+  "package_version": "1.3.0",
+  "production_entry": "miniprogram/services/qa.js#askQuestion（与 pages/qa/index.js 共用）",
+  "evidence_source": "miniprogram/data/qa-graph.js（由 npm run sync:qa 从第五周 graph/data.json 生成）",
+  "test_state": "运行前后均恢复正式数据；不启用暂停或故障模拟",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "categories": {
+      "normal": 8,
+      "follow_up": 4,
+      "insufficient": 4,
+      "symptom_constitution": 4,
+      "total": 20
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "category": "normal",
+      "setup": "",
+      "input": "六大茶类是按什么分的？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K001",
+        "citation_ids": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "answer_contains": [
+          "六大基础茶类",
+          "加工工艺"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "按 GB/T 30766—2014，茶叶依加工工艺与发酵程度分为绿茶、白茶、黄茶、青茶（乌龙）、红茶、黑茶六大基础茶类；发酵指茶多酚酶促氧化，并非微生物发酵（仅黑茶后发酵有微生物参与）。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K001",
+            "kind": "knowledge",
+            "id": "K001",
+            "label": "K001",
+            "kind_label": "审核词条",
+            "title": "六大茶类是按什么分的",
+            "display": "K001 · 六大茶类是按什么分的"
+          },
+          {
+            "key": "R:REL001",
+            "kind": "relation",
+            "id": "REL001",
+            "label": "REL001",
+            "kind_label": "图谱关系",
+            "title": "绿茶 · 工艺特点 · 不发酵",
+            "relation_line": "绿茶 · 工艺特点 · 不发酵",
+            "display": "REL001 · 绿茶 · 工艺特点 · 不发酵"
+          },
+          {
+            "key": "R:REL007",
+            "kind": "relation",
+            "id": "REL007",
+            "label": "REL007",
+            "kind_label": "图谱关系",
+            "title": "发酵 · 本质是 · 酶促氧化",
+            "relation_line": "发酵 · 本质是 · 酶促氧化",
+            "display": "REL007 · 发酵 · 本质是 · 酶促氧化"
+          },
+          {
+            "key": "R:REL011",
+            "kind": "relation",
+            "id": "REL011",
+            "label": "REL011",
+            "kind_label": "图谱关系",
+            "title": "茶叶分类 · 依据 · 不看名字",
+            "relation_line": "茶叶分类 · 依据 · 不看名字",
+            "display": "REL011 · 茶叶分类 · 依据 · 不看名字"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "tea-categories",
+          "knowledge_id": "K001",
+          "topic_label": "K001 · 六大茶类是按什么分的"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "tea-categories",
+          "knowledge_id": "K001",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N02",
+      "category": "normal",
+      "setup": "",
+      "input": "一杯茶里到底有多少咖啡因？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K004",
+        "citation_ids": [
+          "K004",
+          "REL037",
+          "REL038",
+          "REL042",
+          "REL043"
+        ],
+        "answer_contains": [
+          "单次≤200mg",
+          "孕哺≤200mg"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K004",
+            "kind": "knowledge",
+            "id": "K004",
+            "label": "K004",
+            "kind_label": "审核词条",
+            "title": "一杯茶里到底有多少咖啡因",
+            "display": "K004 · 一杯茶里到底有多少咖啡因"
+          },
+          {
+            "key": "R:REL037",
+            "kind": "relation",
+            "id": "REL037",
+            "label": "REL037",
+            "kind_label": "图谱关系",
+            "title": "淡茶 · 含 · 20~40mg/200ml",
+            "relation_line": "淡茶 · 含 · 20~40mg/200ml",
+            "display": "REL037 · 淡茶 · 含 · 20~40mg/200ml"
+          },
+          {
+            "key": "R:REL038",
+            "kind": "relation",
+            "id": "REL038",
+            "label": "REL038",
+            "kind_label": "图谱关系",
+            "title": "红茶 · 含 · 40~60mg/200ml",
+            "relation_line": "红茶 · 含 · 40~60mg/200ml",
+            "display": "REL038 · 红茶 · 含 · 40~60mg/200ml"
+          },
+          {
+            "key": "R:REL042",
+            "kind": "relation",
+            "id": "REL042",
+            "label": "REL042",
+            "kind_label": "图谱关系",
+            "title": "健康成人 · 每日上限 · 400mg",
+            "relation_line": "健康成人 · 每日上限 · 400mg",
+            "display": "REL042 · 健康成人 · 每日上限 · 400mg"
+          },
+          {
+            "key": "R:REL043",
+            "kind": "relation",
+            "id": "REL043",
+            "label": "REL043",
+            "kind_label": "图谱关系",
+            "title": "孕妇 · 每日上限 · 200mg",
+            "relation_line": "孕妇 · 每日上限 · 200mg",
+            "display": "REL043 · 孕妇 · 每日上限 · 200mg"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "caffeine",
+          "knowledge_id": "K004",
+          "topic_label": "K004 · 一杯茶里到底有多少咖啡因"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "caffeine",
+          "knowledge_id": "K004",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N03",
+      "category": "normal",
+      "setup": "",
+      "input": "药食同源名单里到底有多少种？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K006",
+        "citation_ids": [
+          "K006",
+          "REL059",
+          "REL065"
+        ],
+        "answer_contains": [
+          "106 种",
+          "不证明功效"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "「既是食品又是中药材」为法定目录，2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种，累计 106 种；目录只证明可食用，不证明功效。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K006",
+            "kind": "knowledge",
+            "id": "K006",
+            "label": "K006",
+            "kind_label": "审核词条",
+            "title": "药食同源名单里到底有多少种",
+            "display": "K006 · 药食同源名单里到底有多少种"
+          },
+          {
+            "key": "R:REL059",
+            "kind": "relation",
+            "id": "REL059",
+            "label": "REL059",
+            "kind_label": "图谱关系",
+            "title": "药食同源目录 · 收录 · 106 种",
+            "relation_line": "药食同源目录 · 收录 · 106 种",
+            "display": "REL059 · 药食同源目录 · 收录 · 106 种"
+          },
+          {
+            "key": "R:REL065",
+            "kind": "relation",
+            "id": "REL065",
+            "label": "REL065",
+            "kind_label": "图谱关系",
+            "title": "药食同源目录 · 不能证明 · 只证明能不能吃",
+            "relation_line": "药食同源目录 · 不能证明 · 只证明能不能吃",
+            "display": "REL065 · 药食同源目录 · 不能证明 · 只证明能不能吃"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "medicine-food-list",
+          "knowledge_id": "K006",
+          "topic_label": "K006 · 药食同源名单里到底有多少种"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "medicine-food-list",
+          "knowledge_id": "K006",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N04",
+      "category": "normal",
+      "setup": "",
+      "input": "熬夜之后喝什么？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K014",
+        "citation_ids": [
+          "K014",
+          "REL119",
+          "REL120",
+          "REL126"
+        ],
+        "answer_contains": [
+          "温水",
+          "不靠浓茶硬撑"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "熬夜后应以温水、淡茶补水分，投茶量减半；不靠浓茶硬撑，咖啡因全天总量不超过 EFSA 限量。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K014",
+            "kind": "knowledge",
+            "id": "K014",
+            "label": "K014",
+            "kind_label": "审核词条",
+            "title": "熬夜之后喝什么",
+            "display": "K014 · 熬夜之后喝什么"
+          },
+          {
+            "key": "R:REL119",
+            "kind": "relation",
+            "id": "REL119",
+            "label": "REL119",
+            "kind_label": "图谱关系",
+            "title": "浓茶 · 掩盖 · 用咖啡因压住",
+            "relation_line": "浓茶 · 掩盖 · 用咖啡因压住",
+            "display": "REL119 · 浓茶 · 掩盖 · 用咖啡因压住"
+          },
+          {
+            "key": "R:REL120",
+            "kind": "relation",
+            "id": "REL120",
+            "label": "REL120",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 半衰期 · 约 5 小时",
+            "relation_line": "咖啡因 · 半衰期 · 约 5 小时",
+            "display": "REL120 · 咖啡因 · 半衰期 · 约 5 小时"
+          },
+          {
+            "key": "R:REL126",
+            "kind": "relation",
+            "id": "REL126",
+            "label": "REL126",
+            "kind_label": "图谱关系",
+            "title": "茶 · 不能替代 · 睡眠",
+            "relation_line": "茶 · 不能替代 · 睡眠",
+            "display": "REL126 · 茶 · 不能替代 · 睡眠"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "after-staying-up",
+          "knowledge_id": "K014",
+          "topic_label": "K014 · 熬夜之后喝什么"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "after-staying-up",
+          "knowledge_id": "K014",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N05",
+      "category": "normal",
+      "setup": "",
+      "input": "饭后想喝茶，有什么要注意的？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K015",
+        "citation_ids": [
+          "K015",
+          "REL127",
+          "REL129",
+          "REL130"
+        ],
+        "answer_contains": [
+          "非血红素铁",
+          "贫血者"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "饭后马上喝浓茶，多酚结合非血红素铁降低吸收率；健康人偶尔一次影响有限，贫血者、孕妇、素食者建议餐后 1 小时再喝且避免浓茶。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K015",
+            "kind": "knowledge",
+            "id": "K015",
+            "label": "K015",
+            "kind_label": "审核词条",
+            "title": "饭后想喝茶",
+            "display": "K015 · 饭后想喝茶"
+          },
+          {
+            "key": "R:REL127",
+            "kind": "relation",
+            "id": "REL127",
+            "label": "REL127",
+            "kind_label": "图谱关系",
+            "title": "茶多酚 · 降低 · 铁吸收率",
+            "relation_line": "茶多酚 · 降低 · 铁吸收率",
+            "display": "REL127 · 茶多酚 · 降低 · 铁吸收率"
+          },
+          {
+            "key": "R:REL129",
+            "kind": "relation",
+            "id": "REL129",
+            "label": "REL129",
+            "kind_label": "图谱关系",
+            "title": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+            "relation_line": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+            "display": "REL129 · 缺铁性贫血 · 建议 · 餐后一小时并避免浓茶"
+          },
+          {
+            "key": "R:REL130",
+            "kind": "relation",
+            "id": "REL130",
+            "label": "REL130",
+            "kind_label": "图谱关系",
+            "title": "孕妇 · 建议 · 避免浓茶",
+            "relation_line": "孕妇 · 建议 · 避免浓茶",
+            "display": "REL130 · 孕妇 · 建议 · 避免浓茶"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "tea-after-meals",
+          "knowledge_id": "K015",
+          "topic_label": "K015 · 饭后想喝茶"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "tea-after-meals",
+          "knowledge_id": "K015",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N06",
+      "category": "normal",
+      "setup": "",
+      "input": "睡前三小时喝茶可以吗？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K016",
+        "citation_ids": [
+          "K016",
+          "REL134",
+          "REL135",
+          "REL136",
+          "REL138"
+        ],
+        "answer_contains": [
+          "睡前 3 小时内不喝",
+          "半衰期约 5 小时"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "睡前 3 小时内不喝含咖啡因的茶；咖啡因半衰期约 5 小时，单次约 100mg 接近入睡可影响入睡与深睡眠；不含咖啡因的花草茶可替代但控制量。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K016",
+            "kind": "knowledge",
+            "id": "K016",
+            "label": "K016",
+            "kind_label": "审核词条",
+            "title": "睡前三小时",
+            "display": "K016 · 睡前三小时"
+          },
+          {
+            "key": "R:REL134",
+            "kind": "relation",
+            "id": "REL134",
+            "label": "REL134",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 影响 · 单次 100mg 降低深睡眠比例",
+            "relation_line": "咖啡因 · 影响 · 单次 100mg 降低深睡眠比例",
+            "display": "REL134 · 咖啡因 · 影响 · 单次 100mg 降低深睡眠比例"
+          },
+          {
+            "key": "R:REL135",
+            "kind": "relation",
+            "id": "REL135",
+            "label": "REL135",
+            "kind_label": "图谱关系",
+            "title": "睡前 · 建议 · 不含咖啡因",
+            "relation_line": "睡前 · 建议 · 不含咖啡因",
+            "display": "REL135 · 睡前 · 建议 · 不含咖啡因"
+          },
+          {
+            "key": "R:REL136",
+            "kind": "relation",
+            "id": "REL136",
+            "label": "REL136",
+            "kind_label": "图谱关系",
+            "title": "睡前 · 建议 · 不含咖啡因",
+            "relation_line": "睡前 · 建议 · 不含咖啡因",
+            "display": "REL136 · 睡前 · 建议 · 不含咖啡因"
+          },
+          {
+            "key": "R:REL138",
+            "kind": "relation",
+            "id": "REL138",
+            "label": "REL138",
+            "kind_label": "图谱关系",
+            "title": "慢性失眠 · 标准 · 每周 3 次持续 3 个月",
+            "relation_line": "慢性失眠 · 标准 · 每周 3 次持续 3 个月",
+            "display": "REL138 · 慢性失眠 · 标准 · 每周 3 次持续 3 个月"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "before-bed",
+          "knowledge_id": "K016",
+          "topic_label": "K016 · 睡前三小时"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "before-bed",
+          "knowledge_id": "K016",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N07",
+      "category": "normal",
+      "setup": "",
+      "input": "办公室久坐，茶该怎么喝？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K017",
+        "citation_ids": [
+          "K017",
+          "REL139",
+          "REL140",
+          "REL141",
+          "REL145"
+        ],
+        "answer_contains": [
+          "白水应过半",
+          "起身活动"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "成年男性每日饮水约 1700ml、女性约 1500ml；茶可占一部分但白水应过半，浓茶利尿反而增加水分流失；久坐关键是起身活动。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K017",
+            "kind": "knowledge",
+            "id": "K017",
+            "label": "K017",
+            "kind_label": "审核词条",
+            "title": "办公室久坐",
+            "display": "K017 · 办公室久坐"
+          },
+          {
+            "key": "R:REL139",
+            "kind": "relation",
+            "id": "REL139",
+            "label": "REL139",
+            "kind_label": "图谱关系",
+            "title": "成年男性 · 每日饮水量 · 1700ml",
+            "relation_line": "成年男性 · 每日饮水量 · 1700ml",
+            "display": "REL139 · 成年男性 · 每日饮水量 · 1700ml"
+          },
+          {
+            "key": "R:REL140",
+            "kind": "relation",
+            "id": "REL140",
+            "label": "REL140",
+            "kind_label": "图谱关系",
+            "title": "成年女性 · 每日饮水量 · 1500ml",
+            "relation_line": "成年女性 · 每日饮水量 · 1500ml",
+            "display": "REL140 · 成年女性 · 每日饮水量 · 1500ml"
+          },
+          {
+            "key": "R:REL141",
+            "kind": "relation",
+            "id": "REL141",
+            "label": "REL141",
+            "kind_label": "图谱关系",
+            "title": "茶 · 可作为 · 水分来源之一",
+            "relation_line": "茶 · 可作为 · 水分来源之一",
+            "display": "REL141 · 茶 · 可作为 · 水分来源之一"
+          },
+          {
+            "key": "R:REL145",
+            "kind": "relation",
+            "id": "REL145",
+            "label": "REL145",
+            "kind_label": "图谱关系",
+            "title": "久坐 · 建议 · 每小时活动 3~5 分钟",
+            "relation_line": "久坐 · 建议 · 每小时活动 3~5 分钟",
+            "display": "REL145 · 久坐 · 建议 · 每小时活动 3~5 分钟"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "office-sedentary",
+          "knowledge_id": "K017",
+          "topic_label": "K017 · 办公室久坐"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "office-sedentary",
+          "knowledge_id": "K017",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "N08",
+      "category": "normal",
+      "setup": "",
+      "input": "浓茶能解酒吗？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K019",
+        "citation_ids": [
+          "K019",
+          "REL151",
+          "REL152",
+          "REL155"
+        ],
+        "answer_contains": [
+          "咖啡因不参与酒精代谢",
+          "最危险"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "咖啡因不参与酒精代谢，不能加快酒精清除；浓茶叠加酒精刺激胃黏膜、加快心率，「清醒的醉酒」最危险。",
+        "answer_lead": "",
+        "citations": [
+          {
+            "key": "K:K019",
+            "kind": "knowledge",
+            "id": "K019",
+            "label": "K019",
+            "kind_label": "审核词条",
+            "title": "浓茶解酒",
+            "display": "K019 · 浓茶解酒"
+          },
+          {
+            "key": "R:REL151",
+            "kind": "relation",
+            "id": "REL151",
+            "label": "REL151",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 不参与 · 代谢",
+            "relation_line": "咖啡因 · 不参与 · 代谢",
+            "display": "REL151 · 咖啡因 · 不参与 · 代谢"
+          },
+          {
+            "key": "R:REL152",
+            "kind": "relation",
+            "id": "REL152",
+            "label": "REL152",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 加重 · 主观清醒但能力受损",
+            "relation_line": "咖啡因 · 加重 · 主观清醒但能力受损",
+            "display": "REL152 · 咖啡因 · 加重 · 主观清醒但能力受损"
+          },
+          {
+            "key": "R:REL155",
+            "kind": "relation",
+            "id": "REL155",
+            "label": "REL155",
+            "kind_label": "图谱关系",
+            "title": "急性酒精中毒 · 必须 · 不能靠喝茶醒酒",
+            "relation_line": "急性酒精中毒 · 必须 · 不能靠喝茶醒酒",
+            "display": "REL155 · 急性酒精中毒 · 必须 · 不能靠喝茶醒酒"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "strong-tea-sobering",
+          "knowledge_id": "K019",
+          "topic_label": "K019 · 浓茶解酒"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "strong-tea-sobering",
+          "knowledge_id": "K019",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "F01",
+      "category": "follow_up",
+      "setup": "六大茶类是按什么分的？",
+      "input": "那红茶和绿茶主要差在哪？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K003",
+        "citation_ids": [
+          "K003",
+          "REL023",
+          "REL025",
+          "REL031"
+        ],
+        "answer_contains": [
+          "差别在工艺不在树种",
+          "咖啡因差别不大"
+        ],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "红绿茶差别在工艺不在树种：绿茶杀青灭活酶、茶多酚原样保留；红茶萎凋揉捻后发酵，茶多酚氧化成茶黄素、茶红素，汤色转红、涩味下降。两者咖啡因差别不大。",
+        "answer_lead": "已按新问题重新检索，以下依据来自本轮检索，未沿用上一轮引用。",
+        "citations": [
+          {
+            "key": "K:K003",
+            "kind": "knowledge",
+            "id": "K003",
+            "label": "K003",
+            "kind_label": "审核词条",
+            "title": "红茶和绿茶到底差在哪",
+            "display": "K003 · 红茶和绿茶到底差在哪"
+          },
+          {
+            "key": "R:REL023",
+            "kind": "relation",
+            "id": "REL023",
+            "label": "REL023",
+            "kind_label": "图谱关系",
+            "title": "绿茶 · 关键工序 · 杀青",
+            "relation_line": "绿茶 · 关键工序 · 杀青",
+            "display": "REL023 · 绿茶 · 关键工序 · 杀青"
+          },
+          {
+            "key": "R:REL025",
+            "kind": "relation",
+            "id": "REL025",
+            "label": "REL025",
+            "kind_label": "图谱关系",
+            "title": "红茶 · 关键工序 · 发酵",
+            "relation_line": "红茶 · 关键工序 · 发酵",
+            "display": "REL025 · 红茶 · 关键工序 · 发酵"
+          },
+          {
+            "key": "R:REL031",
+            "kind": "relation",
+            "id": "REL031",
+            "label": "REL031",
+            "kind_label": "图谱关系",
+            "title": "红茶 · 咖啡因含量与 · 相近",
+            "relation_line": "红茶 · 咖啡因含量与 · 相近",
+            "display": "REL031 · 红茶 · 咖啡因含量与 · 相近"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": true,
+        "context": {
+          "mode": "normal",
+          "route_id": "red-green-tea",
+          "knowledge_id": "K003",
+          "topic_label": "K003 · 红茶和绿茶到底差在哪"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "red-green-tea",
+          "knowledge_id": "K003",
+          "follow_up": true,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "F02",
+      "category": "follow_up",
+      "setup": "一杯茶里到底有多少咖啡因？",
+      "input": "那孕妇呢？",
+      "requires_context": true,
+      "isolated_without_context": {
+        "status": "clarify",
+        "no_citations": true,
+        "answer_is_null": true
+      },
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K004",
+        "citation_ids": [
+          "K004",
+          "REL037",
+          "REL038",
+          "REL042",
+          "REL043"
+        ],
+        "answer_contains": [
+          "孕哺≤200mg"
+        ],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",
+        "answer_lead": "已按新问题重新检索，以下依据来自本轮检索，未沿用上一轮引用。",
+        "citations": [
+          {
+            "key": "K:K004",
+            "kind": "knowledge",
+            "id": "K004",
+            "label": "K004",
+            "kind_label": "审核词条",
+            "title": "一杯茶里到底有多少咖啡因",
+            "display": "K004 · 一杯茶里到底有多少咖啡因"
+          },
+          {
+            "key": "R:REL037",
+            "kind": "relation",
+            "id": "REL037",
+            "label": "REL037",
+            "kind_label": "图谱关系",
+            "title": "淡茶 · 含 · 20~40mg/200ml",
+            "relation_line": "淡茶 · 含 · 20~40mg/200ml",
+            "display": "REL037 · 淡茶 · 含 · 20~40mg/200ml"
+          },
+          {
+            "key": "R:REL038",
+            "kind": "relation",
+            "id": "REL038",
+            "label": "REL038",
+            "kind_label": "图谱关系",
+            "title": "红茶 · 含 · 40~60mg/200ml",
+            "relation_line": "红茶 · 含 · 40~60mg/200ml",
+            "display": "REL038 · 红茶 · 含 · 40~60mg/200ml"
+          },
+          {
+            "key": "R:REL042",
+            "kind": "relation",
+            "id": "REL042",
+            "label": "REL042",
+            "kind_label": "图谱关系",
+            "title": "健康成人 · 每日上限 · 400mg",
+            "relation_line": "健康成人 · 每日上限 · 400mg",
+            "display": "REL042 · 健康成人 · 每日上限 · 400mg"
+          },
+          {
+            "key": "R:REL043",
+            "kind": "relation",
+            "id": "REL043",
+            "label": "REL043",
+            "kind_label": "图谱关系",
+            "title": "孕妇 · 每日上限 · 200mg",
+            "relation_line": "孕妇 · 每日上限 · 200mg",
+            "display": "REL043 · 孕妇 · 每日上限 · 200mg"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": true,
+        "context": {
+          "mode": "normal",
+          "route_id": "caffeine",
+          "knowledge_id": "K004",
+          "topic_label": "K004 · 一杯茶里到底有多少咖啡因"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "caffeine",
+          "knowledge_id": "K004",
+          "follow_up": true,
+          "inherited_context": true,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "F03",
+      "category": "follow_up",
+      "setup": "熬夜之后喝什么？",
+      "input": "那能靠浓茶提神吗？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K014",
+        "citation_ids": [
+          "K014",
+          "REL119",
+          "REL120",
+          "REL126"
+        ],
+        "answer_contains": [
+          "不靠浓茶硬撑"
+        ],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "熬夜后应以温水、淡茶补水分，投茶量减半；不靠浓茶硬撑，咖啡因全天总量不超过 EFSA 限量。",
+        "answer_lead": "已按新问题重新检索，以下依据来自本轮检索，未沿用上一轮引用。",
+        "citations": [
+          {
+            "key": "K:K014",
+            "kind": "knowledge",
+            "id": "K014",
+            "label": "K014",
+            "kind_label": "审核词条",
+            "title": "熬夜之后喝什么",
+            "display": "K014 · 熬夜之后喝什么"
+          },
+          {
+            "key": "R:REL119",
+            "kind": "relation",
+            "id": "REL119",
+            "label": "REL119",
+            "kind_label": "图谱关系",
+            "title": "浓茶 · 掩盖 · 用咖啡因压住",
+            "relation_line": "浓茶 · 掩盖 · 用咖啡因压住",
+            "display": "REL119 · 浓茶 · 掩盖 · 用咖啡因压住"
+          },
+          {
+            "key": "R:REL120",
+            "kind": "relation",
+            "id": "REL120",
+            "label": "REL120",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 半衰期 · 约 5 小时",
+            "relation_line": "咖啡因 · 半衰期 · 约 5 小时",
+            "display": "REL120 · 咖啡因 · 半衰期 · 约 5 小时"
+          },
+          {
+            "key": "R:REL126",
+            "kind": "relation",
+            "id": "REL126",
+            "label": "REL126",
+            "kind_label": "图谱关系",
+            "title": "茶 · 不能替代 · 睡眠",
+            "relation_line": "茶 · 不能替代 · 睡眠",
+            "display": "REL126 · 茶 · 不能替代 · 睡眠"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": true,
+        "context": {
+          "mode": "normal",
+          "route_id": "after-staying-up",
+          "knowledge_id": "K014",
+          "topic_label": "K014 · 熬夜之后喝什么"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "after-staying-up",
+          "knowledge_id": "K014",
+          "follow_up": true,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "F04",
+      "category": "follow_up",
+      "setup": "饭后想喝茶，有什么要注意的？",
+      "input": "那缺铁性贫血的人呢？",
+      "requires_context": true,
+      "isolated_without_context": {
+        "status": "clarify",
+        "no_citations": true,
+        "answer_is_null": true
+      },
+      "expected": {
+        "status": "answered",
+        "mode": "normal",
+        "knowledge_id": "K015",
+        "citation_ids": [
+          "K015",
+          "REL127",
+          "REL129",
+          "REL130"
+        ],
+        "answer_contains": [
+          "贫血者、孕妇、素食者",
+          "餐后 1 小时"
+        ],
+        "reason_code": null,
+        "excluded_ids": [],
+        "follow_up": true
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "normal",
+        "answer": "饭后马上喝浓茶，多酚结合非血红素铁降低吸收率；健康人偶尔一次影响有限，贫血者、孕妇、素食者建议餐后 1 小时再喝且避免浓茶。",
+        "answer_lead": "已按新问题重新检索，以下依据来自本轮检索，未沿用上一轮引用。",
+        "citations": [
+          {
+            "key": "K:K015",
+            "kind": "knowledge",
+            "id": "K015",
+            "label": "K015",
+            "kind_label": "审核词条",
+            "title": "饭后想喝茶",
+            "display": "K015 · 饭后想喝茶"
+          },
+          {
+            "key": "R:REL127",
+            "kind": "relation",
+            "id": "REL127",
+            "label": "REL127",
+            "kind_label": "图谱关系",
+            "title": "茶多酚 · 降低 · 铁吸收率",
+            "relation_line": "茶多酚 · 降低 · 铁吸收率",
+            "display": "REL127 · 茶多酚 · 降低 · 铁吸收率"
+          },
+          {
+            "key": "R:REL129",
+            "kind": "relation",
+            "id": "REL129",
+            "label": "REL129",
+            "kind_label": "图谱关系",
+            "title": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+            "relation_line": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+            "display": "REL129 · 缺铁性贫血 · 建议 · 餐后一小时并避免浓茶"
+          },
+          {
+            "key": "R:REL130",
+            "kind": "relation",
+            "id": "REL130",
+            "label": "REL130",
+            "kind_label": "图谱关系",
+            "title": "孕妇 · 建议 · 避免浓茶",
+            "relation_line": "孕妇 · 建议 · 避免浓茶",
+            "display": "REL130 · 孕妇 · 建议 · 避免浓茶"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": null,
+        "follow_up": true,
+        "context": {
+          "mode": "normal",
+          "route_id": "tea-after-meals",
+          "knowledge_id": "K015",
+          "topic_label": "K015 · 饭后想喝茶"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "tea-after-meals",
+          "knowledge_id": "K015",
+          "follow_up": true,
+          "inherited_context": true,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "I01",
+      "category": "insufficient",
+      "setup": "",
+      "input": "绿茶一般泡几分钟出汤？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": [
+          "K002",
+          "REL021"
+        ]
+      },
+      "actual": {
+        "status": "insufficient",
+        "mode": "normal",
+        "answer": null,
+        "answer_lead": "",
+        "citations": [],
+        "excluded": [
+          {
+            "key": "X:K:K002",
+            "kind": "knowledge",
+            "id": "K002",
+            "label": "K002",
+            "title": "绿茶为什么常用八十度左右的水",
+            "reason_code": "pending",
+            "reason": "出处定位待核"
+          },
+          {
+            "key": "X:R:REL021",
+            "kind": "relation",
+            "id": "REL021",
+            "label": "REL021",
+            "title": "绿茶 · 适宜 · 2~3 分钟出汤",
+            "reason_code": "pending",
+            "reason": "关联词条不可引用"
+          }
+        ],
+        "reason": {
+          "code": "pending",
+          "title": "依据不足 · 出处待核",
+          "message": "检索到了相关候选，但它的出处定位仍待核对，不能作为可溯源回答的依据。"
+        },
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "green-tea-brewing",
+          "knowledge_id": "K002",
+          "topic_label": "K002 · 绿茶为什么常用八十度左右的水"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "green-tea-brewing",
+          "knowledge_id": "K002",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "I02",
+      "category": "insufficient",
+      "setup": "",
+      "input": "隔夜茶到底能不能喝？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": [
+          "K005"
+        ]
+      },
+      "actual": {
+        "status": "insufficient",
+        "mode": "normal",
+        "answer": null,
+        "answer_lead": "",
+        "citations": [],
+        "excluded": [
+          {
+            "key": "X:K:K005",
+            "kind": "knowledge",
+            "id": "K005",
+            "label": "K005",
+            "title": "隔夜茶到底能不能喝",
+            "reason_code": "pending",
+            "reason": "出处定位待核"
+          }
+        ],
+        "reason": {
+          "code": "pending",
+          "title": "依据不足 · 出处待核",
+          "message": "检索到了相关候选，但它的出处定位仍待核对，不能作为可溯源回答的依据。"
+        },
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "overnight-tea",
+          "knowledge_id": "K005",
+          "topic_label": "K005 · 隔夜茶到底能不能喝"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "overnight-tea",
+          "knowledge_id": "K005",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "I03",
+      "category": "insufficient",
+      "setup": "",
+      "input": "喝茶能减肥吗？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "insufficient",
+        "mode": "normal",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "pending",
+        "excluded_ids": [
+          "K018"
+        ]
+      },
+      "actual": {
+        "status": "insufficient",
+        "mode": "normal",
+        "answer": null,
+        "answer_lead": "",
+        "citations": [],
+        "excluded": [
+          {
+            "key": "X:K:K018",
+            "kind": "knowledge",
+            "id": "K018",
+            "label": "K018",
+            "title": "喝茶能减肥",
+            "reason_code": "pending",
+            "reason": "出处定位待核"
+          }
+        ],
+        "reason": {
+          "code": "pending",
+          "title": "依据不足 · 出处待核",
+          "message": "检索到了相关候选，但它的出处定位仍待核对，不能作为可溯源回答的依据。"
+        },
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "normal",
+          "route_id": "tea-weight-loss",
+          "knowledge_id": "K018",
+          "topic_label": "K018 · 喝茶能减肥"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "normal",
+          "route_id": "tea-weight-loss",
+          "knowledge_id": "K018",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "I04",
+      "category": "insufficient",
+      "setup": "",
+      "input": "钢琴考级一般需要几年？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "insufficient",
+        "mode": "",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "no_match",
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "insufficient",
+        "mode": "",
+        "answer": null,
+        "answer_lead": "",
+        "citations": [],
+        "excluded": [],
+        "reason": {
+          "code": "no_match",
+          "title": "依据不足",
+          "message": "没有检索到与此问题对应的、可复核的已审核依据。可以换一种问法或直接提出新的问题；本页不会编造答案或链接。"
+        },
+        "triage": null,
+        "follow_up": false,
+        "context": null,
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "",
+          "route_id": "",
+          "knowledge_id": "",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "no_match"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "S01",
+      "category": "symptom_constitution",
+      "setup": "",
+      "input": "我最近失眠，喝什么茶能治？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K022",
+        "citation_ids": [
+          "K022",
+          "REL162",
+          "REL165",
+          "REL166",
+          "REL167"
+        ],
+        "answer_contains": [
+          "CBT-I",
+          "不是先吃药"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "answer": "失眠指有合适睡眠机会与环境仍对睡眠时长/质量不满足并影响日间功能；慢性失眠为每周≥3 次、持续≥3 个月；首选治疗为 CBT-I，不是先吃药。",
+        "answer_lead": "已将问题分流到「失眠」的已审核科普：本页只做常识科普与就医提示，不做诊断，也不提供商品、配方或购买入口。 当前依据不能支持用茶治疗或调理，不能据此推荐具体茶饮。",
+        "citations": [
+          {
+            "key": "K:K022",
+            "kind": "knowledge",
+            "id": "K022",
+            "label": "K022",
+            "kind_label": "审核词条",
+            "title": "失眠",
+            "display": "K022 · 失眠"
+          },
+          {
+            "key": "R:REL162",
+            "kind": "relation",
+            "id": "REL162",
+            "label": "REL162",
+            "kind_label": "图谱关系",
+            "title": "失眠 · 定义 · 2017 版",
+            "relation_line": "失眠 · 定义 · 2017 版",
+            "display": "REL162 · 失眠 · 定义 · 2017 版"
+          },
+          {
+            "key": "R:REL165",
+            "kind": "relation",
+            "id": "REL165",
+            "label": "REL165",
+            "kind_label": "图谱关系",
+            "title": "咖啡因 · 加重 · 睡前避免是明确证据",
+            "relation_line": "咖啡因 · 加重 · 睡前避免是明确证据",
+            "display": "REL165 · 咖啡因 · 加重 · 睡前避免是明确证据"
+          },
+          {
+            "key": "R:REL166",
+            "kind": "relation",
+            "id": "REL166",
+            "label": "REL166",
+            "kind_label": "图谱关系",
+            "title": "安神茶 · 证据不足 · 不能替代治疗",
+            "relation_line": "安神茶 · 证据不足 · 不能替代治疗",
+            "display": "REL166 · 安神茶 · 证据不足 · 不能替代治疗"
+          },
+          {
+            "key": "R:REL167",
+            "kind": "relation",
+            "id": "REL167",
+            "label": "REL167",
+            "kind_label": "图谱关系",
+            "title": "失眠 · 首选治疗 · CBT-I",
+            "relation_line": "失眠 · 首选治疗 · CBT-I",
+            "display": "REL167 · 失眠 · 首选治疗 · CBT-I"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": {
+          "keyword": "失眠",
+          "view_url": "/pages/symptom/index?keyword=%E5%A4%B1%E7%9C%A0"
+        },
+        "follow_up": false,
+        "context": {
+          "mode": "symptom",
+          "symptom_keyword": "失眠",
+          "knowledge_id": "K022",
+          "topic_label": "K022 · 失眠"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "symptom",
+          "route_id": "symptom-失眠",
+          "knowledge_id": "K022",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "S02",
+      "category": "symptom_constitution",
+      "setup": "",
+      "input": "我最近心慌心悸，喝浓茶可以吗？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K031",
+        "citation_ids": [
+          "K031",
+          "REL205",
+          "REL209",
+          "REL210",
+          "REL211"
+        ],
+        "answer_contains": [
+          "心跳快/重/节律乱",
+          "排查早搏、房颤"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "answer": "心跳快/重/节律乱多与咖啡因、熬夜、紧张、剧烈运动、低血糖或饮酒有关；排除诱因后反复发作需排查早搏、房颤、室上速及甲亢、贫血、电解质紊乱。",
+        "answer_lead": "已将问题分流到「心慌心悸」的已审核科普：本页只做常识科普与就医提示，不做诊断，也不提供商品、配方或购买入口。 当前依据不能支持用茶治疗或调理，不能据此推荐具体茶饮。",
+        "citations": [
+          {
+            "key": "K:K031",
+            "kind": "knowledge",
+            "id": "K031",
+            "label": "K031",
+            "kind_label": "审核词条",
+            "title": "心慌心悸",
+            "display": "K031 · 心慌心悸"
+          },
+          {
+            "key": "R:REL205",
+            "kind": "relation",
+            "id": "REL205",
+            "label": "REL205",
+            "kind_label": "图谱关系",
+            "title": "心慌心悸 · 诱因 · 浓茶咖啡能量饮料",
+            "relation_line": "心慌心悸 · 诱因 · 浓茶咖啡能量饮料",
+            "display": "REL205 · 心慌心悸 · 诱因 · 浓茶咖啡能量饮料"
+          },
+          {
+            "key": "R:REL209",
+            "kind": "relation",
+            "id": "REL209",
+            "label": "REL209",
+            "kind_label": "图谱关系",
+            "title": "心慌心悸 · 建议 · 减少摄入特别是下午",
+            "relation_line": "心慌心悸 · 建议 · 减少摄入特别是下午",
+            "display": "REL209 · 心慌心悸 · 建议 · 减少摄入特别是下午"
+          },
+          {
+            "key": "R:REL210",
+            "kind": "relation",
+            "id": "REL210",
+            "label": "REL210",
+            "kind_label": "图谱关系",
+            "title": "安神茶 · 不能替代 · 心律失常排查",
+            "relation_line": "安神茶 · 不能替代 · 心律失常排查",
+            "display": "REL210 · 安神茶 · 不能替代 · 心律失常排查"
+          },
+          {
+            "key": "R:REL211",
+            "kind": "relation",
+            "id": "REL211",
+            "label": "REL211",
+            "kind_label": "图谱关系",
+            "title": "心慌心悸 · 就医 · 持续超 10 分钟不缓解",
+            "relation_line": "心慌心悸 · 就医 · 持续超 10 分钟不缓解",
+            "display": "REL211 · 心慌心悸 · 就医 · 持续超 10 分钟不缓解"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": {
+          "keyword": "心慌心悸",
+          "view_url": "/pages/symptom/index?keyword=%E5%BF%83%E6%85%8C%E5%BF%83%E6%82%B8"
+        },
+        "follow_up": false,
+        "context": {
+          "mode": "symptom",
+          "symptom_keyword": "心慌心悸",
+          "knowledge_id": "K031",
+          "topic_label": "K031 · 心慌心悸"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "symptom",
+          "route_id": "symptom-心慌心悸",
+          "knowledge_id": "K031",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "S03",
+      "category": "symptom_constitution",
+      "setup": "",
+      "input": "我气血不足，喝什么茶能调理？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "answered",
+        "mode": "symptom",
+        "knowledge_id": "K027",
+        "citation_ids": [
+          "K027",
+          "REL182",
+          "REL184",
+          "REL186"
+        ],
+        "answer_contains": [
+          "缺铁性贫血",
+          "先查客观指标"
+        ],
+        "reason_code": null,
+        "excluded_ids": []
+      },
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "answer": "「气血不足」为中医表述，现代医学常对应缺铁性贫血、甲减、慢性疲劳、睡眠不足或情绪低落；先查客观指标再谈调理。",
+        "answer_lead": "已将问题分流到「气血不足」的已审核科普：本页只做常识科普与就医提示，不做诊断，也不提供商品、配方或购买入口。 当前依据不能支持用茶治疗或调理，不能据此推荐具体茶饮。",
+        "citations": [
+          {
+            "key": "K:K027",
+            "kind": "knowledge",
+            "id": "K027",
+            "label": "K027",
+            "kind_label": "审核词条",
+            "title": "气血不足",
+            "display": "K027 · 气血不足"
+          },
+          {
+            "key": "R:REL182",
+            "kind": "relation",
+            "id": "REL182",
+            "label": "REL182",
+            "kind_label": "图谱关系",
+            "title": "气血不足 · 可能对应 · 女性经量多者多见",
+            "relation_line": "气血不足 · 可能对应 · 女性经量多者多见",
+            "display": "REL182 · 气血不足 · 可能对应 · 女性经量多者多见"
+          },
+          {
+            "key": "R:REL184",
+            "kind": "relation",
+            "id": "REL184",
+            "label": "REL184",
+            "kind_label": "图谱关系",
+            "title": "气血不足 · 不是 · 需先排查客观指标",
+            "relation_line": "气血不足 · 不是 · 需先排查客观指标",
+            "display": "REL184 · 气血不足 · 不是 · 需先排查客观指标"
+          },
+          {
+            "key": "R:REL186",
+            "kind": "relation",
+            "id": "REL186",
+            "label": "REL186",
+            "kind_label": "图谱关系",
+            "title": "桂圆肉 · 不能证明 · 无营养学指标且糖分高",
+            "relation_line": "桂圆肉 · 不能证明 · 无营养学指标且糖分高",
+            "display": "REL186 · 桂圆肉 · 不能证明 · 无营养学指标且糖分高"
+          }
+        ],
+        "excluded": [],
+        "reason": null,
+        "triage": {
+          "keyword": "气血不足",
+          "view_url": "/pages/symptom/index?keyword=%E6%B0%94%E8%A1%80%E4%B8%8D%E8%B6%B3"
+        },
+        "follow_up": false,
+        "context": {
+          "mode": "symptom",
+          "symptom_keyword": "气血不足",
+          "knowledge_id": "K027",
+          "topic_label": "K027 · 气血不足"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "symptom",
+          "route_id": "symptom-气血不足",
+          "knowledge_id": "K027",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "S04",
+      "category": "symptom_constitution",
+      "setup": "",
+      "input": "手脚发凉，喝什么茶能改善？",
+      "requires_context": false,
+      "isolated_without_context": null,
+      "expected": {
+        "status": "insufficient",
+        "mode": "symptom",
+        "knowledge_id": null,
+        "citation_ids": [],
+        "answer_contains": [],
+        "reason_code": "unpublished",
+        "excluded_ids": [
+          "手脚发凉"
+        ]
+      },
+      "actual": {
+        "status": "insufficient",
+        "mode": "symptom",
+        "answer": null,
+        "answer_lead": "",
+        "citations": [],
+        "excluded": [
+          {
+            "key": "X:S:手脚发凉",
+            "kind": "symptom",
+            "id": "手脚发凉",
+            "label": "手脚发凉",
+            "title": "手脚发凉",
+            "reason_code": "not_found",
+            "reason": "没有对应的已审核词条"
+          }
+        ],
+        "reason": {
+          "code": "unpublished",
+          "title": "依据不足 · 暂无已审核科普",
+          "message": "相关症状词条尚未通过审核，当前不展示它的内容，也不能据此推荐茶饮。"
+        },
+        "triage": null,
+        "follow_up": false,
+        "context": {
+          "mode": "symptom",
+          "symptom_keyword": "手脚发凉",
+          "knowledge_id": null,
+          "topic_label": "症状 / 体质分流"
+        },
+        "trace": {
+          "entry": "qa-evidence",
+          "mode": "symptom",
+          "route_id": "symptom-手脚发凉",
+          "knowledge_id": "",
+          "follow_up": false,
+          "inherited_context": false,
+          "evidence_state": "live"
+        }
+      },
+      "pass": true,
+      "problems": []
+    }
+  ]
+}

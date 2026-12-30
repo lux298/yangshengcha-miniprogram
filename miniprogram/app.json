@@ -7,6 +7,7 @@
     "pages/mine/index",
     "pages/knowledge/detail",
     "pages/search/index",
+    "pages/qa/index",
     "pages/symptom/index",
     "pages/product/detail",
     "pages/recipe/detail",
