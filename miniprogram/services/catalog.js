@@ -8,9 +8,10 @@
  * 当前先把"能看、能跳、来源可查"做通。
  */
 const mock = require('../mock/index')
-const { callFunction } = require('./remote')
+const { callFunction, setRuntimeDataSource } = require('./remote')
 const { USE_CLOUD } = require('../config/env')
 const { normalizeKnowledge, normalizeProduct } = require('./home')
+const { applyLocalInventory } = require('./inventory')
 
 function cloudReady() {
   const app = getApp()
@@ -25,13 +26,16 @@ function cloudReady() {
  */
 async function callOrLocal(action, payload, localFallback) {
   if (!cloudReady()) {
+    setRuntimeDataSource('mock')
     return { data: localFallback(), dataSource: 'mock' }
   }
   try {
     const res = await callFunction('catalog', Object.assign({ action: action }, payload || {}), 2500)
+    setRuntimeDataSource('cloud')
     return { data: res.data, dataSource: 'cloud' }
   } catch (err) {
     console.warn('[catalog] ' + action + ' 失败，使用本地数据：', err && err.message)
+    setRuntimeDataSource('mock')
     return { data: localFallback(), dataSource: 'mock' }
   }
 }
@@ -49,12 +53,20 @@ async function getKnowledge(id) {
 
 async function listProducts() {
   const res = await callOrLocal('list_products', {}, () => mock.listProducts())
-  return { list: (res.data || []).map(normalizeProduct), dataSource: res.dataSource }
+  const list = (res.data || []).map((item) =>
+    normalizeProduct(res.dataSource === 'mock' ? applyLocalInventory(item) : item)
+  )
+  return { list: list, dataSource: res.dataSource }
 }
 
 async function getProduct(id) {
   const res = await callOrLocal('get_product', { id: id }, () => mock.getProduct(id))
-  return { detail: res.data || null, dataSource: res.dataSource }
+  const detail = res.data
+    ? res.dataSource === 'mock'
+      ? applyLocalInventory(res.data)
+      : res.data
+    : null
+  return { detail: detail, dataSource: res.dataSource }
 }
 
 async function listRecipes() {
@@ -74,7 +86,9 @@ async function searchAll(keyword) {
     keyword: data.keyword || keyword,
     knowledge: (data.knowledge || []).map(normalizeKnowledge),
     recipes: data.recipes || [],
-    products: (data.products || []).map(normalizeProduct),
+    products: (data.products || []).map((item) =>
+      normalizeProduct(res.dataSource === 'mock' ? applyLocalInventory(item) : item)
+    ),
     symptoms: data.symptoms || [],
     dataSource: res.dataSource
   }

@@ -23,6 +23,13 @@
   line-height: 1.7;
 }
 
+.banner__cart {
+  margin-top: 18rpx;
+  font-size: 23rpx;
+  color: #fff;
+  opacity: 0.92;
+}
+
 .head {
   display: flex;
   align-items: baseline;

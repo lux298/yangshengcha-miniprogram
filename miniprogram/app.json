@@ -9,7 +9,13 @@
     "pages/search/index",
     "pages/symptom/index",
     "pages/product/detail",
-    "pages/recipe/detail"
+    "pages/recipe/detail",
+    "pages/order/confirm",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/cart/index",
+    "pages/admin/orders",
+    "pages/admin/catalog"
   ],
   "window": {
     "backgroundTextStyle": "dark",

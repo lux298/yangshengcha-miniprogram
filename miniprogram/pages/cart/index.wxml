@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="head">
+    <view class="head__title">模拟购物车</view>
+    <view class="head__sub">只保存在当前设备。可加入多个规格和多个商品，一起生成一笔模拟订单。</view>
+  </view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <view wx:elif="{{!items.length}}" class="empty-wrap">
+    <state-view
+      type="empty"
+      title="模拟购物车还是空的"
+      desc="去商城挑选商品，可先加入购物车再合并结算"
+      action-text="去商城"
+      bind:action="onGoShop"
+    />
+  </view>
+
+  <block wx:else>
+    <view class="cart-list">
+      <view class="cart-item {{item.available ? '' : 'cart-item--off'}}" wx:for="{{items}}" wx:key="key">
+        <view class="cart-item__cover cart-item__cover--{{item.cover_tone}}">{{item.cover_text}}</view>
+        <view class="cart-item__main">
+          <view class="cart-item__name">{{item.name}}</view>
+          <view class="cart-item__spec">{{item.specs}} · ¥{{item.price_text}}</view>
+          <view class="cart-item__reason" wx:if="{{!item.available}}">{{item.reason}}</view>
+          <view class="cart-item__bottom">
+            <view class="stepper">
+              <view
+                class="stepper__btn {{item.quantity === 1 ? 'stepper__btn--off' : ''}}"
+                data-product-id="{{item.product_id}}"
+                data-sku-id="{{item.sku_id}}"
+                data-delta="-1"
+                bindtap="onChangeQuantity"
+              >−</view>
+              <text class="stepper__num">{{item.quantity}}</text>
+              <view
+                class="stepper__btn {{item.quantity >= item.maxQuantity ? 'stepper__btn--off' : ''}}"
+                data-product-id="{{item.product_id}}"
+                data-sku-id="{{item.sku_id}}"
+                data-delta="1"
+                bindtap="onChangeQuantity"
+              >+</view>
+            </view>
+            <view class="cart-item__right">
+              <text class="cart-item__price">¥{{item.subtotal_text}}</text>
+              <text
+                class="cart-item__remove"
+                data-product-id="{{item.product_id}}"
+                data-sku-id="{{item.sku_id}}"
+                bindtap="onRemove"
+              >移除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card summary">
+      <view class="sum-line">
+        <text>商品小计（{{totalQuantity}} 件）</text>
+        <text>¥{{goodsText}}</text>
+      </view>
+      <view class="sum-line">
+        <text>模拟运费（满 ¥{{freeThresholdText}} 包邮）</text>
+        <text>¥{{shippingText}}</text>
+      </view>
+      <view class="sum-line sum-line--total">
+        <text>合计</text>
+        <text class="sum-line__amount">¥{{totalText}}</text>
+      </view>
+    </view>
+
+    <view class="cart-actions">
+      <text class="cart-actions__clear" bindtap="onClear">清空购物车</text>
+    </view>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+
+    <view class="footer">
+      <view class="footer__bar">
+        <view class="footer__amount">
+          <text class="footer__amount-label">合计</text>
+          <text class="footer__amount-num">¥{{totalText}}</text>
+        </view>
+        <view
+          class="footer__btn {{hasInvalid ? 'footer__btn--off' : ''}}"
+          bindtap="onCheckout"
+        >去结算（{{totalQuantity}}）</view>
+      </view>
+    </view>
+  </block>
+</view>

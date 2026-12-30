@@ -68,4 +68,18 @@ function isOnline() {
   })
 }
 
-module.exports = { callFunction, isOnline }
+/**
+ * 记录最近一次实际取数结果（cloud / mock）。
+ * 「我的」页据此展示数据源，云函数初始化成功但实际调用失败时不会误报云端。
+ */
+function setRuntimeDataSource(source) {
+  try {
+    if (typeof getApp !== 'function') return
+    const app = getApp()
+    if (app && app.globalData) app.globalData.dataSource = source
+  } catch (err) {
+    // 启动早期或测试桩缺少 getApp 时不影响取数流程
+  }
+}
+
+module.exports = { callFunction, isOnline, setRuntimeDataSource }

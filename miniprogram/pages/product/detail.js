@@ -1,12 +1,13 @@
 /**
- * 商品详情页（轻量版，用于让首页商品卡"点得进去"）
+ * 商品详情页
  *
  * 首页验收要求入口可点，且第 6 条要求「SKU 切换正确、价格库存与后台一致、零库存阻止下单」，
- * 所以这里把 SKU 切换和零库存拦截做完整，购物车/下单流程仍在第 6—7 周。
+ * 这里把 SKU 切换、零库存拦截和模拟下单入口做完整；下单确认在 pages/order/confirm。
  *
  * 所有交易相关文案带「模拟」前缀（验收第 10 条）。
  */
 const { getProduct } = require('../../services/catalog')
+const { addToCart, getCartCount } = require('../../services/cart')
 const { fenToYuan, stockText, canBuy } = require('../../utils/format')
 const { DISCLAIMER, MOCK_TRADE_PREFIX } = require('../../utils/constants')
 
@@ -22,6 +23,7 @@ Page({
     stockText: '',
     buyable: false,
     buyText: '',
+    cartCount: 0,
     disclaimer: DISCLAIMER,
     mockPrefix: MOCK_TRADE_PREFIX
   },
@@ -33,6 +35,10 @@ Page({
       return
     }
     this.loadDetail(id)
+  },
+
+  onShow() {
+    this.setData({ cartCount: getCartCount() })
   },
 
   async loadDetail(id) {
@@ -81,7 +87,7 @@ Page({
       priceText: sku.price_text,
       stockText: sku.status !== 'on_sale' ? '已下架' : stockText(sku.stock, sku.status),
       buyable: buyable,
-      buyText: buyable ? MOCK_TRADE_PREFIX + '加入购物车' : (sku.status !== 'on_sale' ? '已下架' : '补货中')
+      buyText: buyable ? MOCK_TRADE_PREFIX + '下单' : (sku.status !== 'on_sale' ? '已下架' : '补货中')
     })
   },
 
@@ -102,12 +108,47 @@ Page({
       wx.showToast({ title: '零库存暂不可下单', icon: 'none' })
       return
     }
-    wx.showModal({
-      title: MOCK_TRADE_PREFIX + '加购成功',
-      content: '当前为体验版，不会产生真实订单与支付。购物车与下单流程在第 6—7 周开发。',
-      showCancel: false,
-      confirmText: '知道了'
+    const product = this.data.product
+    const skuId = this.data.activeSkuId
+    if (!product || !skuId) return
+    wx.navigateTo({
+      url:
+        '/pages/order/confirm?mode=direct&product_id=' +
+        product.product_id +
+        '&sku_id=' +
+        encodeURIComponent(skuId)
     })
+  },
+
+  async onAddCart() {
+    if (!this.data.buyable) {
+      wx.showToast({ title: '零库存暂不可加入购物车', icon: 'none' })
+      return
+    }
+    const product = this.data.product
+    const skuId = this.data.activeSkuId
+    if (!product || !skuId) return
+    try {
+      const count = await addToCart({
+        product_id: product.product_id,
+        sku_id: skuId,
+        quantity: 1
+      })
+      this.setData({ cartCount: count })
+      wx.showToast({ title: '已加入模拟购物车', icon: 'none' })
+    } catch (err) {
+      wx.showToast({ title: (err && err.message) || '加入购物车失败', icon: 'none' })
+    }
+  },
+
+  onGoCart() {
+    wx.navigateTo({ url: '/pages/cart/index' })
+  },
+
+  onTapRecipe() {
+    const product = this.data.product
+    if (!product || !product.recipe_id) return
+    wx.navigateTo({ url: '/pages/recipe/detail?id=' + product.recipe_id })
   },
 
   onBackHome() {

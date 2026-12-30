@@ -1,0 +1,13 @@
+node_modules/
+miniprogram_npm/
+project.private.config.json
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本机自动化/开发工具产物，不属于小程序项目
+.dsh/
+.dsh-bundles/
+.dsh-setup/

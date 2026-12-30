@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "模拟购物车",
+  "usingComponents": {
+    "state-view": "/components/state-view/index"
+  }
+}

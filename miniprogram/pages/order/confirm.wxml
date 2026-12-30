@@ -1,0 +1,89 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <view wx:elif="{{notFound}}" class="empty-wrap">
+    <state-view
+      type="empty"
+      title="{{errorTitle}}"
+      desc="{{errorDesc}}"
+      action-text="返回商城"
+      bind:action="onGoShop"
+    />
+  </view>
+
+  <block wx:else>
+    <view class="top-notice">
+      当前是模拟交易流程：不调用微信支付、不扣款、不产生真实物流。提交订单会在当前运行模式中预占演示库存。
+    </view>
+
+    <view class="card">
+      <view class="card__title">商品清单（{{totalQuantity}} 件）</view>
+      <view class="line" wx:for="{{items}}" wx:key="sku_id">
+        <view class="line__cover line__cover--{{item.cover_tone}}">{{item.cover_text}}</view>
+        <view class="line__main">
+          <view class="line__name">{{item.name}}</view>
+          <view class="line__spec">{{item.specs}} · ¥{{item.price_text}} × {{item.quantity}}</view>
+        </view>
+        <view class="line__price">¥{{item.subtotal_text}}</view>
+      </view>
+    </view>
+
+    <view class="card form">
+      <view class="card__title">模拟收货信息</view>
+      <view class="form__tip">省、市、区均可修改；信息仅用于本次模拟订单快照，不会提交给快递或真实地址系统。</view>
+
+      <view class="field">
+        <text class="field__label">收货人</text>
+        <input class="field__input" value="{{address.name}}" data-field="name" maxlength="20" placeholder="演示用户" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="field__label">手机号</text>
+        <input class="field__input" value="{{address.phone}}" data-field="phone" maxlength="20" placeholder="138****0001" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="field__label">省</text>
+        <input class="field__input" value="{{address.province}}" data-field="province" maxlength="20" placeholder="演示省" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="field__label">市</text>
+        <input class="field__input" value="{{address.city}}" data-field="city" maxlength="20" placeholder="演示市" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="field__label">区 / 县</text>
+        <input class="field__input" value="{{address.district}}" data-field="district" maxlength="20" placeholder="演示区" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+      <view class="field field--last">
+        <text class="field__label">详细地址</text>
+        <input class="field__input" value="{{address.detail}}" data-field="detail" maxlength="80" placeholder="演示地址" placeholder-class="field__ph" bindinput="onAddressInput" />
+      </view>
+    </view>
+
+    <view class="card totals">
+      <view class="sum-line">
+        <text>商品小计</text>
+        <text>¥{{goodsText}}</text>
+      </view>
+      <view class="sum-line">
+        <text>模拟运费（满 ¥{{freeThresholdText}} 包邮）</text>
+        <text>¥{{shippingText}}</text>
+      </view>
+      <view class="sum-line sum-line--total">
+        <text>应付合计</text>
+        <text class="sum-line__amount">¥{{totalText}}</text>
+      </view>
+    </view>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+
+    <view class="footer">
+      <view class="footer__bar">
+        <view class="footer__amount">
+          <text class="footer__amount-label">应付</text>
+          <text class="footer__amount-num">¥{{totalText}}</text>
+        </view>
+        <view class="footer__btn {{submitting ? 'footer__btn--off' : ''}}" bindtap="onSubmit">{{submitting ? '模拟提交中…' : '提交模拟订单'}}</view>
+      </view>
+    </view>
+  </block>
+</view>

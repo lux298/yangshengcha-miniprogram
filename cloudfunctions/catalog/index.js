@@ -59,10 +59,14 @@ exports.main = async (event) => {
         const res = await db
           .collection(COL.knowledge)
           .where({ review_status: 'published' })
-          .orderBy('published_at', 'desc')
-          .limit(50)
+          .limit(100)
           .get()
-        return ok(res.data || [])
+        const list = (res.data || []).slice().sort((a, b) => {
+          if (a.published_at !== b.published_at) return a.published_at < b.published_at ? 1 : -1
+          if (a.id === b.id) return 0
+          return a.id < b.id ? 1 : -1
+        })
+        return ok(list)
       }
 
       case 'get_knowledge': {
@@ -108,14 +112,22 @@ exports.main = async (event) => {
       }
 
       case 'list_symptoms': {
-        const res = await db.collection(COL.symptoms).limit(50).get()
+        const res = await db
+          .collection(COL.symptoms)
+          .where({ review_status: 'published' })
+          .limit(100)
+          .get()
         return ok(res.data || [])
       }
 
       case 'get_symptom': {
         const kw = event.keyword || ''
-        // 症状词表很小（个位数到几十条），全量取出内存匹配，比拼 or 查询更稳
-        const res = await db.collection(COL.symptoms).limit(100).get()
+        // 症状词表很小，先按审核状态收紧，再在内存中匹配主词和别名
+        const res = await db
+          .collection(COL.symptoms)
+          .where({ review_status: 'published' })
+          .limit(100)
+          .get()
         const list = res.data || []
         const hit = list.find(
           (s) => s.keyword === kw || (s.aliases || []).indexOf(kw) >= 0
@@ -127,31 +139,63 @@ exports.main = async (event) => {
         const kw = (event.keyword || '').trim()
         if (!kw) return ok({ keyword: '', knowledge: [], recipes: [], products: [], symptoms: [] })
 
-        // 云数据库用正则做包含匹配；数据量小，够用。
-        // 数据量上来后建议换 search 索引服务，这里先保证可用。
-        const reg = db.RegExp({ regexp: kw, options: 'i' })
+        // 本地 mock 与云端必须使用同一匹配口径。数据量较小，先按状态筛选后
+        // 全量取回并在内存中做包含匹配，避免云端只搜标题造成结果不一致。
         const [kRes, rRes, pRes, sRes, names] = await Promise.all([
           db
             .collection(COL.knowledge)
-            .where({ review_status: 'published', title: reg })
-            .limit(20)
+            .where({ review_status: 'published' })
+            .limit(100)
             .get(),
           db
             .collection(COL.recipes)
-            .where({ review_status: 'published', name: reg })
-            .limit(20)
+            .where({ review_status: 'published' })
+            .limit(100)
             .get(),
-          db.collection(COL.products).where({ status: 'on_sale', name: reg }).limit(20).get(),
-          db.collection(COL.symptoms).where({ keyword: reg }).limit(20).get(),
+          db.collection(COL.products).where({ status: 'on_sale' }).limit(100).get(),
+          db
+            .collection(COL.symptoms)
+            .where({ review_status: 'published' })
+            .limit(100)
+            .get(),
           recipeNameMap()
         ])
 
+        const textHit = (text) => String(text || '').indexOf(kw) >= 0
+        const listHit = (arr) => (arr || []).some((text) => textHit(text))
+
+        const knowledge = (kRes.data || []).filter(
+          (k) =>
+            textHit(k.title) ||
+            textHit(k.summary) ||
+            listHit(k.tags) ||
+            textHit(k.content)
+        )
+        const recipes = (rRes.data || []).filter(
+          (r) =>
+            textHit(r.name) ||
+            textHit(r.taste) ||
+            textHit(r.scene) ||
+            (r.ingredients || []).some((item) => textHit(item.name))
+        )
+        const products = (pRes.data || [])
+          .filter(
+            (p) =>
+              textHit(p.name) ||
+              listHit(p.tags) ||
+              listHit(p.ingredients)
+          )
+          .map((p) => decorateProduct(p, names))
+        const symptoms = (sRes.data || []).filter(
+          (s) => textHit(s.keyword) || listHit(s.aliases) || textHit(s.brief)
+        )
+
         return ok({
           keyword: kw,
-          knowledge: kRes.data || [],
-          recipes: rRes.data || [],
-          products: (pRes.data || []).map((p) => decorateProduct(p, names)),
-          symptoms: sRes.data || []
+          knowledge: knowledge,
+          recipes: recipes,
+          products: products,
+          symptoms: symptoms
         })
       }
 

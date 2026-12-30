@@ -1,0 +1,155 @@
+<view class="page">
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <view wx:elif="{{notFound}}" class="empty-wrap">
+    <state-view
+      type="empty"
+      title="订单不存在"
+      desc="本地没有找到这笔模拟订单，可能已被重置"
+      action-text="查看全部订单"
+      bind:action="onGoOrders"
+    />
+  </view>
+
+  <block wx:else>
+    <view class="hero hero--{{order.status}}">
+      <view class="hero__top">
+        <text class="hero__tag">{{mockPrefix}}订单</text>
+        <text class="hero__id">{{order.order_id}}</text>
+      </view>
+      <view class="hero__status">{{statusText}}</view>
+      <view class="hero__desc">{{statusHint}}</view>
+    </view>
+
+    <view wx:if="{{paymentFailure}}" class="result-box result-box--fail">
+      <view class="result-box__title">模拟支付失败</view>
+      <view class="result-box__text">{{paymentFailure.reason}}</view>
+      <view class="result-box__meta">失败时间 {{paymentFailure.failedText}} · 未发生真实扣款</view>
+    </view>
+
+    <view wx:if="{{showSuccessNotice}}" class="result-box result-box--ok">
+      <view class="result-box__title">模拟支付成功</view>
+      <view class="result-box__text">订单已从待支付变为待发货。这是模拟交易记录，不代表真实扣款或发货。</view>
+    </view>
+
+    <view wx:if="{{afterSale}}" class="result-box result-box--after">
+      <view class="result-box__title">模拟售后 · {{afterSale.status_text}}</view>
+      <view class="result-box__text">原因：{{afterSale.reason}}</view>
+      <view class="result-box__meta">申请时间 {{afterSale.appliedText}}<text wx:if="{{afterSale.resolvedText}}"> · 处理时间 {{afterSale.resolvedText}}</text></view>
+    </view>
+
+    <view class="card pay-card" wx:if="{{canPay}}">
+      <view class="card__title">模拟支付</view>
+      <view class="pay-tip">请自行选择演示结果：失败会保持待支付并允许重试，成功会转为待发货。</view>
+      <view class="pay-btns">
+        <view
+          class="pay-btn pay-btn--success {{paying ? 'pay-btn--off' : ''}}"
+          bindtap="onPaySuccess"
+        >模拟支付成功</view>
+        <view
+          class="pay-btn pay-btn--fail {{paying ? 'pay-btn--off' : ''}}"
+          bindtap="onPayFail"
+        >模拟支付失败</view>
+      </view>
+      <view class="pay-note">
+        {{paying ? '模拟支付处理中，请勿重复点击…' : '重复点击或重复请求不会重复生成订单、重复完成支付。'}}
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">商品快照</view>
+      <view
+        class="goods-item"
+        wx:for="{{items}}"
+        wx:key="sku_id"
+        data-id="{{item.product_id}}"
+        bindtap="onTapProduct"
+      >
+        <view class="goods-item__main">
+          <view class="goods-item__name">{{item.name}}</view>
+          <view class="goods-item__spec">{{item.specs}}</view>
+          <view class="goods-item__price">¥{{item.price_text}} × {{item.quantity}}</view>
+        </view>
+        <view class="goods-item__subtotal">¥{{item.subtotal_text}}</view>
+      </view>
+
+      <view class="sum-line goods-total">
+        <text>商品小计（共 {{totalQuantity}} 件）</text>
+        <text>¥{{subtotalText}}</text>
+      </view>
+      <view class="sum-line">
+        <text>模拟运费</text>
+        <text>¥{{shippingText}}</text>
+      </view>
+      <view class="sum-line sum-line--total">
+        <text>应付合计</text>
+        <text class="sum-line__amount">¥{{totalText}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">收货信息快照</view>
+      <view class="address__name">
+        <text>{{order.address_snapshot.name}}</text>
+        <text class="address__phone">{{order.address_snapshot.phone}}</text>
+      </view>
+      <view class="address__detail">{{addressText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">订单信息</view>
+      <view class="meta-row">
+        <text class="meta-row__k">订单号</text>
+        <text class="meta-row__v">{{order.order_id}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-row__k">状态</text>
+        <text class="meta-row__v">{{statusText}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-row__k">创建时间</text>
+        <text class="meta-row__v">{{createdText}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{paidText}}">
+        <text class="meta-row__k">模拟支付时间</text>
+        <text class="meta-row__v">{{paidText}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{shippedText}}">
+        <text class="meta-row__k">模拟发货时间</text>
+        <text class="meta-row__v">{{shippedText}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{trackingNo}}">
+        <text class="meta-row__k">模拟运单号</text>
+        <text class="meta-row__v">{{trackingNo}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{completedText}}">
+        <text class="meta-row__k">完成时间</text>
+        <text class="meta-row__v">{{completedText}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{closedText}}">
+        <text class="meta-row__k">关闭时间</text>
+        <text class="meta-row__v">{{closedText}}</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{attempts.length}}">
+      <view class="card__title">模拟支付记录</view>
+      <view class="attempt" wx:for="{{attempts}}" wx:key="payment_request_id">
+        <view class="attempt__top">
+          <text class="attempt__result attempt__result--{{item.result}}">{{item.result_text}}</text>
+          <text class="attempt__time">{{item.at_text}}</text>
+        </view>
+        <view class="attempt__reason" wx:if="{{item.reason}}">{{item.reason}}</view>
+      </view>
+    </view>
+
+    <view class="page-actions">
+      <view class="secondary-btn secondary-btn--warn" wx:if="{{canCancel}}" bindtap="onCancelOrder">取消模拟订单</view>
+      <view class="secondary-btn secondary-btn--warn" wx:if="{{canApplyAfterSale}}" bindtap="onApplyAfterSale">申请模拟售后</view>
+      <view class="secondary-btn" bindtap="onGoOrders">查看全部模拟订单</view>
+    </view>
+
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="space"></view>
+  </block>
+</view>

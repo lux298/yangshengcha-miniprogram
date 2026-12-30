@@ -1,7 +1,8 @@
 <view class="page">
   <view class="banner">
     <view class="banner__title">体验版商城</view>
-    <view class="banner__sub">当前仅展示商品与规格，不产生真实订单与支付。购物车与模拟下单在第 6—7 周开放。</view>
+    <view class="banner__sub">已开放模拟下单与模拟支付，不产生真实订单、扣款或配送。本地模式下订单仅保存在当前设备，云端模式下写入云数据库，均为演示数据。</view>
+    <view class="banner__cart" bindtap="onGoCart">模拟购物车 {{cartCount}} 件 ›</view>
   </view>
 
   <view class="head">

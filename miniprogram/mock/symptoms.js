@@ -17,6 +17,10 @@
  * 因此这里没有"可能是什么病""建议吃什么"这类字段，只有：这是什么说法、常见诱因、
  * 什么时候该就医、可以顺带看看哪些已审核的科普知识。
  *
+ * 审核状态与审核记录对齐：13 个词条为 published，可进入首页、搜索和详情；
+ * 「手脚发凉」「咳嗽」因关联科普 K025/K026 已被退回（来源编号错配），保持 returned，
+ * 不得通过任何本地或云端入口展示。只有 published 状态会被查询函数返回。
+ *
  * 字段 related_recipe_ids 保留仅作后台内容关联参考，前端症状查询页不再读取与展示，
  * 茶包推荐统一放在「选茶」页，按口味 / 原料 / 日常场景来做。
  */
@@ -37,6 +41,7 @@ const GENERAL_SEE_DOCTOR_TIP =
 const SYMPTOMS = [
   {
     keyword: '失眠',
+    review_status: 'published',
     aliases: ['睡不着', '睡不好', '入睡困难', '早醒'],
     brief: '睡不着、睡不实、醒得早，并且白天确实受影响，才算失眠。',
     plain:
@@ -53,6 +58,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '上火',
+    review_status: 'published',
     aliases: ['热气', '口腔溃疡', '咽痛', '长痘'],
     brief: '不是现代医学诊断，也没有对应检验指标。口干、咽痛、长痘各有各的原因。',
     plain:
@@ -70,6 +76,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '胃胀',
+    review_status: 'published',
     aliases: ['吃撑了', '腹胀', '积食', '不消化'],
     brief: '饭后胀、打嗝、上腹发紧，多数和吃得太快、太多或产气食物有关。',
     plain:
@@ -86,6 +93,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '便秘',
+    review_status: 'published',
     aliases: ['大便干', '拉不出', '排便困难', '几天一次'],
     brief: '一周排便少于三次、干硬难解，多数和饮水、膳食纤维、运动不足有关。',
     plain:
@@ -103,6 +111,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '乏力',
+    review_status: 'published',
     aliases: ['没精神', '累', '疲倦', '浑身没劲'],
     brief: '持续的累、休息也缓不过来，多数和睡眠不足、过度劳累、情绪有关。',
     plain:
@@ -120,6 +129,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '痛经',
+    review_status: 'published',
     aliases: ['经期腹痛', '姨妈痛', '经期肚子疼', '原发性痛经'],
     brief: '经期下腹坠痛、腰酸，多数和前列腺素分泌增多、子宫收缩过强有关。',
     plain:
@@ -137,6 +147,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '咽干咽痒',
+    review_status: 'published',
     aliases: ['嗓子干', '嗓子痒', '喉咙干', '总想清嗓子'],
     brief: '嗓子发干、发痒、总想清嗓子，多数和空气干燥、用嗓过度、过敏或反流有关。',
     plain:
@@ -155,6 +166,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '食欲不振',
+    review_status: 'published',
     aliases: ['没胃口', '吃不下', '胃口差', '不想吃饭'],
     brief: '到了饭点不想吃、吃一点就饱，多数和情绪、疲劳、天热、运动不足有关。',
     plain:
@@ -174,6 +186,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '手脚发凉',
+    review_status: 'returned',
     aliases: ['手脚冰凉', '怕冷', '手脚冷', '四肢发凉'],
     brief: '手脚摸起来凉，多数和环境温度、衣物、末梢循环、久坐少动有关，不一定是"体虚"。',
     plain:
@@ -194,6 +207,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '咳嗽',
+    review_status: 'returned',
     aliases: ['干咳', '有痰', '喉咙痒咳嗽', '久咳'],
     brief: '咳嗽是呼吸道自我保护的反射动作，多数来自感冒恢复期、过敏、反流，少数需要就医。',
     plain:
@@ -216,6 +230,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '气血不足',
+    review_status: 'published',
     aliases: ['气血虚', '气虚', '血虚', '脸色差', '容易疲劳'],
     brief: '"气血不足"是中医说法，现代医学里对应的常见原因是贫血、甲状腺功能减退、慢性疲劳、睡眠不足。',
     plain:
@@ -236,6 +251,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '眼睛干涩',
+    review_status: 'published',
     aliases: ['眼干', '眼睛干', '看屏幕眼睛累', '干眼症'],
     brief: '长时间看屏幕后眼睛发干、发涩，多数和眨眼次数减少、环境干燥、用眼过度有关，不一定是"干眼症"。',
     plain:
@@ -254,6 +270,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '消化不良',
+    review_status: 'published',
     aliases: ['吃不下', '胃不舒服', '饭后胀', '不消化', '嗳气'],
     brief: '饭后上腹饱胀、嗳气、早饱，多数和饮食过快、过油、过饱有关，少数是功能性消化不良或器质性问题。',
     plain:
@@ -273,6 +290,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '解腻',
+    review_status: 'published',
     aliases: ['饭后腻', '吃太油', '油腻', '饭后想喝点什么', '刮油'],
     brief: '饭后觉得嘴里腻、胃里沉，多数和一顿吃了太多油腻食物有关。它不是症状，是一种餐后体感。',
     plain:
@@ -293,6 +311,7 @@ const SYMPTOMS = [
   },
   {
     keyword: '心慌心悸',
+    review_status: 'published',
     aliases: ['心跳快', '心慌', '心跳重', '心悸', '心里突突'],
     brief: '感觉心跳快、心跳重、节律乱，多数和咖啡因、熬夜、情绪紧张有关，但持续发作要排查心律失常。',
     plain:

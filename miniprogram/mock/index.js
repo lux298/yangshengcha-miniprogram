@@ -6,12 +6,14 @@
  *
  * 业务规则在这里就生效，和云端保持一致：
  *   - 首页只展示 review_status = 'published' 的知识
+ *   - 首页、搜索和症状详情只展示 review_status = 'published' 的症状词
  *   - 商品价格取「在售 SKU 的最低价」，库存为「在售 SKU 库存之和」
  *   - 下架商品不出现在首页推荐
  */
 const { KNOWLEDGE } = require('./knowledge')
 const { RECIPES } = require('./recipes')
 const { PRODUCTS } = require('./products')
+const { ORDERS } = require('./orders')
 const { SYMPTOMS } = require('./symptoms')
 const { SCENES, BANNER } = require('./scenes')
 
@@ -22,6 +24,18 @@ function publishedKnowledge() {
 
 function publishedRecipes() {
   return RECIPES.filter((r) => r.review_status === 'published')
+}
+
+/** 只保留已审核通过的症状词 */
+function publishedSymptoms() {
+  return SYMPTOMS.filter((s) => s.review_status === 'published')
+}
+
+/** 发布时间倒序；时间相同时按 ID 倒序，保证本地与云端结果稳定一致 */
+function byPublishedAtDesc(a, b) {
+  if (a.published_at !== b.published_at) return a.published_at < b.published_at ? 1 : -1
+  if (a.id === b.id) return 0
+  return a.id < b.id ? 1 : -1
 }
 
 function recipeNameOf(recipeId) {
@@ -49,7 +63,7 @@ function decorateProduct(p) {
  */
 function getHomeRaw() {
   const kn = publishedKnowledge()
-    .sort((a, b) => (a.published_at < b.published_at ? 1 : -1))
+    .sort(byPublishedAtDesc)
     .slice(0, 2)
 
   // 首页推荐 2 个：优先有货的，再补一个缺货的用于演示"补货中"状态
@@ -69,14 +83,14 @@ function getHomeRaw() {
   return {
     banner: BANNER,
     knowledge: kn,
-    symptoms: SYMPTOMS.map((s) => ({ keyword: s.keyword, brief: s.brief })),
+    symptoms: publishedSymptoms().map((s) => ({ keyword: s.keyword, brief: s.brief })),
     scenes: SCENES,
     products: recommend
   }
 }
 
 function listKnowledge() {
-  return publishedKnowledge().sort((a, b) => (a.published_at < b.published_at ? 1 : -1))
+  return publishedKnowledge().sort(byPublishedAtDesc)
 }
 
 function getKnowledge(id) {
@@ -105,12 +119,24 @@ function getProduct(id) {
   return p ? decorateProduct(p) : null
 }
 
+function listOrders() {
+  return ORDERS
+}
+
+function getOrder(id) {
+  return ORDERS.find((item) => item.order_id === id) || null
+}
+
 function getSymptoms() {
-  return SYMPTOMS
+  return publishedSymptoms()
 }
 
 function getSymptom(keyword) {
-  return SYMPTOMS.find((s) => s.keyword === keyword || (s.aliases || []).indexOf(keyword) >= 0) || null
+  return (
+    publishedSymptoms().find(
+      (s) => s.keyword === keyword || (s.aliases || []).indexOf(keyword) >= 0
+    ) || null
+  )
 }
 
 /**
@@ -134,7 +160,9 @@ function searchAll(keyword) {
   const products = listProducts().filter(
     (p) => hit(p.name) || hitArr(p.tags) || hitArr(p.ingredients)
   )
-  const symptoms = SYMPTOMS.filter((s) => hit(s.keyword) || hitArr(s.aliases) || hit(s.brief))
+  const symptoms = publishedSymptoms().filter(
+    (s) => hit(s.keyword) || hitArr(s.aliases) || hit(s.brief)
+  )
 
   return { keyword: kw, knowledge: knowledge, recipes: recipes, products: products, symptoms: symptoms }
 }
@@ -147,6 +175,8 @@ module.exports = {
   getRecipe,
   listProducts,
   getProduct,
+  listOrders,
+  getOrder,
   getSymptoms,
   getSymptom,
   searchAll

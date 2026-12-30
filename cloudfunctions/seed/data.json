@@ -276,7 +276,7 @@
         "V13"
       ],
       "reviewer": "团队内容审核",
-      "review_status": "published",
+      "review_status": "returned",
       "published_at": "2026-11-15T10:00:00+08:00",
       "tags": [
         "主食",
@@ -304,7 +304,7 @@
         "V12"
       ],
       "reviewer": "团队内容审核",
-      "review_status": "published",
+      "review_status": "returned",
       "published_at": "2026-11-14T10:00:00+08:00",
       "tags": [
         "搭配",
@@ -569,7 +569,7 @@
         "S05"
       ],
       "reviewer": "团队内容审核",
-      "review_status": "published",
+      "review_status": "returned",
       "published_at": "2026-12-02T10:00:00+08:00",
       "tags": [
         "末梢循环",
@@ -591,7 +591,7 @@
         "S07"
       ],
       "reviewer": "团队内容审核",
-      "review_status": "published",
+      "review_status": "returned",
       "published_at": "2026-12-02T10:00:00+08:00",
       "tags": [
         "呼吸道",
@@ -706,6 +706,100 @@
       "tags": [
         "心血管",
         "就医提示"
+      ],
+      "related_recipe_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K033",
+      "id": "K033",
+      "category": "tea",
+      "title": "大红袍和铁观音是红茶吗",
+      "summary": "都不是。它们属于青茶（乌龙茶），半发酵；判断茶类只看工艺，不看名字里有没有颜色字。",
+      "content": "大红袍、铁观音都属于青茶（乌龙茶），不是红茶，也不是绿茶。按 GB/T 30766—2014《茶叶分类》，分类看的是加工工艺和发酵程度：青茶是半发酵茶，工艺上先萎凋，再做青，然后杀青、揉捻、干燥。\n\n名字最容易误导：大红袍的“红”来自茶汤颜色和传说，铁观音的“铁”说的是叶色和做法，都不能当成类别判断依据。判断茶类只看工艺，不看名字里有没有颜色字。\n\n半发酵意味着茶多酚只被氧化一部分，所以青茶既有绿茶的清香，也带一点红茶的醇厚，涩味比绿茶低、比红茶高。香气物质主要在“做青”这一步形成，这也是乌龙茶香气突出的原因。\n\n冲泡上，青茶一般用沸水或接近沸水，投茶量比绿茶大，可以多次冲泡；具体水温和次数要依品种、焙火程度定，不存在一条标准覆盖全部青茶。\n\n写文案时不要把“大红袍是红茶”“铁观音是绿茶”写进去——这是最常见的分类错误。分类一错，后面讲发酵度、讲冲泡参数都会跟着错。",
+      "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "reviewer": "团队内容审核",
+      "review_status": "published",
+      "published_at": "2026-12-21T10:00:00+08:00",
+      "tags": [
+        "分类",
+        "乌龙茶"
+      ],
+      "related_recipe_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K034",
+      "id": "K034",
+      "category": "tea",
+      "title": "生普洱和熟普洱差在哪",
+      "summary": "差在“渥堆”。熟普经人工渥堆后发酵，归入黑茶，涩味低；生普没有这一步，茶多酚保留多，刺激性强。",
+      "content": "生普和熟普的差别在“渥堆”：熟普在晒青毛茶基础上加水渥堆，靠微生物参与完成后发酵，所以归入后发酵的黑茶；生普没有渥堆这一步，工艺更接近晒青绿茶，茶多酚保留得多。\n\n结果就是口感和刺激性不同：熟普汤色红浓、涩味低，对胃的刺激比绿茶和生普小；生普汤色黄绿、收敛性强，空腹喝更容易不舒服。项目里的陈皮普洱用熟普，依据就是这一点。\n\n存放会让生普缓慢变化，但这属于自然陈化，和熟普的人工渥堆后发酵不是一回事。把两者混着讲，很容易出现“生普放久了就是熟普”这种错误说法。\n\n合规上要盯住两点：一是“生普陈化等于熟普”是错的，不能这么写；二是熟普同样含咖啡因，睡前 4 小时不建议喝，不能因为“温和”就当成不影响睡眠。",
+      "source": "《茶叶分类》GB/T 30766—2014；GB/T 22111—2008《地理标志产品 普洱茶》；陈宗懋主编《中国茶经》",
+      "source_ids": [
+        "S01",
+        "S08",
+        "S02"
+      ],
+      "reviewer": "团队内容审核",
+      "review_status": "published",
+      "published_at": "2026-12-21T10:00:00+08:00",
+      "tags": [
+        "分类",
+        "普洱"
+      ],
+      "related_recipe_ids": [
+        "R004"
+      ],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K035",
+      "id": "K035",
+      "category": "tea",
+      "title": "洗茶到底洗掉了什么",
+      "summary": "洗茶是润茶、去浮尘，冲不走已经进到叶片里的成分。“洗茶能去农残、去咖啡因”是站不住的。",
+      "content": "洗茶（也叫润茶、醒茶）是冲泡前用热水快速冲一遍再把水倒掉，主要作用是把紧压或存放较久的茶润开、带走表面浮尘，让下一泡出味更均匀。\n\n它能做和不能做的事要分清：能冲掉的是茶叶表面的浮尘和碎末；已经进入叶片内部的成分（包括茶多酚、咖啡因）不会被“洗”掉，所以“洗茶能去掉农残”“洗茶能减少咖啡因”这类说法站不住。\n\n也不是所有茶都要洗：嫩芽绿茶、白毫银针这类以鲜香为卖点的茶，洗一遍反而损失香气和氨基酸；紧压的普洱、黑茶、陈年乌龙更常洗，且第一泡时间要短。\n\n要洗的话，水温接近冲泡水温即可，时间控制在几秒到十来秒，倒掉第一泡就行。反复长时间“洗”，只会把本来能喝的可溶成分白白倒掉。",
+      "source": "陈宗懋主编《中国茶经》；《茶叶分类》GB/T 30766—2014",
+      "source_ids": [
+        "S02",
+        "S01"
+      ],
+      "reviewer": "团队内容审核",
+      "review_status": "published",
+      "published_at": "2026-12-21T10:00:00+08:00",
+      "tags": [
+        "冲泡",
+        "洗茶"
+      ],
+      "related_recipe_ids": [
+        "R004"
+      ],
+      "related_product_ids": []
+    },
+    {
+      "_id": "K036",
+      "id": "K036",
+      "category": "tea",
+      "title": "一天喝几杯茶合适",
+      "summary": "没有统一杯数标准，能对上的是咖啡因上限：成人全天 400mg，按淡茶折算大约 4—6 杯，且要把咖啡、可乐都算进去。",
+      "content": "这个问题没有统一的“杯数”标准，能对上的是咖啡因上限：EFSA 2015 年的评估认为，健康成人从所有来源摄入的咖啡因每天不超过 400mg、单次不超过 200mg 不引起安全担忧；孕妇和哺乳期妇女每天不超过 200mg。\n\n换算成茶要看浓度：一杯 200ml 的淡绿茶约 20—40mg、红茶约 40—60mg，袋泡茶久泡可能超过 80mg。按 400mg 上限粗算，大约相当于 4—6 杯淡茶；喝浓茶、大杯闷泡的，杯数要相应减少。这是上限推算，不是推荐量。\n\n还有两条边界：一是 400mg 指的是“全部来源的总量”，咖啡、可乐、巧克力都要算进来；二是茶不能替代白水，《中国居民膳食指南（2022）》建议低身体活动水平成年男性每天喝水 1700ml、女性 1500ml，浓茶利尿，喝多了反而增加水分流失。\n\n特殊人群要更保守：孕哺期按 200mg 折算；对咖啡因敏感、有心慌心悸、失眠、胃食管反流的人减量，或改喝不含咖啡因的花草茶；儿童青少年目前证据不足，不给“安全杯数”。",
+      "source": "EFSA《咖啡因安全性科学意见》（2015）；《中国居民膳食指南（2022）》；《中国食物成分表》第 6 版",
+      "source_ids": [
+        "S06",
+        "S05",
+        "S09"
+      ],
+      "reviewer": "团队内容审核",
+      "review_status": "published",
+      "published_at": "2026-12-21T10:00:00+08:00",
+      "tags": [
+        "冲泡",
+        "咖啡因"
       ],
       "related_recipe_ids": [],
       "related_product_ids": []
@@ -1124,10 +1218,135 @@
       ]
     }
   ],
+  "orders": [
+    {
+      "_id": "O001",
+      "order_id": "O001",
+      "user_id": "U_DEMO_001",
+      "status": "created",
+      "is_simulated": true,
+      "items": [
+        {
+          "product_id": "P001",
+          "sku_id": "S001",
+          "recipe_id": "R001",
+          "recipe_name": "生姜红枣茶",
+          "name": "生姜红枣茶包",
+          "specs": "10 包/盒",
+          "price_cents": 2990,
+          "quantity": 1,
+          "subtotal_cents": 2990
+        }
+      ],
+      "goods_amount_cents": 2990,
+      "shipping_fee_cents": 800,
+      "payable_amount_cents": 3790,
+      "address_snapshot": {
+        "name": "演示用户甲",
+        "phone": "138****0001",
+        "province": "演示省",
+        "city": "演示市",
+        "district": "演示区",
+        "detail": "养生路 1 号（演示地址）"
+      },
+      "created_at": "2026-12-10T09:00:00+08:00",
+      "paid_at": null,
+      "shipped_at": null,
+      "completed_at": null,
+      "closed_at": null,
+      "tracking_no": ""
+    },
+    {
+      "_id": "O002",
+      "order_id": "O002",
+      "user_id": "U_DEMO_001",
+      "status": "paid",
+      "is_simulated": true,
+      "items": [
+        {
+          "product_id": "P003",
+          "sku_id": "S003",
+          "recipe_id": "R003",
+          "recipe_name": "菊花决明子茶",
+          "name": "菊花决明子茶包",
+          "specs": "10 包/盒",
+          "price_cents": 2690,
+          "quantity": 2,
+          "subtotal_cents": 5380
+        },
+        {
+          "product_id": "P005",
+          "sku_id": "S006",
+          "recipe_id": "R005",
+          "recipe_name": "山楂荷叶茶",
+          "name": "山楂荷叶茶包",
+          "specs": "10 包/盒",
+          "price_cents": 2490,
+          "quantity": 1,
+          "subtotal_cents": 2490
+        }
+      ],
+      "goods_amount_cents": 7870,
+      "shipping_fee_cents": 0,
+      "payable_amount_cents": 7870,
+      "address_snapshot": {
+        "name": "演示用户甲",
+        "phone": "138****0001",
+        "province": "演示省",
+        "city": "演示市",
+        "district": "演示区",
+        "detail": "养生路 1 号（演示地址）"
+      },
+      "created_at": "2026-12-11T10:30:00+08:00",
+      "paid_at": "2026-12-11T10:32:00+08:00",
+      "shipped_at": null,
+      "completed_at": null,
+      "closed_at": null,
+      "tracking_no": ""
+    },
+    {
+      "_id": "O003",
+      "order_id": "O003",
+      "user_id": "U_DEMO_002",
+      "status": "shipped",
+      "is_simulated": true,
+      "items": [
+        {
+          "product_id": "P004",
+          "sku_id": "S004",
+          "recipe_id": "R004",
+          "recipe_name": "陈皮普洱",
+          "name": "陈皮普洱茶包",
+          "specs": "12 包/盒",
+          "price_cents": 3590,
+          "quantity": 1,
+          "subtotal_cents": 3590
+        }
+      ],
+      "goods_amount_cents": 3590,
+      "shipping_fee_cents": 800,
+      "payable_amount_cents": 4390,
+      "address_snapshot": {
+        "name": "演示用户乙",
+        "phone": "139****0002",
+        "province": "演示省",
+        "city": "演示市",
+        "district": "茶香区",
+        "detail": "清茶街 2 号（演示地址）"
+      },
+      "created_at": "2026-12-12T14:00:00+08:00",
+      "paid_at": "2026-12-12T14:02:00+08:00",
+      "shipped_at": "2026-12-13T09:00:00+08:00",
+      "completed_at": null,
+      "closed_at": null,
+      "tracking_no": "DEMO-SF-0003"
+    }
+  ],
   "symptoms": [
     {
       "_id": "SYM01",
       "keyword": "失眠",
+      "review_status": "published",
       "aliases": [
         "睡不着",
         "睡不好",
@@ -1149,6 +1368,7 @@
     {
       "_id": "SYM02",
       "keyword": "上火",
+      "review_status": "published",
       "aliases": [
         "热气",
         "口腔溃疡",
@@ -1169,6 +1389,7 @@
     {
       "_id": "SYM03",
       "keyword": "胃胀",
+      "review_status": "published",
       "aliases": [
         "吃撑了",
         "腹胀",
@@ -1192,6 +1413,7 @@
     {
       "_id": "SYM04",
       "keyword": "便秘",
+      "review_status": "published",
       "aliases": [
         "大便干",
         "拉不出",
@@ -1214,6 +1436,7 @@
     {
       "_id": "SYM05",
       "keyword": "乏力",
+      "review_status": "published",
       "aliases": [
         "没精神",
         "累",
@@ -1236,6 +1459,7 @@
     {
       "_id": "SYM06",
       "keyword": "痛经",
+      "review_status": "published",
       "aliases": [
         "经期腹痛",
         "姨妈痛",
@@ -1257,6 +1481,7 @@
     {
       "_id": "SYM07",
       "keyword": "咽干咽痒",
+      "review_status": "published",
       "aliases": [
         "嗓子干",
         "嗓子痒",
@@ -1278,6 +1503,7 @@
     {
       "_id": "SYM08",
       "keyword": "食欲不振",
+      "review_status": "published",
       "aliases": [
         "没胃口",
         "吃不下",
@@ -1301,6 +1527,7 @@
     {
       "_id": "SYM09",
       "keyword": "手脚发凉",
+      "review_status": "returned",
       "aliases": [
         "手脚冰凉",
         "怕冷",
@@ -1319,6 +1546,7 @@
     {
       "_id": "SYM10",
       "keyword": "咳嗽",
+      "review_status": "returned",
       "aliases": [
         "干咳",
         "有痰",
@@ -1337,6 +1565,7 @@
     {
       "_id": "SYM11",
       "keyword": "气血不足",
+      "review_status": "published",
       "aliases": [
         "气血虚",
         "气虚",
@@ -1356,6 +1585,7 @@
     {
       "_id": "SYM12",
       "keyword": "眼睛干涩",
+      "review_status": "published",
       "aliases": [
         "眼干",
         "眼睛干",
@@ -1374,6 +1604,7 @@
     {
       "_id": "SYM13",
       "keyword": "消化不良",
+      "review_status": "published",
       "aliases": [
         "吃不下",
         "胃不舒服",
@@ -1393,6 +1624,7 @@
     {
       "_id": "SYM14",
       "keyword": "解腻",
+      "review_status": "published",
       "aliases": [
         "饭后腻",
         "吃太油",
@@ -1412,6 +1644,7 @@
     {
       "_id": "SYM15",
       "keyword": "心慌心悸",
+      "review_status": "published",
       "aliases": [
         "心跳快",
         "心慌",

@@ -7,6 +7,7 @@
 const REVIEW_STATUS = {
   DRAFT: 'draft',
   PENDING: 'pending',
+  RETURNED: 'returned',
   PUBLISHED: 'published',
   WITHDRAWN: 'withdrawn'
 }
@@ -14,6 +15,7 @@ const REVIEW_STATUS = {
 const REVIEW_STATUS_TEXT = {
   draft: '草稿',
   pending: '待审核',
+  returned: '已退回',
   published: '已发布',
   withdrawn: '已撤回'
 }
@@ -60,14 +62,25 @@ const PRODUCT_STATUS_TEXT = {
   off_shelf: '已下架'
 }
 
-// 订单状态（首页不使用，留给后续周次，保持枚举统一）
+// 订单状态（下单、支付、订单查询共用；中文只做展示映射）
+const ORDER_STATUS = {
+  CREATED: 'created',
+  PAID: 'paid',
+  SHIPPED: 'shipped',
+  COMPLETED: 'completed',
+  CLOSED: 'closed',
+  REFUNDING: 'refunding',
+  REFUNDED: 'refunded'
+}
+
 const ORDER_STATUS_TEXT = {
   created: '待支付',
   paid: '待发货',
   shipped: '已发货',
   completed: '已完成',
   closed: '已关闭',
-  refunding: '售后中'
+  refunding: '售后中',
+  refunded: '已退款'
 }
 
 // 免责声明：全站唯一出处，任何页面引用这一份，避免各页面文案不一致
@@ -84,6 +97,7 @@ module.exports = {
   TASTE_TAG_TEXT,
   PRODUCT_STATUS,
   PRODUCT_STATUS_TEXT,
+  ORDER_STATUS,
   ORDER_STATUS_TEXT,
   DISCLAIMER,
   MOCK_TRADE_PREFIX

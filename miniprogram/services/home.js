@@ -8,10 +8,11 @@
  * 页面拿到的永远是同一种结构，所以切换数据源不需要改页面。
  */
 const mock = require('../mock/index')
-const { callFunction, isOnline } = require('./remote')
+const { callFunction, isOnline, setRuntimeDataSource } = require('./remote')
 const { fenToYuan, stockText, reviewStatusText, formatDate, canBuy } = require('../utils/format')
 const { KNOWLEDGE_CATEGORY_TEXT } = require('../utils/constants')
 const { USE_CLOUD, SKELETON_MIN_MS } = require('../config/env')
+const { applyLocalInventory } = require('./inventory')
 
 /** 让骨架屏停留一小会儿，避免闪一下反而更卡顿 */
 function delay(ms) {
@@ -48,6 +49,8 @@ function normalizeProduct(p) {
     stock: p.stock,
     stock_text: stockText(p.stock, p.status),
     can_buy: canBuy(p),
+    status: p.status || '',
+    skus: p.skus || [],
     tags: (p.tags || []).slice(0, 2)
   }
 }
@@ -65,7 +68,10 @@ function normalizeHome(raw) {
 }
 
 function mockHome() {
-  return mock.getHomeRaw()
+  const raw = mock.getHomeRaw()
+  return Object.assign({}, raw, {
+    products: (raw.products || []).map(applyLocalInventory)
+  })
 }
 
 /**
@@ -81,6 +87,7 @@ async function fetchHome(options) {
   // 演示/离线场景，或未配置云环境：直接本地数据
   if (opts.forceMock || !USE_CLOUD) {
     await delay(SKELETON_MIN_MS)
+    setRuntimeDataSource('mock')
     return {
       data: normalizeHome(mockHome()),
       dataSource: 'mock',
@@ -94,6 +101,7 @@ async function fetchHome(options) {
 
   if (!cloudReady) {
     await delay(SKELETON_MIN_MS)
+    setRuntimeDataSource('mock')
     return {
       data: normalizeHome(mockHome()),
       dataSource: 'mock',
@@ -107,6 +115,7 @@ async function fetchHome(options) {
     // 云端成功但要保证骨架屏不闪
     const cost = Date.now() - startedAt
     if (cost < SKELETON_MIN_MS) await delay(SKELETON_MIN_MS - cost)
+    setRuntimeDataSource('cloud')
     return {
       data: normalizeHome(result.data || {}),
       dataSource: 'cloud',
@@ -117,6 +126,7 @@ async function fetchHome(options) {
     console.warn('[home] 云端取数失败，降级本地 mock：', err && err.message)
     const cost = Date.now() - startedAt
     if (cost < SKELETON_MIN_MS) await delay(SKELETON_MIN_MS - cost)
+    setRuntimeDataSource('mock')
     return {
       data: normalizeHome(mockHome()),
       dataSource: 'mock',

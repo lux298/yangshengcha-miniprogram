@@ -51,7 +51,12 @@
       <view class="info">
         <view class="info__row">
           <text class="info__k">关联配方</text>
-          <text class="info__v">{{product.recipe_name || '待补充'}}</text>
+          <text
+            wx:if="{{product.recipe_id}}"
+            class="info__v info__v--link"
+            bindtap="onTapRecipe"
+          >{{product.recipe_name || product.recipe_id}} ›</text>
+          <text wx:else class="info__v">待补充</text>
         </view>
         <view class="info__row">
           <text class="info__k">原料</text>
@@ -66,6 +71,11 @@
       <view class="notice">
         冲泡方式、禁忌与适用场景请看关联配方页；孕期、哺乳期或正在服药者，饮用前请咨询医生。
       </view>
+      <view class="mock-note">下单与支付均为模拟，仅用于演示，不会产生真实交易。</view>
+      <view class="cart-entry" wx:if="{{cartCount > 0}}" bindtap="onGoCart">
+        <text>模拟购物车已有 {{cartCount}} 件</text>
+        <text class="cart-entry__go">去查看 ›</text>
+      </view>
     </view>
 
     <view class="disclaimer">{{disclaimer}}</view>
@@ -73,6 +83,7 @@
 
     <!-- 底部操作条 -->
     <view class="footer">
+      <view class="footer__btn footer__btn--ghost {{buyable ? '' : 'footer__btn--off'}}" bindtap="onAddCart">加入购物车</view>
       <view class="footer__btn {{buyable ? '' : 'footer__btn--off'}}" bindtap="onBuy">{{buyText}}</view>
     </view>
   </block>

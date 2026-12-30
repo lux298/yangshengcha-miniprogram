@@ -131,6 +131,19 @@
   color: #232a24;
 }
 
+.link-row__main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.link-row__desc {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #a09b8a;
+  line-height: 1.5;
+}
+
 .link-row__arrow {
   font-size: 32rpx;
   color: #c9c4b4;

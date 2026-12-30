@@ -20,6 +20,50 @@
     </view>
   </view>
 
+  <!-- 模拟订单 -->
+  <view class="section-title">模拟订单</view>
+  <view class="panel">
+    <view class="link-row" bindtap="onTapOrders">
+      <view class="link-row__main">
+        <view class="link-row__label">订单查询</view>
+        <view class="link-row__desc">待支付 {{pendingPayCount}} · 待发货 {{pendingShipCount}} · 共 {{orderCount}} 单</view>
+      </view>
+      <text class="link-row__arrow">›</text>
+    </view>
+    <view class="link-row" bindtap="onResetOrders" wx:if="{{!cloudMode}}">
+      <view class="link-row__main">
+        <view class="link-row__label">重置演示订单</view>
+        <view class="link-row__desc">清除本机新增记录，恢复 3 条初始样例</view>
+      </view>
+      <text class="link-row__arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section-title">购物车与演示后台</view>
+  <view class="panel">
+    <view class="link-row" bindtap="onTapCart">
+      <view class="link-row__main">
+        <view class="link-row__label">模拟购物车</view>
+        <view class="link-row__desc">当前共 {{cartCount}} 件商品，可合并多商品结算</view>
+      </view>
+      <text class="link-row__arrow">›</text>
+    </view>
+    <view class="link-row" bindtap="onTapAdminOrders">
+      <view class="link-row__main">
+        <view class="link-row__label">演示后台 · 订单</view>
+        <view class="link-row__desc">模拟发货、确认完成、同意或拒绝售后</view>
+      </view>
+      <text class="link-row__arrow">›</text>
+    </view>
+    <view class="link-row" bindtap="onTapAdminCatalog">
+      <view class="link-row__main">
+        <view class="link-row__label">演示后台 · 商品库存</view>
+        <view class="link-row__desc">修改演示 SKU 价格和库存，商城/购物车/下单同步生效</view>
+      </view>
+      <text class="link-row__arrow">›</text>
+    </view>
+  </view>
+
   <!-- 演示控制台 -->
   <view class="section-title">首页状态演示</view>
   <view class="panel">

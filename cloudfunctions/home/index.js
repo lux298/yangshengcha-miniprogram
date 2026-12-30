@@ -25,10 +25,16 @@ async function fetchKnowledge() {
   const res = await db
     .collection(COL.knowledge)
     .where({ review_status: 'published' })
-    .orderBy('published_at', 'desc')
-    .limit(2)
+    .limit(100)
     .get()
-  return res.data || []
+  return (res.data || [])
+    .slice()
+    .sort((a, b) => {
+      if (a.published_at !== b.published_at) return a.published_at < b.published_at ? 1 : -1
+      if (a.id === b.id) return 0
+      return a.id < b.id ? 1 : -1
+    })
+    .slice(0, 2)
 }
 
 /** 场景标签按 order 排序，固定 4 个 */
@@ -38,7 +44,11 @@ async function fetchScenes() {
 }
 
 async function fetchSymptoms() {
-  const res = await db.collection(COL.symptoms).limit(4).get()
+  const res = await db
+    .collection(COL.symptoms)
+    .where({ review_status: 'published' })
+    .limit(100)
+    .get()
   return (res.data || []).map((s) => ({ keyword: s.keyword, brief: s.brief }))
 }
 

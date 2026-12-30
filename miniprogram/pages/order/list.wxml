@@ -1,0 +1,95 @@
+<view class="page">
+  <view class="head">
+    <view class="head__title">模拟订单</view>
+    <view class="head__sub">订单与支付结果只保存在当前账户数据范围内，全部为演示数据，不会真实扣款或发货。</view>
+  </view>
+
+  <view class="search">
+    <input
+      class="search__input"
+      value="{{query}}"
+      placeholder="按订单号查询，例如 O006"
+      placeholder-class="search__ph"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onConfirmSearch"
+    />
+    <text wx:if="{{query}}" class="search__clear" bindtap="onClearSearch">清空</text>
+    <text class="search__btn" bindtap="onConfirmSearch">查询</text>
+  </view>
+
+  <scroll-view class="filters" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="filter {{activeFilter === item.key ? 'filter--on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTapFilter"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <view wx:elif="{{error}}" class="state-wrap">
+    <state-view
+      type="error"
+      title="订单加载失败"
+      desc="读取订单时出错，请重试"
+      action-text="重新加载"
+      bind:action="onRetry"
+    />
+  </view>
+
+  <block wx:else>
+    <view class="result-count" wx:if="{{total}}">共 {{total}} 单 · 第 {{page}} / {{totalPages}} 页</view>
+    <view class="list" wx:if="{{list.length}}">
+      <view
+        class="order-card"
+        wx:for="{{list}}"
+        wx:key="order_id"
+        data-id="{{item.order_id}}"
+        bindtap="onTapOrder"
+        hover-class="order-card--hover"
+      >
+        <view class="order-card__top">
+          <text class="order-card__id">订单 {{item.order_id}}</text>
+          <text class="status status--{{item.status}}">{{item.status_text}}</text>
+        </view>
+
+        <view class="goods">
+          <view class="goods__name">{{item.first.name}}</view>
+          <view class="goods__meta">{{item.first.specs}} · ×{{item.first.quantity}}</view>
+          <view class="goods__more" wx:if="{{item.more_count}}">另有 {{item.more_count}} 种商品</view>
+        </view>
+
+        <view class="order-card__bottom">
+          <text class="order-card__date">{{item.created_text}}</text>
+          <text class="order-card__amount">共 {{item.total_quantity}} 件 · ¥{{item.amount_text}}</text>
+        </view>
+
+        <view class="order-card__foot">
+          <text class="order-card__hint">{{item.status_hint}}</text>
+          <text class="order-card__link">查看详情 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="state-wrap">
+      <state-view
+        type="empty"
+        title="{{emptyTitle}}"
+        desc="{{emptyDesc}}"
+        action-text="{{emptyActionText}}"
+        bind:action="onGoShop"
+      />
+    </view>
+
+    <view class="pager" wx:if="{{total}}">
+      <view class="pager__btn {{hasPrev ? '' : 'pager__btn--off'}}" bindtap="onPrevPage">上一页</view>
+      <text class="pager__info">{{page}} / {{totalPages}}</text>
+      <view class="pager__btn {{hasNext ? '' : 'pager__btn--off'}}" bindtap="onNextPage">下一页</view>
+    </view>
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+</view>

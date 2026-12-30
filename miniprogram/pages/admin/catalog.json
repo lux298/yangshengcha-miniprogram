@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "演示后台 · 商品",
+  "usingComponents": {
+    "state-view": "/components/state-view/index"
+  }
+}

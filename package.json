@@ -1,0 +1,16 @@
+{
+  "name": "yangshengcha-miniprogram",
+  "version": "1.2.0",
+  "private": true,
+  "description": "养生茶小程序体验版：前六周功能与本地模拟交易",
+  "scripts": {
+    "verify": "node scripts/verify-five-weeks.js && node scripts/verify-week6-orders.js && node scripts/verify-cloud-order.js",
+    "verify:weeks1-5": "node scripts/verify-five-weeks.js",
+    "verify:week6": "node scripts/verify-week6-orders.js",
+    "verify:cloud": "node scripts/verify-cloud-order.js",
+    "sync:seed": "node scripts/export-mock.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

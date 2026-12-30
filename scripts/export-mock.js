@@ -19,6 +19,7 @@ const mockDir = path.join(root, 'miniprogram', 'mock')
 const { KNOWLEDGE } = require(path.join(mockDir, 'knowledge.js'))
 const { RECIPES } = require(path.join(mockDir, 'recipes.js'))
 const { PRODUCTS } = require(path.join(mockDir, 'products.js'))
+const { ORDERS } = require(path.join(mockDir, 'orders.js'))
 const { SYMPTOMS } = require(path.join(mockDir, 'symptoms.js'))
 const { SCENES } = require(path.join(mockDir, 'scenes.js'))
 
@@ -39,6 +40,7 @@ const payload = {
   knowledge: KNOWLEDGE.map((k) => Object.assign({ _id: k.id }, k)),
   recipes: RECIPES.map((r) => Object.assign({ _id: r.recipe_id }, r)),
   products: PRODUCTS.map((p) => Object.assign({ _id: p.product_id }, p)),
+  orders: ORDERS.map((o) => Object.assign({ _id: o.order_id }, o)),
   symptoms: symptoms,
   scenes: scenes
 }

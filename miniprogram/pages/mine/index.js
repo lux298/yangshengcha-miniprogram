@@ -1,18 +1,24 @@
 /**
  * 我的（Tab 5）
  *
- * 体验版这里不放个人中心那套（订单、地址、优惠券都还没做），
- * 而是做成"演示控制台"：一眼看到当前数据源、验收信息、以及五种首页状态的快捷入口。
+ * 入口包括模拟订单查询（本地存储）、演示控制台、当前数据源和验收信息。
  * 这样评审时不用记参数，点一下就能切换着看，满足"可重复演示"的要求。
  */
 const { DISCLAIMER } = require('../../utils/constants')
 const { USE_CLOUD, CLOUD_ENV_ID } = require('../../config/env')
+const { listOrders, resetDemoOrders, isCloudReady } = require('../../services/order')
+const { getCartCount } = require('../../services/cart')
 
 Page({
   data: {
-    version: 'v1.0.0-experience',
+    version: 'v1.2.0-experience',
     dataSourceText: '',
     cloudEnvText: '',
+    orderCount: 0,
+    cartCount: 0,
+    pendingPayCount: 0,
+    pendingShipCount: 0,
+    cloudMode: false,
     disclaimer: DISCLAIMER,
     scenes: [
       { key: '', label: '默认（正常内容）', desc: '知识 2 条 + 推荐 2 款' },
@@ -28,8 +34,61 @@ Page({
     const isCloud = app && app.globalData && app.globalData.dataSource === 'cloud'
     this.setData({
       dataSourceText: isCloud ? '云开发（云端数据）' : '本地 mock（演示数据）',
-      cloudEnvText: USE_CLOUD ? CLOUD_ENV_ID : '未配置（config/env.js）'
+      cloudEnvText: USE_CLOUD ? CLOUD_ENV_ID : '未配置（config/env.js）',
+      cartCount: getCartCount(),
+      cloudMode: isCloudReady()
     })
+    return this.refreshOrders()
+  },
+
+  async refreshOrders() {
+    try {
+      const orders = await listOrders()
+      this.setData({
+        orderCount: orders.length,
+        pendingPayCount: orders.filter((item) => item.status === 'created').length,
+        pendingShipCount: orders.filter((item) => item.status === 'paid').length
+      })
+    } catch (err) {
+      this.setData({ orderCount: 0, pendingPayCount: 0, pendingShipCount: 0 })
+    }
+  },
+
+  onTapOrders() {
+    wx.navigateTo({ url: '/pages/order/list' })
+  },
+
+  onTapCart() {
+    wx.navigateTo({ url: '/pages/cart/index' })
+  },
+
+  onTapAdminOrders() {
+    wx.navigateTo({ url: '/pages/admin/orders' })
+  },
+
+  onTapAdminCatalog() {
+    wx.navigateTo({ url: '/pages/admin/catalog' })
+  },
+
+  onResetOrders() {
+    wx.showModal({
+      title: '重置本地演示订单',
+      content: '将清除本机新增的模拟订单和支付记录，恢复 O001—O003 三条初始样例。',
+      confirmText: '确认重置',
+      success: (res) => {
+        if (res.confirm) this.resetOrders()
+      }
+    })
+  },
+
+  async resetOrders() {
+    try {
+      await resetDemoOrders()
+      await this.refreshOrders()
+      wx.showToast({ title: '已恢复初始演示订单', icon: 'none' })
+    } catch (err) {
+      wx.showToast({ title: '重置失败，请重试', icon: 'none' })
+    }
   },
 
   onTapScene(e) {
@@ -47,8 +106,8 @@ Page({
     wx.showModal({
       title: '关于体验版',
       content:
-        '这是一份体验版，用于演示「知识 → 选茶 → 商品」的完整浏览链路。' +
-        '不提供疾病诊断与处方，不产生真实交易。' +
+        '这是一份体验版，用于演示「知识 → 选茶 → 商品 → 模拟下单 → 模拟支付 → 订单查询」。' +
+        '订单与支付均为模拟，本地模式保存在当前设备、云端模式保存在云数据库，不提供疾病诊断与处方，也不产生真实交易。' +
         '内容来源与审核状态可在每条知识详情中查看。',
       showCancel: false,
       confirmText: '知道了'

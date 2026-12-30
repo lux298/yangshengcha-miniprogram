@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="top-notice">
+    演示后台：仅用于体验版流程演示。当前没有真实商家登录与权限体系；本地数据只在本机，云端模式下需要配置管理员 OpenID。
+  </view>
+
+  <state-view wx:if="{{loading}}" type="loading" />
+
+  <view wx:elif="{{error}}" class="state-wrap">
+    <state-view type="error" title="后台订单加载失败" desc="请重试" action-text="重新加载" bind:action="onRetry" />
+  </view>
+
+  <view wx:elif="{{!orders.length}}" class="state-wrap">
+    <state-view type="empty" title="暂无模拟订单" desc="用户提交模拟订单后会显示在这里" />
+  </view>
+
+  <block wx:else>
+    <view class="admin-card" wx:for="{{orders}}" wx:key="order_id">
+      <view class="admin-card__top">
+        <text class="admin-card__id">{{item.order_id}}</text>
+        <text class="status status--{{item.status}}">{{item.status_text}}</text>
+      </view>
+
+      <view class="admin-card__main" data-id="{{item.order_id}}" bindtap="onViewOrder">
+        <view class="admin-card__name">{{item.first_item.name}}</view>
+        <view class="admin-card__meta">
+          {{item.first_item.specs}} · ×{{item.first_item.quantity}}
+          <text wx:if="{{item.more_count}}"> · 另有 {{item.more_count}} 种商品</text>
+        </view>
+        <view class="admin-card__meta">创建 {{item.created_text}} · 合计 ¥{{item.total_text}}</view>
+        <view class="admin-card__meta" wx:if="{{item.tracking_no}}">模拟运单号 {{item.tracking_no}}</view>
+        <view class="admin-card__meta" wx:if="{{item.after_sale}}">售后：{{item.after_sale_text}} · {{item.after_sale.reason}}</view>
+      </view>
+
+      <view class="admin-card__actions" wx:if="{{item.status === 'paid'}}">
+        <input
+          class="tracking-input"
+          value="{{item.trackingDraft}}"
+          data-id="{{item.order_id}}"
+          maxlength="40"
+          placeholder="输入模拟运单号，例如 DEMO-SF-0006"
+          placeholder-class="tracking-ph"
+          bindinput="onTrackingInput"
+        />
+        <view class="action-btn action-btn--primary {{busyId ? 'action-btn--off' : ''}}" data-id="{{item.order_id}}" bindtap="onShip">模拟发货</view>
+      </view>
+      <view class="admin-card__actions" wx:elif="{{item.status === 'shipped'}}">
+        <view class="action-btn action-btn--primary {{busyId ? 'action-btn--off' : ''}}" data-id="{{item.order_id}}" bindtap="onComplete">确认完成</view>
+      </view>
+      <view class="admin-card__actions" wx:elif="{{item.status === 'refunding'}}">
+        <view class="action-btn action-btn--primary {{busyId ? 'action-btn--off' : ''}}" data-id="{{item.order_id}}" data-approve="1" bindtap="onResolveAfterSale">同意模拟退款</view>
+        <view class="action-btn action-btn--warn {{busyId ? 'action-btn--off' : ''}}" data-id="{{item.order_id}}" data-approve="0" bindtap="onResolveAfterSale">拒绝售后</view>
+      </view>
+      <view class="admin-card__hint">点击订单信息可查看用户订单详情</view>
+    </view>
+  </block>
+
+  <view class="disclaimer">{{disclaimer}}</view>
+</view>

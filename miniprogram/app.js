@@ -20,7 +20,7 @@ App({
           traceUser: true
         })
         this.globalData.cloudReady = true
-        this.globalData.dataSource = 'cloud'
+        // 真正数据源由 home/catalog 请求成功后写入，避免只初始化成功就误报云端
         console.info('[app] 云开发已初始化，环境：' + CLOUD_ENV_ID)
       } catch (err) {
         // 初始化失败不阻塞启动，首页会自动降级到本地 mock

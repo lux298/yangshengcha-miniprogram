@@ -16,7 +16,7 @@ const data = require('./data.json')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 
-const COLLECTIONS = ['knowledge', 'recipes', 'products', 'symptoms', 'scenes']
+const COLLECTIONS = ['knowledge', 'recipes', 'products', 'orders', 'symptoms', 'scenes']
 
 async function writeCollection(name, list) {
   const col = db.collection(name)
