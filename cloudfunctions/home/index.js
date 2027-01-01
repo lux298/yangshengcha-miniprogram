@@ -52,10 +52,32 @@ async function fetchSymptoms() {
   return (res.data || []).map((s) => ({ keyword: s.keyword, brief: s.brief }))
 }
 
-/** 商品：取在售，价格取在售 SKU 最低价，库存为在售 SKU 之和 */
+/**
+ * 真实商品入口：必须同时满足
+ *   status = on_sale（商品在售）
+ *   is_simulated = false（不是本地模拟样例）
+ *   verification_status = verified（真实资料已核实）
+ *
+ * 模拟样例身份不是进入真实商品入口的通行证；待核实、缺字段的旧记录
+ * 也会被查询条件和内存过滤双重排除。
+ */
+function isDisplayableRealProduct(p) {
+  return !!(
+    p &&
+    p.status === 'on_sale' &&
+    p.is_simulated === false &&
+    p.verification_status === 'verified'
+  )
+}
+
+/** 商品：取真实、已核实、在售；价格取在售 SKU 最低价，库存为在售 SKU 之和 */
 async function fetchProducts() {
-  const res = await db.collection(COL.products).where({ status: 'on_sale' }).limit(20).get()
-  return (res.data || []).map((p) => {
+  const res = await db
+    .collection(COL.products)
+    .where({ status: 'on_sale', is_simulated: false, verification_status: 'verified' })
+    .limit(20)
+    .get()
+  return (res.data || []).filter(isDisplayableRealProduct).map((p) => {
     const onSale = (p.skus || []).filter((s) => s.status === 'on_sale')
     const prices = onSale.map((s) => s.price_cents).filter((n) => typeof n === 'number')
     return Object.assign({}, p, {

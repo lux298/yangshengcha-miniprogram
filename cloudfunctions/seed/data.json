@@ -1053,6 +1053,8 @@
         "辛甜",
         "换季"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "姜",
       "cover_tone": "amber",
@@ -1060,6 +1062,9 @@
         {
           "sku_id": "S001",
           "specs": "10 包/盒",
+          "package_count": 10,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 2990,
           "stock": 42,
           "status": "on_sale"
@@ -1081,6 +1086,8 @@
         "甜",
         "办公室"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "桂",
       "cover_tone": "rose",
@@ -1088,6 +1095,9 @@
         {
           "sku_id": "S002",
           "specs": "12 包/盒",
+          "package_count": 12,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 3290,
           "stock": 0,
           "status": "on_sale"
@@ -1109,6 +1119,8 @@
         "清香",
         "办公室"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "菊",
       "cover_tone": "green",
@@ -1116,6 +1128,9 @@
         {
           "sku_id": "S003",
           "specs": "10 包/盒",
+          "package_count": 10,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 2690,
           "stock": 35,
           "status": "on_sale"
@@ -1137,6 +1152,8 @@
         "醇厚",
         "饭后"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "陈",
       "cover_tone": "brown",
@@ -1144,6 +1161,9 @@
         {
           "sku_id": "S004",
           "specs": "12 包/盒",
+          "package_count": 12,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 3590,
           "stock": 28,
           "status": "on_sale"
@@ -1151,6 +1171,9 @@
         {
           "sku_id": "S005",
           "specs": "20 包礼盒",
+          "package_count": 20,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 5900,
           "stock": 0,
           "status": "off_shelf"
@@ -1172,6 +1195,8 @@
         "微酸",
         "饭后"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "楂",
       "cover_tone": "plum",
@@ -1179,6 +1204,9 @@
         {
           "sku_id": "S006",
           "specs": "10 包/盒",
+          "package_count": 10,
+          "package_unit": "包",
+          "single_pack_weight_g": null,
           "price_cents": 2490,
           "stock": 51,
           "status": "on_sale"
@@ -1204,6 +1232,8 @@
         "软糯",
         "睡前"
       ],
+      "is_simulated": true,
+      "verification_status": "pending",
       "status": "on_sale",
       "cover_text": "粥",
       "cover_tone": "gold",
@@ -1211,6 +1241,9 @@
         {
           "sku_id": "S007",
           "specs": "3 餐/袋",
+          "package_count": 3,
+          "package_unit": "餐",
+          "single_pack_weight_g": null,
           "price_cents": 3990,
           "stock": 24,
           "status": "on_sale"

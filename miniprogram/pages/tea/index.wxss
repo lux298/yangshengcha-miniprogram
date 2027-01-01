@@ -56,6 +56,17 @@
   color: #fff;
 }
 
+.chip--exclude {
+  border-style: dashed;
+}
+
+.chip--excluded {
+  background: #8c3b2e;
+  border-color: #8c3b2e;
+  border-style: solid;
+  color: #fff;
+}
+
 .active-bar {
   display: flex;
   flex-wrap: wrap;
@@ -159,6 +170,10 @@
 .card__product {
   font-size: 23rpx;
   color: #3f6b4f;
+}
+
+.card__sample {
+  color: #9a6a2f;
 }
 
 .card__go {

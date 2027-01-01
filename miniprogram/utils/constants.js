@@ -62,6 +62,20 @@ const PRODUCT_STATUS_TEXT = {
   off_shelf: '已下架'
 }
 
+// 真实商品资料核验状态（与商品上下架状态分开，不能用 on_sale 代替）
+const PRODUCT_VERIFICATION_STATUS = {
+  PENDING: 'pending',
+  VERIFIED: 'verified'
+}
+
+const PRODUCT_VERIFICATION_STATUS_TEXT = {
+  pending: '待核实',
+  verified: '已核实'
+}
+
+// 模拟样例在商品卡片、关联商品和详情页中的统一标识
+const MOCK_PRODUCT_LABEL = '模拟商品'
+
 // 订单状态（下单、支付、订单查询共用；中文只做展示映射）
 const ORDER_STATUS = {
   CREATED: 'created',
@@ -97,6 +111,9 @@ module.exports = {
   TASTE_TAG_TEXT,
   PRODUCT_STATUS,
   PRODUCT_STATUS_TEXT,
+  PRODUCT_VERIFICATION_STATUS,
+  PRODUCT_VERIFICATION_STATUS_TEXT,
+  MOCK_PRODUCT_LABEL,
   ORDER_STATUS,
   ORDER_STATUS_TEXT,
   DISCLAIMER,

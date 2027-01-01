@@ -110,6 +110,15 @@
   color: #2f3730;
 }
 
+.rel__sample {
+  margin-left: 8rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: #f6efe0;
+  color: #9a6a2f;
+  font-size: 20rpx;
+}
+
 .rel__desc {
   font-size: 22rpx;
   color: #8a8577;

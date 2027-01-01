@@ -89,7 +89,13 @@ Page({
       const picked = productIds
         .map((id) => map[id])
         .filter((p) => !!p)
-        .map((p) => ({ product_id: p.product_id, name: p.name, price_text: p.price_text }))
+        .map((p) => ({
+          product_id: p.product_id,
+          name: p.name,
+          price_text: p.price_text,
+          is_simulated: p.is_simulated === true,
+          sample_label: p.sample_label || ''
+        }))
       this.setData({ relatedProducts: picked })
     }
   },

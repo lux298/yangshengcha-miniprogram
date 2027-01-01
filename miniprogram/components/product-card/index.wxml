@@ -9,6 +9,7 @@
 
   <view class="pcard__body">
     <view class="pcard__name">{{product.name}}</view>
+    <view wx:if="{{product.sample_label}}" class="pcard__sample">{{product.sample_label}}</view>
 
     <view class="pcard__tags">
       <text wx:for="{{product.tags}}" wx:key="*this" class="pcard__tag">{{item}}</text>

@@ -64,7 +64,10 @@
         data-id="{{item.product_id}}"
         bindtap="onTapProductCard"
       >
-        <view class="rel__name">{{item.name}}</view>
+        <view class="rel__name">
+          {{item.name}}
+          <text wx:if="{{item.sample_label}}" class="rel__sample">{{item.sample_label}}</text>
+        </view>
         <view class="rel__desc">¥ {{item.price_text}}</view>
       </view>
     </block>

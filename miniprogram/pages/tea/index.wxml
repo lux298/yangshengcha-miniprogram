@@ -1,7 +1,7 @@
 <view class="page">
   <view class="intro">
     <view class="intro__title">按偏好挑配方</view>
-    <view class="intro__sub">口味 / 场景 / 原料 / 有无茶叶，可组合筛选；点卡片看冲泡方法与禁忌提示。</view>
+    <view class="intro__sub">口味 / 场景 / 原料 / 有无茶叶，可组合筛选；也可排除不想喝的原料。点卡片看冲泡方法与禁忌提示。</view>
   </view>
 
   <!-- 口味是一级筛选（第一周文档 2.6 调研结论），放在第一组 -->
@@ -61,12 +61,26 @@
     </scroll-view>
   </view>
 
+  <view class="group">
+    <view class="group__title">排除原料（可多选，结果中不会出现）</view>
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view
+        class="chip chip--exclude {{item.selected ? 'chip--excluded' : ''}}"
+        wx:for="{{excludeOptions}}"
+        wx:key="label"
+        data-value="{{item.label}}"
+        bindtap="onTapExclude"
+      >{{item.selected ? '已排除 · ' : '不含'}}{{item.label}}</view>
+    </scroll-view>
+  </view>
+
   <view class="active-bar" wx:if="{{conditions.length}}">
     <view
       class="active-chip"
       wx:for="{{conditions}}"
-      wx:key="dim"
+      wx:key="key"
       data-dim="{{item.dim}}"
+      data-value="{{item.value}}"
       bindtap="onRemoveCondition"
     >{{item.label}} ✕</view>
     <view class="active-clear" bindtap="onReset">清除全部</view>
@@ -95,7 +109,7 @@
             wx:if="{{item.linked_products.length}}"
             data-id="{{item.linked_products[0].product_id}}"
             catchtap="onTapProduct"
-          >对应商品 · {{item.linked_products[0].name}} ›</view>
+          >对应商品 · {{item.linked_products[0].name}}<text wx:if="{{item.linked_products[0].sample_label}}" class="card__sample"> · {{item.linked_products[0].sample_label}}</text> ›</view>
           <view class="card__go">详情 ›</view>
         </view>
       </view>
@@ -105,7 +119,7 @@
       wx:else
       type="empty"
       title="没有完全匹配的茶"
-      desc="试试放宽口味 / 场景 / 原料"
+      desc="可放宽口味 / 场景 / 原料；已选排除原料仍会保留"
       action-text="清空筛选"
       bind:action="onReset"
     />

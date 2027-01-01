@@ -1,8 +1,10 @@
 /**
- * 选茶页（Tab 3）· 第 4 周版本
+ * 选茶页（Tab 3）· 第七周版本
  *
  * 四维组合筛选：场景 / 口味 / 原料 / 有无茶叶。
  * 维度内单选（再点一次取消），维度间取交集。
+ * 另支持多选排除原料：被排除的原料不要求命中，但任何结果都不得含该原料。
+ * 调整场景 / 口味 / 原料时不清空排除项，只有重置或逐个移除才清除。
  *
  * 展示主体从商品列表切换为配方卡：点卡片进配方详情页（配料/冲泡/禁忌/来源），
  * 每张卡给出推荐理由（只引用实际标签，不暗示功效）。
@@ -12,6 +14,11 @@
  */
 const { listRecipes, listProducts } = require('../../services/catalog')
 const { DISCLAIMER, TASTE_TAG_TEXT } = require('../../utils/constants')
+const {
+  productExcluded,
+  recipeExcluded,
+  encodeExcluded
+} = require('../../utils/ingredient-exclusion')
 
 // 首页场景 key -> 配方 scene 字段
 const SCENE_MAP = {
@@ -28,7 +35,19 @@ const TEA_OPTIONS = [
   { key: 'yes', label: '含茶叶' }
 ]
 
-const EMPTY_ACTIVE = { scene: '', taste: '', material: '', tea: '' }
+function emptyActive() {
+  return { scene: '', taste: '', material: '', tea: '', exclude: [] }
+}
+
+function cloneActive(active) {
+  return {
+    scene: active.scene || '',
+    taste: active.taste || '',
+    material: active.material || '',
+    tea: active.tea || '',
+    exclude: (active.exclude || []).slice()
+  }
+}
 
 Page({
   data: {
@@ -36,7 +55,8 @@ Page({
     tasteOptions: [],
     materialOptions: [],
     teaOptions: TEA_OPTIONS,
-    active: Object.assign({}, EMPTY_ACTIVE),
+    excludeOptions: [],
+    active: emptyActive(),
     conditions: [],
     all: [],
     list: [],
@@ -54,7 +74,7 @@ Page({
     const filter = app.globalData && app.globalData.teaFilter
     if (filter) {
       app.globalData.teaFilter = null
-      const active = Object.assign({}, EMPTY_ACTIVE)
+      const active = emptyActive()
       active.scene = SCENE_MAP[filter.scene] || ''
       this.setData({ active: active })
       this.applyFilter()
@@ -72,7 +92,13 @@ Page({
       const linked = (r.linked_product_ids || [])
         .map((id) => productMap[id])
         .filter(Boolean)
-        .map((p) => ({ product_id: p.product_id, name: p.name }))
+        .map((p) => ({
+          product_id: p.product_id,
+          name: p.name,
+          ingredients: (p.ingredients || []).slice(),
+          is_simulated: p.is_simulated === true,
+          sample_label: p.sample_label || ''
+        }))
       return Object.assign({}, r, { linked_products: linked })
     })
     // 原料选项取全部配方 material_tags 的并集，保持出现顺序
@@ -97,6 +123,7 @@ Page({
 
   applyFilter() {
     const active = this.data.active
+    const excluded = active.exclude || []
     const list = this.data.all
       .filter((r) => {
         if (active.scene && r.scene !== active.scene) return false
@@ -104,10 +131,25 @@ Page({
         if (active.material && (r.material_tags || []).indexOf(active.material) === -1) return false
         if (active.tea === 'yes' && !r.has_tea) return false
         if (active.tea === 'no' && r.has_tea) return false
+        if (recipeExcluded(r, excluded)) return false
         return true
       })
-      .map((r) => Object.assign({}, r, { reason: this.buildReason(r) }))
-    this.setData({ list: list, conditions: this.buildConditions() })
+      .map((r) =>
+        Object.assign({}, r, {
+          // 配方保留不代表其全部关联商品都能展示：商品自身含被排除原料时要从关联列表移除。
+          linked_products: (r.linked_products || []).filter((p) => !productExcluded(p, excluded)),
+          reason: this.buildReason(r)
+        })
+      )
+    const excludeOptions = (this.data.materialOptions || []).map((label) => ({
+      label: label,
+      selected: excluded.indexOf(label) >= 0
+    }))
+    this.setData({
+      list: list,
+      conditions: this.buildConditions(),
+      excludeOptions: excludeOptions
+    })
   },
 
   // 推荐理由只引用实际标签，不描述功效（验收第 5 条）：
@@ -120,6 +162,7 @@ Page({
     if (active.material) parts.push('含' + active.material)
     if (active.tea === 'yes') parts.push('含茶叶')
     if (active.tea === 'no') parts.push('不含茶叶')
+    if (active.exclude && active.exclude.length) parts.push('不含' + active.exclude.join('、'))
     if (parts.length) return '符合你的选择：' + parts.join(' · ')
     return '口感' + r.taste + ' · 适合' + r.scene
   },
@@ -127,18 +170,23 @@ Page({
   buildConditions() {
     const active = this.data.active
     const list = []
-    if (active.scene) list.push({ dim: 'scene', label: active.scene })
-    if (active.taste) list.push({ dim: 'taste', label: TASTE_TAG_TEXT[active.taste] })
-    if (active.material) list.push({ dim: 'material', label: active.material })
+    if (active.scene) list.push({ key: 'scene', dim: 'scene', label: active.scene })
+    if (active.taste) {
+      list.push({ key: 'taste', dim: 'taste', label: TASTE_TAG_TEXT[active.taste] })
+    }
+    if (active.material) list.push({ key: 'material', dim: 'material', label: active.material })
     if (active.tea) {
       const opt = TEA_OPTIONS.find((o) => o.key === active.tea)
-      list.push({ dim: 'tea', label: opt ? opt.label : '' })
+      list.push({ key: 'tea', dim: 'tea', label: opt ? opt.label : '' })
     }
+    ;(active.exclude || []).forEach((item) => {
+      list.push({ key: 'exclude:' + item, dim: 'exclude', value: item, label: '不含' + item })
+    })
     return list
   },
 
   toggleDim(dim, value) {
-    const active = Object.assign({}, this.data.active)
+    const active = cloneActive(this.data.active)
     active[dim] = active[dim] === value ? '' : value
     this.setData({ active: active })
     this.applyFilter()
@@ -153,27 +201,59 @@ Page({
   },
 
   onTapMaterial(e) {
-    this.toggleDim('material', e.currentTarget.dataset.value)
+    const value = e.currentTarget.dataset.value || ''
+    const active = cloneActive(this.data.active)
+    active.material = active.material === value ? '' : value
+    if (value && active.material === value) {
+      active.exclude = active.exclude.filter((item) => item !== value)
+    }
+    this.setData({ active: active })
+    this.applyFilter()
   },
 
   onTapTea(e) {
     this.toggleDim('tea', e.currentTarget.dataset.value)
   },
 
+  onTapExclude(e) {
+    const value = e.currentTarget.dataset.value || ''
+    if (!value) return
+    const active = cloneActive(this.data.active)
+    const index = active.exclude.indexOf(value)
+    if (index >= 0) {
+      active.exclude.splice(index, 1)
+    } else {
+      active.exclude.push(value)
+      if (active.material === value) active.material = ''
+    }
+    this.setData({ active: active })
+    this.applyFilter()
+  },
+
   onRemoveCondition(e) {
-    const active = Object.assign({}, this.data.active)
-    active[e.currentTarget.dataset.dim] = ''
+    const active = cloneActive(this.data.active)
+    const dim = e.currentTarget.dataset.dim
+    const value = e.currentTarget.dataset.value
+    if (dim === 'exclude') {
+      active.exclude = active.exclude.filter((item) => item !== value)
+    } else {
+      active[dim] = ''
+    }
     this.setData({ active: active })
     this.applyFilter()
   },
 
   onReset() {
-    this.setData({ active: Object.assign({}, EMPTY_ACTIVE) })
+    this.setData({ active: emptyActive() })
     this.applyFilter()
   },
 
   onTapCard(e) {
-    wx.navigateTo({ url: '/pages/recipe/detail?id=' + e.currentTarget.dataset.id })
+    const id = e.currentTarget.dataset.id
+    const excluded = this.data.active.exclude || []
+    let url = '/pages/recipe/detail?id=' + encodeURIComponent(id)
+    if (excluded.length) url += '&exclude=' + encodeExcluded(excluded)
+    wx.navigateTo({ url: url })
   },
 
   onTapProduct(e) {

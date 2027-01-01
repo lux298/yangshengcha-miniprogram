@@ -10,6 +10,7 @@ const { getProduct } = require('../../services/catalog')
 const { addToCart, getCartCount } = require('../../services/cart')
 const { fenToYuan, stockText, canBuy } = require('../../utils/format')
 const { DISCLAIMER, MOCK_TRADE_PREFIX } = require('../../utils/constants')
+const { buildPriceBreakdown } = require('../../utils/product-pricing')
 
 Page({
   data: {
@@ -20,6 +21,11 @@ Page({
     ingredientsText: '',
     activeSkuId: '',
     priceText: '0.00',
+    priceLabel: '整盒价',
+    packageCountText: '待核实',
+    singlePackWeightText: '待核实',
+    perBrewPriceText: '待核实',
+    pricingNote: '',
     stockText: '',
     buyable: false,
     buyText: '',
@@ -52,6 +58,9 @@ Page({
     const skus = (p.skus || []).map((s) => ({
       sku_id: s.sku_id,
       specs: s.specs,
+      package_count: s.package_count,
+      package_unit: s.package_unit,
+      single_pack_weight_g: s.single_pack_weight_g,
       price_cents: s.price_cents,
       price_text: fenToYuan(s.price_cents),
       stock: s.stock,
@@ -82,9 +91,18 @@ Page({
       stock: sku.stock,
       status: sku.status
     })
+    const sourceSku =
+      ((this.data.product && this.data.product.skus) || []).find((item) => item.sku_id === skuId) ||
+      sku
+    const pricing = buildPriceBreakdown(this.data.product, sourceSku)
     const buyable = canBuy(product)
     this.setData({
       priceText: sku.price_text,
+      priceLabel: pricing.box_price_label,
+      packageCountText: pricing.package_count_text,
+      singlePackWeightText: pricing.single_pack_weight_text,
+      perBrewPriceText: pricing.per_brew_price_text,
+      pricingNote: pricing.pricing_note,
       stockText: sku.status !== 'on_sale' ? '已下架' : stockText(sku.stock, sku.status),
       buyable: buyable,
       buyText: buyable ? MOCK_TRADE_PREFIX + '下单' : (sku.status !== 'on_sale' ? '已下架' : '补货中')

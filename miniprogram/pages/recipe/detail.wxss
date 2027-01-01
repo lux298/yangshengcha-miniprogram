@@ -125,6 +125,15 @@
   color: #1f2621;
 }
 
+.prod__sample {
+  margin-left: 8rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: #f6efe0;
+  color: #9a6a2f;
+  font-size: 20rpx;
+}
+
 .prod__price {
   margin-right: 12rpx;
   font-size: 26rpx;
@@ -135,6 +144,16 @@
 .prod__go {
   font-size: 30rpx;
   color: #8a8577;
+}
+
+.exclude-note {
+  margin: 24rpx 32rpx 0;
+  padding: 16rpx 22rpx;
+  border-radius: 12rpx;
+  background: #f6efe0;
+  color: #8a5a2b;
+  font-size: 22rpx;
+  line-height: 1.6;
 }
 
 .disclaimer {

@@ -62,6 +62,10 @@
       <view class="block__meta">审核状态：{{statusText}}</view>
     </view>
 
+    <view class="exclude-note" wx:if="{{excludedIngredients.length}}">
+      已按选茶条件排除原料：{{excludedText}}；关联商品已同步过滤。
+    </view>
+
     <view class="block" wx:if="{{linkedProducts.length}}">
       <view class="block__title">对应商品</view>
       <view
@@ -71,7 +75,10 @@
         data-id="{{item.product_id}}"
         bindtap="onTapProduct"
       >
-        <view class="prod__name">{{item.name}}</view>
+        <view class="prod__name">
+          {{item.name}}
+          <text wx:if="{{item.sample_label}}" class="prod__sample">{{item.sample_label}}</text>
+        </view>
         <view class="prod__price" wx:if="{{item.price_text}}">¥{{item.price_text}}</view>
         <view class="prod__go">›</view>
       </view>

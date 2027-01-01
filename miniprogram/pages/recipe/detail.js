@@ -9,6 +9,7 @@
 const { getRecipe, listProducts } = require('../../services/catalog')
 const { DISCLAIMER, TASTE_TAG_TEXT } = require('../../utils/constants')
 const { reviewStatusText } = require('../../utils/format')
+const { productExcluded, parseExcluded } = require('../../utils/ingredient-exclusion')
 
 Page({
   data: {
@@ -18,6 +19,9 @@ Page({
     tasteTagText: '',
     statusText: '',
     linkedProducts: [],
+    linkedProductsLoaded: false,
+    excludedIngredients: [],
+    excludedText: '',
     disclaimer: DISCLAIMER
   },
 
@@ -27,7 +31,12 @@ Page({
       this.setData({ loading: false, notFound: true })
       return
     }
-    this.loadDetail(id)
+    const excludedIngredients = parseExcluded(options && options.exclude)
+    this.setData({
+      excludedIngredients: excludedIngredients,
+      excludedText: excludedIngredients.join('、')
+    })
+    return this.loadDetail(id)
   },
 
   async loadDetail(id) {
@@ -47,12 +56,16 @@ Page({
       statusText: reviewStatusText(d.review_status)
     })
     wx.setNavigationBarTitle({ title: d.name || '配方详情' })
-    this.loadLinkedProducts(d)
+    await this.loadLinkedProducts(d)
   },
 
   async loadLinkedProducts(d) {
     const ids = d.linked_product_ids || []
-    if (!ids.length) return
+    this.setData({ linkedProductsLoaded: false })
+    if (!ids.length) {
+      this.setData({ linkedProducts: [], linkedProductsLoaded: true })
+      return
+    }
     const res = await listProducts()
     const map = {}
     res.list.forEach((p) => {
@@ -61,8 +74,15 @@ Page({
     const linked = ids
       .map((id) => map[id])
       .filter(Boolean)
-      .map((p) => ({ product_id: p.product_id, name: p.name, price_text: p.price_text }))
-    this.setData({ linkedProducts: linked })
+      .filter((p) => !productExcluded(p, this.data.excludedIngredients || []))
+      .map((p) => ({
+        product_id: p.product_id,
+        name: p.name,
+        price_text: p.price_text,
+        is_simulated: p.is_simulated === true,
+        sample_label: p.sample_label || ''
+      }))
+    this.setData({ linkedProducts: linked, linkedProductsLoaded: true })
   },
 
   onTapProduct(e) {

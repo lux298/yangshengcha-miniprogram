@@ -12,6 +12,7 @@ const { callFunction, setRuntimeDataSource } = require('./remote')
 const { USE_CLOUD } = require('../config/env')
 const { normalizeKnowledge, normalizeProduct } = require('./home')
 const { applyLocalInventory } = require('./inventory')
+const { isDisplayableProduct, isReadableProduct } = require('../utils/product-gate')
 
 function cloudReady() {
   const app = getApp()
@@ -53,19 +54,24 @@ async function getKnowledge(id) {
 
 async function listProducts() {
   const res = await callOrLocal('list_products', {}, () => mock.listProducts())
-  const list = (res.data || []).map((item) =>
-    normalizeProduct(res.dataSource === 'mock' ? applyLocalInventory(item) : item)
-  )
+  const allowSimulated = res.dataSource === 'mock'
+  const list = (res.data || [])
+    .filter((item) => isDisplayableProduct(item, allowSimulated))
+    .map((item) =>
+      normalizeProduct(allowSimulated ? applyLocalInventory(item) : item)
+    )
   return { list: list, dataSource: res.dataSource }
 }
 
 async function getProduct(id) {
   const res = await callOrLocal('get_product', { id: id }, () => mock.getProduct(id))
-  const detail = res.data
-    ? res.dataSource === 'mock'
-      ? applyLocalInventory(res.data)
-      : res.data
-    : null
+  const allowSimulated = res.dataSource === 'mock'
+  const detail =
+    res.data && isReadableProduct(res.data, allowSimulated)
+      ? allowSimulated
+        ? applyLocalInventory(res.data)
+        : res.data
+      : null
   return { detail: detail, dataSource: res.dataSource }
 }
 
@@ -82,13 +88,16 @@ async function getRecipe(id) {
 async function searchAll(keyword) {
   const res = await callOrLocal('search', { keyword: keyword }, () => mock.searchAll(keyword))
   const data = res.data || { knowledge: [], recipes: [], products: [], symptoms: [] }
+  const allowSimulated = res.dataSource === 'mock'
   return {
     keyword: data.keyword || keyword,
     knowledge: (data.knowledge || []).map(normalizeKnowledge),
     recipes: data.recipes || [],
-    products: (data.products || []).map((item) =>
-      normalizeProduct(res.dataSource === 'mock' ? applyLocalInventory(item) : item)
-    ),
+    products: (data.products || [])
+      .filter((item) => isDisplayableProduct(item, allowSimulated))
+      .map((item) =>
+        normalizeProduct(allowSimulated ? applyLocalInventory(item) : item)
+      ),
     symptoms: data.symptoms || [],
     dataSource: res.dataSource
   }

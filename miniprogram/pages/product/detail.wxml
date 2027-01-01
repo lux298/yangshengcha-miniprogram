@@ -22,6 +22,7 @@
 
       <view class="price-row">
         <view class="price">
+          <text class="price__label">{{priceLabel}}</text>
           <text class="price__symbol">¥</text>
           <text class="price__num">{{priceText}}</text>
         </view>
@@ -61,6 +62,26 @@
         <view class="info__row">
           <text class="info__k">原料</text>
           <text class="info__v">{{ingredientsText}}</text>
+        </view>
+        <view class="info__row">
+          <text class="info__k">包数</text>
+          <text class="info__v">{{packageCountText}}</text>
+        </view>
+        <view class="info__row">
+          <text class="info__k">单包克重</text>
+          <text class="info__v">{{singlePackWeightText}}</text>
+        </view>
+        <view class="info__row">
+          <text class="info__k">每泡价格</text>
+          <text class="info__v">{{perBrewPriceText}}</text>
+        </view>
+        <view class="info__row" wx:if="{{pricingNote}}">
+          <text class="info__k">估算口径</text>
+          <text class="info__v">{{pricingNote}}</text>
+        </view>
+        <view class="info__row" wx:if="{{product.is_simulated}}">
+          <text class="info__k">资料核验</text>
+          <text class="info__v">模拟样例，正式配料、包数与单包克重待核实</text>
         </view>
         <view class="info__row">
           <text class="info__k">配方 ID</text>

@@ -10,9 +10,14 @@
 const mock = require('../mock/index')
 const { callFunction, isOnline, setRuntimeDataSource } = require('./remote')
 const { fenToYuan, stockText, reviewStatusText, formatDate, canBuy } = require('../utils/format')
-const { KNOWLEDGE_CATEGORY_TEXT } = require('../utils/constants')
+const {
+  KNOWLEDGE_CATEGORY_TEXT,
+  PRODUCT_VERIFICATION_STATUS_TEXT,
+  MOCK_PRODUCT_LABEL
+} = require('../utils/constants')
 const { USE_CLOUD, SKELETON_MIN_MS } = require('../config/env')
 const { applyLocalInventory } = require('./inventory')
+const { isDisplayableProduct } = require('../utils/product-gate')
 
 /** 让骨架屏停留一小会儿，避免闪一下反而更卡顿 */
 function delay(ms) {
@@ -50,14 +55,22 @@ function normalizeProduct(p) {
     stock_text: stockText(p.stock, p.status),
     can_buy: canBuy(p),
     status: p.status || '',
+    is_simulated: p.is_simulated === true,
+    verification_status: p.verification_status || '',
+    verification_status_text: PRODUCT_VERIFICATION_STATUS_TEXT[p.verification_status] || '待核实',
+    sample_label: p.is_simulated === true ? MOCK_PRODUCT_LABEL : '',
+    ingredients: (p.ingredients || []).slice(),
     skus: p.skus || [],
     tags: (p.tags || []).slice(0, 2)
   }
 }
 
-function normalizeHome(raw) {
+function normalizeHome(raw, options) {
+  const allowSimulated = !!(options && options.allowSimulated)
   const knowledge = (raw.knowledge || []).map(normalizeKnowledge)
-  const products = (raw.products || []).map(normalizeProduct)
+  const products = (raw.products || [])
+    .filter((item) => isDisplayableProduct(item, allowSimulated))
+    .map(normalizeProduct)
   return {
     banner: raw.banner,
     knowledge: knowledge,
@@ -89,7 +102,7 @@ async function fetchHome(options) {
     await delay(SKELETON_MIN_MS)
     setRuntimeDataSource('mock')
     return {
-      data: normalizeHome(mockHome()),
+      data: normalizeHome(mockHome(), { allowSimulated: true }),
       dataSource: 'mock',
       degraded: false,
       online: online
@@ -103,7 +116,7 @@ async function fetchHome(options) {
     await delay(SKELETON_MIN_MS)
     setRuntimeDataSource('mock')
     return {
-      data: normalizeHome(mockHome()),
+      data: normalizeHome(mockHome(), { allowSimulated: true }),
       dataSource: 'mock',
       degraded: true,
       online: online
@@ -117,7 +130,7 @@ async function fetchHome(options) {
     if (cost < SKELETON_MIN_MS) await delay(SKELETON_MIN_MS - cost)
     setRuntimeDataSource('cloud')
     return {
-      data: normalizeHome(result.data || {}),
+      data: normalizeHome(result.data || {}, { allowSimulated: false }),
       dataSource: 'cloud',
       degraded: false,
       online: online
@@ -128,7 +141,7 @@ async function fetchHome(options) {
     if (cost < SKELETON_MIN_MS) await delay(SKELETON_MIN_MS - cost)
     setRuntimeDataSource('mock')
     return {
-      data: normalizeHome(mockHome()),
+      data: normalizeHome(mockHome(), { allowSimulated: true }),
       dataSource: 'mock',
       degraded: true,
       online: online

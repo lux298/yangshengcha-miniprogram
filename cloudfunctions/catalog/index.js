@@ -10,6 +10,8 @@
  *
  * 返回结构对齐 miniprogram/mock/index.js 的同名方法。
  * 所有查询都强制 review_status = published，未审核内容不会通过接口泄露。
+ * 真实商品入口还要求 is_simulated = false 且 verification_status = verified：
+ * 模拟样例、待核实记录和缺核验字段的旧记录不进入列表、搜索和详情。
  */
 const cloud = require('wx-server-sdk')
 
@@ -29,6 +31,20 @@ function ok(data) {
 
 function fail(message) {
   return { ok: false, message: message || 'FAILED' }
+}
+
+/** 详情门槛：只允许明确标记为非模拟且真实资料已核实的商品 */
+function isReadableRealProduct(p) {
+  return !!(
+    p &&
+    p.is_simulated === false &&
+    p.verification_status === 'verified'
+  )
+}
+
+/** 列表 / 搜索门槛：除核验通过外，商品自身还必须在售 */
+function isDisplayableRealProduct(p) {
+  return !!(p && p.status === 'on_sale' && isReadableRealProduct(p))
 }
 
 /** 商品装饰：与本地 decorateProduct 保持一致 */
@@ -95,10 +111,18 @@ exports.main = async (event) => {
 
       case 'list_products': {
         const [res, names] = await Promise.all([
-          db.collection(COL.products).where({ status: 'on_sale' }).limit(50).get(),
+          db
+            .collection(COL.products)
+            .where({ status: 'on_sale', is_simulated: false, verification_status: 'verified' })
+            .limit(50)
+            .get(),
           recipeNameMap()
         ])
-        return ok((res.data || []).map((p) => decorateProduct(p, names)))
+        return ok(
+          (res.data || [])
+            .filter(isDisplayableRealProduct)
+            .map((p) => decorateProduct(p, names))
+        )
       }
 
       case 'get_product': {
@@ -107,7 +131,7 @@ exports.main = async (event) => {
           recipeNameMap()
         ])
         const doc = res.data && res.data[0]
-        if (!doc) return ok(null)
+        if (!doc || !isReadableRealProduct(doc)) return ok(null)
         return ok(decorateProduct(doc, names))
       }
 
@@ -152,7 +176,11 @@ exports.main = async (event) => {
             .where({ review_status: 'published' })
             .limit(100)
             .get(),
-          db.collection(COL.products).where({ status: 'on_sale' }).limit(100).get(),
+          db
+            .collection(COL.products)
+            .where({ status: 'on_sale', is_simulated: false, verification_status: 'verified' })
+            .limit(100)
+            .get(),
           db
             .collection(COL.symptoms)
             .where({ review_status: 'published' })
@@ -179,6 +207,7 @@ exports.main = async (event) => {
             (r.ingredients || []).some((item) => textHit(item.name))
         )
         const products = (pRes.data || [])
+          .filter(isDisplayableRealProduct)
           .filter(
             (p) =>
               textHit(p.name) ||

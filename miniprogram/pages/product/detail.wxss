@@ -75,6 +75,12 @@
   color: #8c3b2e;
 }
 
+.price__label {
+  margin-right: 10rpx;
+  color: #8a8577;
+  font-size: 20rpx;
+}
+
 .price__symbol {
   font-size: 26rpx;
   margin-right: 4rpx;

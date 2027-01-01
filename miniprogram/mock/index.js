@@ -8,7 +8,9 @@
  *   - 首页只展示 review_status = 'published' 的知识
  *   - 首页、搜索和症状详情只展示 review_status = 'published' 的症状词
  *   - 商品价格取「在售 SKU 的最低价」，库存为「在售 SKU 库存之和」
- *   - 下架商品不出现在首页推荐
+ *   - 商品 / SKU 上下架状态与资料核验状态分开判断
+ *   - 本地演示入口只放行明确标记的模拟样例，以及真实已核实商品；
+ *     待核实、缺核验状态、缺模拟标记的旧记录一律不展示
  */
 const { KNOWLEDGE } = require('./knowledge')
 const { RECIPES } = require('./recipes')
@@ -16,6 +18,7 @@ const { PRODUCTS } = require('./products')
 const { ORDERS } = require('./orders')
 const { SYMPTOMS } = require('./symptoms')
 const { SCENES, BANNER } = require('./scenes')
+const { isDisplayableProduct, isReadableProduct } = require('../utils/product-gate')
 
 /** 只保留已发布 */
 function publishedKnowledge() {
@@ -67,10 +70,10 @@ function getHomeRaw() {
     .slice(0, 2)
 
   // 首页推荐 2 个：优先有货的，再补一个缺货的用于演示"补货中"状态
-  const inStock = PRODUCTS.filter((p) => p.status === 'on_sale')
+  const inStock = PRODUCTS.filter((p) => isDisplayableProduct(p, true))
     .map(decorateProduct)
     .filter((p) => p.stock > 0)
-  const outOfStock = PRODUCTS.filter((p) => p.status === 'on_sale')
+  const outOfStock = PRODUCTS.filter((p) => isDisplayableProduct(p, true))
     .map(decorateProduct)
     .filter((p) => p.stock <= 0)
   const recommend = inStock.slice(0, 1).concat(outOfStock.slice(0, 1))
@@ -111,12 +114,13 @@ function getRecipe(id) {
 }
 
 function listProducts() {
-  return PRODUCTS.filter((p) => p.status === 'on_sale').map(decorateProduct)
+  return PRODUCTS.filter((p) => isDisplayableProduct(p, true)).map(decorateProduct)
 }
 
 function getProduct(id) {
   const p = PRODUCTS.find((item) => item.product_id === id)
-  return p ? decorateProduct(p) : null
+  if (!p || !isReadableProduct(p, true)) return null
+  return decorateProduct(p)
 }
 
 function listOrders() {
