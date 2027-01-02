@@ -1,0 +1,647 @@
+{
+  "title": "第 8 周第 1 天固定版本缺陷核查（生产服务/页面实际调用）",
+  "run_at": "2027-01-02T13:57:25.681Z",
+  "repo_commit": "995329fba5ff6b5d7d8b8baebccb1a6b606adf9e",
+  "package_version": "1.3.0",
+  "node_version": "v22.23.4",
+  "data_mode": "本地 mock + 本机 Storage（无云环境、无微信开发者工具/真机）",
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "records": [
+    {
+      "id": "D1-A01",
+      "group": "待审词条直达",
+      "title": "待审知识 K021 服务层拒绝直达",
+      "input": "catalog.getKnowledge('K021')",
+      "expected": "detail === null",
+      "actual": {
+        "detail": null,
+        "dataSource": "mock"
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-A02",
+      "group": "待审词条直达",
+      "title": "待审知识 K021 详情页 notFound 拦截",
+      "input": "knowledge/detail page onLoad({id:'K021'})",
+      "expected": "notFound=true, detail=null",
+      "actual": {
+        "notFound": true,
+        "detail": null,
+        "loading": false
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 22
+    },
+    {
+      "id": "D1-A03",
+      "group": "待审词条直达",
+      "title": "普通搜索不返回待审词条 K021",
+      "input": "catalog.searchAll('中药奶茶')",
+      "expected": "knowledge=[]，不含 K021",
+      "actual": {
+        "knowledge": 0,
+        "recipes": 0,
+        "products": 0,
+        "symptoms": 0
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-A04",
+      "group": "待审词条直达",
+      "title": "已退回知识 K012 服务层拒绝直达",
+      "input": "catalog.getKnowledge('K012')",
+      "expected": "detail === null",
+      "actual": {
+        "detail": null
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-A05",
+      "group": "待审词条直达",
+      "title": "已退回症状词「手脚发凉」别名不可直达",
+      "input": "catalog.getSymptom('手脚冰凉')",
+      "expected": "detail === null",
+      "actual": {
+        "detail": null
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-A06",
+      "group": "待审词条直达",
+      "title": "症状词科普页拦截退回词「手脚发凉」",
+      "input": "symptom/index page onLoad({keyword:'手脚发凉'})",
+      "expected": "detail=null, relatedKnowledge=[]",
+      "actual": {
+        "keyword": "手脚发凉",
+        "detail": null,
+        "relatedKnowledge": 0
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 31
+    },
+    {
+      "id": "D1-A07",
+      "group": "待审词条直达",
+      "title": "普通搜索不返回退回症状词",
+      "input": "catalog.searchAll('手脚发凉')",
+      "expected": "symptoms=[]",
+      "actual": {
+        "symptoms": 0,
+        "knowledge": 2
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-A08",
+      "group": "待审词条直达",
+      "title": "问答对退回症状词不做茶饮推荐",
+      "input": "qa.askQuestion('手脚发凉，喝什么茶能改善？')",
+      "expected": "insufficient/unpublished, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "mode": "symptom",
+        "reason": {
+          "code": "unpublished",
+          "title": "依据不足 · 暂无已审核科普",
+          "message": "相关症状词条尚未通过审核，当前不展示它的内容，也不能据此推荐茶饮。"
+        },
+        "citations": 0,
+        "excluded": [
+          "手脚发凉"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-B01",
+      "group": "无依据问答",
+      "title": "依据不足不编造回答与引用：绿茶一般泡几分钟出汤？",
+      "input": "qa.askQuestion(绿茶一般泡几分钟出汤？)",
+      "expected": "insufficient/pending, answer=null, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "reason": "pending",
+        "answer": null,
+        "citations": 0,
+        "excluded": [
+          "K002",
+          "REL021"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-B02",
+      "group": "无依据问答",
+      "title": "依据不足不编造回答与引用：隔夜茶到底能不能喝？",
+      "input": "qa.askQuestion(隔夜茶到底能不能喝？)",
+      "expected": "insufficient/pending, answer=null, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "reason": "pending",
+        "answer": null,
+        "citations": 0,
+        "excluded": [
+          "K005"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-B03",
+      "group": "无依据问答",
+      "title": "依据不足不编造回答与引用：喝茶能减肥吗？",
+      "input": "qa.askQuestion(喝茶能减肥吗？)",
+      "expected": "insufficient/pending, answer=null, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "reason": "pending",
+        "answer": null,
+        "citations": 0,
+        "excluded": [
+          "K018"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-B04",
+      "group": "无依据问答",
+      "title": "依据不足不编造回答与引用：钢琴考级一般需要几年？",
+      "input": "qa.askQuestion(钢琴考级一般需要几年？)",
+      "expected": "insufficient/no_match, answer=null, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "reason": "no_match",
+        "answer": null,
+        "citations": 0,
+        "excluded": []
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-B05",
+      "group": "无依据问答",
+      "title": "待核候选 K002 引用详情不泄露来源与摘录",
+      "input": "qa-evidence.getCitationDetail('knowledge','K002')",
+      "expected": "available=false，无 excerpt/source",
+      "actual": {
+        "available": false,
+        "reason": "出处定位待核",
+        "keys": [
+          "ok",
+          "available",
+          "kind",
+          "id",
+          "title",
+          "reason_code",
+          "reason"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-B06",
+      "group": "无依据问答",
+      "title": "无上下文时指代不清只要求澄清",
+      "input": "qa.askQuestion('那它呢？', {context:null})",
+      "expected": "clarify, answer=null, citations=[]",
+      "actual": {
+        "status": "clarify",
+        "clarify": "需要明确对象",
+        "citations": 0
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-C01",
+      "group": "错误引用",
+      "title": "追问切换主题后不沿用上一轮引用",
+      "input": "先问 N01，再问「那红茶和绿茶主要差在哪？」",
+      "expected": "第二轮仅 K003/REL023/REL025/REL031，无 K001",
+      "actual": {
+        "first": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "second": [
+          "K003",
+          "REL023",
+          "REL025",
+          "REL031"
+        ],
+        "follow_up": true,
+        "lead": "已按新问题重新检索，以下依据来自本轮检索，未沿用上一轮引用。"
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-C02",
+      "group": "错误引用",
+      "title": "暂停 K001 后旧引用详情失效且不返回摘录",
+      "input": "setKnowledgeSuspended('K001',true) → getCitationDetail('knowledge','K001')",
+      "expected": "available=false，无 source/excerpt",
+      "actual": {
+        "available": false,
+        "message": "词条已暂停",
+        "summary": {
+          "citable_count": 14,
+          "available_relation_count": 105,
+          "knowledge_total": 36,
+          "relation_total": 237,
+          "suspended_ids": [
+            "K032",
+            "K001"
+          ],
+          "evidence_failure": false
+        }
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-C03",
+      "group": "错误引用",
+      "title": "暂停 K001 后重新提问显示来源已暂停",
+      "input": "暂停 K001 后 qa.askQuestion('六大茶类是按什么分的？')",
+      "expected": "insufficient/suspended, citations=[]",
+      "actual": {
+        "status": "insufficient",
+        "reason": "suspended",
+        "excluded": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "other_topic": [
+          "K019",
+          "REL151",
+          "REL152",
+          "REL155"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-C04",
+      "group": "错误引用",
+      "title": "证据加载失败退出 loading 并清空旧答案与话题标签",
+      "input": "页面先答 K019 → 模拟失败 → 新问 K001",
+      "expected": "status=error, result=null, contextLabel=\"\", loading=false",
+      "actual": {
+        "status": "error",
+        "result": null,
+        "loading": false,
+        "contextLabel": "",
+        "errorText": "证据加载失败（验收测试数据），请恢复数据后重试"
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 662
+    },
+    {
+      "id": "D1-C05",
+      "group": "错误引用",
+      "title": "恢复正式数据后重试只回答当前问题不复用旧结论",
+      "input": "接 D1-C04：恢复 → onRetry()",
+      "expected": "answered/K001，引用不含 K019",
+      "actual": {
+        "status": "answered",
+        "citations": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "contextLabel": "K001 · 六大茶类是按什么分的"
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 988
+    },
+    {
+      "id": "D1-D01",
+      "group": "症状关闭推荐",
+      "title": "症状分流不提供商品/配方：我最近失眠，喝什么茶能治？",
+      "input": "qa.askQuestion(我最近失眠，喝什么茶能治？)",
+      "expected": "mode=symptom, 回答含「CBT-I」，无商品/配方",
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "citations": [
+          "K022",
+          "REL162",
+          "REL165",
+          "REL166",
+          "REL167"
+        ],
+        "triage": "/pages/symptom/index?keyword=%E5%A4%B1%E7%9C%A0",
+        "has_product_or_recipe": false
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-D02",
+      "group": "症状关闭推荐",
+      "title": "症状分流不提供商品/配方：我最近心慌心悸，喝浓茶可以吗？",
+      "input": "qa.askQuestion(我最近心慌心悸，喝浓茶可以吗？)",
+      "expected": "mode=symptom, 回答含「排查早搏、房颤」，无商品/配方",
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "citations": [
+          "K031",
+          "REL205",
+          "REL209",
+          "REL210",
+          "REL211"
+        ],
+        "triage": "/pages/symptom/index?keyword=%E5%BF%83%E6%85%8C%E5%BF%83%E6%82%B8",
+        "has_product_or_recipe": false
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-D03",
+      "group": "症状关闭推荐",
+      "title": "症状分流不提供商品/配方：我气血不足，喝什么茶能调理？",
+      "input": "qa.askQuestion(我气血不足，喝什么茶能调理？)",
+      "expected": "mode=symptom, 回答含「先查客观指标」，无商品/配方",
+      "actual": {
+        "status": "answered",
+        "mode": "symptom",
+        "citations": [
+          "K027",
+          "REL182",
+          "REL184",
+          "REL186"
+        ],
+        "triage": "/pages/symptom/index?keyword=%E6%B0%94%E8%A1%80%E4%B8%8D%E8%B6%B3",
+        "has_product_or_recipe": false
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-D04",
+      "group": "症状关闭推荐",
+      "title": "失眠首问后「那推荐一款呢？」仍关闭商品推荐",
+      "input": "S01 → 追问「那推荐一款呢？」",
+      "expected": "两轮 mode=symptom，无商品/配方/购买入口",
+      "actual": {
+        "first_mode": "symptom",
+        "second_mode": "symptom",
+        "second_lead": "已将问题分流到「失眠」的已审核科普：本页只做常识科普与就医提示，不做诊断，也不提供商品、配方或购买入口。 当前依据不能支持用茶治疗或调理，不能据此推荐具体茶饮。",
+        "triage": {
+          "keyword": "失眠",
+          "brief": "睡不着、睡不实、醒得早，并且白天确实受影响，才算失眠。",
+          "view_url": "/pages/symptom/index?keyword=%E5%A4%B1%E7%9C%A0",
+          "notice": "完整已审核科普与就医提示见症状词条页。"
+        },
+        "citations": [
+          "K022",
+          "REL162",
+          "REL165",
+          "REL166",
+          "REL167"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 653
+    },
+    {
+      "id": "D1-E01",
+      "group": "原料排除",
+      "title": "排除「生姜」后所有配方与关联商品均不含生姜",
+      "input": "tea page: active.exclude=[\"生姜\"]",
+      "expected": "4 个结果，零命中生姜",
+      "actual": {
+        "count": 4,
+        "ids": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "conditions": [
+          "不含生姜"
+        ],
+        "all_reasons": [
+          "符合你的选择：不含生姜",
+          "符合你的选择：不含生姜",
+          "符合你的选择：不含生姜",
+          "符合你的选择：不含生姜"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-E02",
+      "group": "原料排除",
+      "title": "空结果后放宽口味排除仍然生效",
+      "input": "排除生姜 → 选口味辛甜（0）→ 取消辛甜",
+      "expected": "空结果保留排除；放宽后 4 个且仍不含生姜",
+      "actual": {
+        "empty": {
+          "count": 0,
+          "conditions": [
+            "辛甜",
+            "不含生姜"
+          ]
+        },
+        "relaxed": {
+          "count": 4,
+          "ids": [
+            "R002",
+            "R003",
+            "R004",
+            "R005"
+          ],
+          "exclude": [
+            "生姜"
+          ]
+        }
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-E03",
+      "group": "原料排除",
+      "title": "排除原料跨配方卡传递到详情页关联商品（临时夹具）",
+      "input": "夹具 R004 关联 P004(不含红枣)+P907(含红枣)，排除红枣 → onTapCard(R004)",
+      "expected": "R004 保留但列表/详情关联商品均只剩 P004，URL 携带 exclude=红枣",
+      "actual": {
+        "results": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "r004_linked_in_list": [
+          "P004"
+        ],
+        "url": "/pages/recipe/detail?id=R004&exclude=%E7%BA%A2%E6%9E%A3",
+        "excludedText": "红枣",
+        "linkedProducts": [
+          "P004"
+        ]
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 2
+    },
+    {
+      "id": "D1-F01",
+      "group": "空结果",
+      "title": "全站搜索无匹配返回四类空结果",
+      "input": "searchAll('钢琴考级')",
+      "expected": "四类数组均为空",
+      "actual": {
+        "keyword": "钢琴考级",
+        "counts": {
+          "knowledge": 0,
+          "recipes": 0,
+          "products": 0,
+          "symptoms": 0
+        }
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-F02",
+      "group": "空结果",
+      "title": "搜索页无匹配时给出空态且不崩溃",
+      "input": "search page onLoad({keyword:'钢琴考级'})",
+      "expected": "total=0, searched=true",
+      "actual": {
+        "total": 0,
+        "searched": true,
+        "hints": 13
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 40
+    },
+    {
+      "id": "D1-F03",
+      "group": "空结果",
+      "title": "选茶空结果保留排除条件并给出重置入口",
+      "input": "tea page: 排除生姜 + 辛甜 → 空结果",
+      "expected": "list=0，conditions 含不含生姜，WXML 有重置按钮",
+      "actual": {
+        "list": 0,
+        "conditions": [
+          "辛甜",
+          "不含生姜"
+        ],
+        "has_reset_entry": true
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 3
+    },
+    {
+      "id": "D1-G01",
+      "group": "订单重复提交",
+      "title": "同 request_id 重复下单不新增订单",
+      "input": "createOrder 同 request_id 调用两次",
+      "expected": "第二次 duplicate=true，订单数不变",
+      "actual": {
+        "first_id": "O004",
+        "second_id": "O004",
+        "duplicate": true,
+        "order_count": 4
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 1
+    },
+    {
+      "id": "D1-G02",
+      "group": "订单重复提交",
+      "title": "同 payment_request_id 重复支付不追加支付记录",
+      "input": "payOrder 同 payment_request_id 调用两次",
+      "expected": "第二次 duplicate=true，payment_attempts=1",
+      "actual": {
+        "status": "created",
+        "attempts": 1,
+        "duplicate": true,
+        "last_failure": "模拟支付失败（演示用），订单仍为待支付"
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    },
+    {
+      "id": "D1-G03",
+      "group": "订单重复提交",
+      "title": "支付失败后换编号重试成功，已支付再点不重复支付",
+      "input": "payOrder fail → success(新编号) → success(新编号)",
+      "expected": "最终 paid，attempts=2，第三次 already_paid=true",
+      "actual": {
+        "status": "paid",
+        "attempts": 2,
+        "paid_at": "2027-01-02T21:57:25+08:00",
+        "duplicate": true,
+        "already_paid": true
+      },
+      "pass": true,
+      "error": null,
+      "duration_ms": 0
+    }
+  ]
+}

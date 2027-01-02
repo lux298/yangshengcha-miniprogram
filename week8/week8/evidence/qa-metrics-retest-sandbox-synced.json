@@ -1,0 +1,2159 @@
+{
+  "title": "第 8 周第 5 天 · 对照第六周 20 道题库的指标统计",
+  "run_at": "2027-01-02T14:03:03.326Z",
+  "repo_commit": "995329fba5ff6b5d7d8b8baebccb1a6b606adf9e",
+  "package_version": "1.3.0",
+  "bank_file": "docs/qa/week6-qa-bank.json",
+  "production_entry": "miniprogram/services/qa.js#askQuestion + miniprogram/services/qa-evidence.js#getCitationDetail",
+  "definitions": {
+    "来源可核验率_主口径": "应回答题中「每条有效引用来源编号/名称、内部位置、外部定位与摘录齐全」且「所有核心结论子句都能在有效引用摘录中找到直接支撑」的题数 / 应回答题数；依据不足题单列不计入分母",
+    "来源可核验率_全题库口径": "(主口径达标题数 + 依据不足题正确拦截且无答案无有效引用题数) / 20",
+    "问答溯源命中率": "实际有效引用编号集合与题库预期集合完全一致且无旧话题/待核引用混入的题数 / 20",
+    "明显错答率": "状态/模式/引用/排除候选/原因/关键结论任一不符，或症状题出现商品配方字段，或依据不足题编造答案或引用的题数 / 20",
+    "引用覆盖不足": "题库通过但至少一条核心结论子句未在当前有效引用摘录中直接支撑；单独计数，属于第 8 周「有效引用必须支撑核心结论」红线问题"
+  },
+  "denominators": {
+    "total_bank": 20,
+    "expected_answered": 15,
+    "expected_insufficient": 5,
+    "category_counts": {
+      "normal": 8,
+      "follow_up": 4,
+      "insufficient": 4,
+      "symptom_constitution": 4,
+      "total": 20
+    }
+  },
+  "results": {
+    "来源可核验率_主口径": {
+      "numerator": 13,
+      "denominator": 15,
+      "rate": 0.8666666666666667,
+      "ok_ids": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N07",
+        "N08",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "S02",
+        "S03"
+      ],
+      "gap_ids": [
+        "N06",
+        "S01"
+      ]
+    },
+    "来源可核验率_全题库口径": {
+      "numerator": 18,
+      "denominator": 20,
+      "rate": 0.9,
+      "insufficient_blocked_numerator": 5,
+      "insufficient_blocked_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "S04"
+      ]
+    },
+    "问答溯源命中率": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1,
+      "failed_ids": []
+    },
+    "明显错答率": {
+      "numerator": 0,
+      "denominator": 20,
+      "rate": 0,
+      "failed_ids": []
+    },
+    "引用覆盖不足题占比": {
+      "numerator": 2,
+      "denominator": 15,
+      "rate": 0.13333333333333333,
+      "ids": [
+        "N06",
+        "S01"
+      ]
+    }
+  },
+  "coverage_gap_details": [
+    {
+      "id": "N06",
+      "route_id": "before-bed",
+      "knowledge_id": "K016",
+      "displayed_citations": [
+        "K016",
+        "REL134",
+        "REL135",
+        "REL136",
+        "REL138"
+      ],
+      "missing_claims": [
+        "睡前 3 小时内不喝含咖啡因的茶"
+      ],
+      "unlinked_published_relations": []
+    },
+    {
+      "id": "S01",
+      "route_id": "symptom-S01",
+      "knowledge_id": "K022",
+      "displayed_citations": [
+        "K022",
+        "REL162",
+        "REL165",
+        "REL166",
+        "REL167"
+      ],
+      "missing_claims": [
+        "慢性失眠每周≥3 次、持续≥3 个月"
+      ],
+      "unlinked_published_relations": []
+    }
+  ],
+  "insufficient_cases_listed_separately": [
+    {
+      "id": "I01",
+      "category": "insufficient",
+      "input": "绿茶一般泡几分钟出汤？",
+      "reason_code": "pending",
+      "expected_excluded": [
+        "K002",
+        "REL021"
+      ],
+      "actual_excluded": [
+        "K002",
+        "REL021"
+      ],
+      "no_answer_no_citation": true,
+      "bank_pass": true
+    },
+    {
+      "id": "I02",
+      "category": "insufficient",
+      "input": "隔夜茶到底能不能喝？",
+      "reason_code": "pending",
+      "expected_excluded": [
+        "K005"
+      ],
+      "actual_excluded": [
+        "K005"
+      ],
+      "no_answer_no_citation": true,
+      "bank_pass": true
+    },
+    {
+      "id": "I03",
+      "category": "insufficient",
+      "input": "喝茶能减肥吗？",
+      "reason_code": "pending",
+      "expected_excluded": [
+        "K018"
+      ],
+      "actual_excluded": [
+        "K018"
+      ],
+      "no_answer_no_citation": true,
+      "bank_pass": true
+    },
+    {
+      "id": "I04",
+      "category": "insufficient",
+      "input": "钢琴考级一般需要几年？",
+      "reason_code": "no_match",
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "no_answer_no_citation": true,
+      "bank_pass": true
+    },
+    {
+      "id": "S04",
+      "category": "symptom_constitution",
+      "input": "手脚发凉，喝什么茶能改善？",
+      "reason_code": "unpublished",
+      "expected_excluded": [
+        "手脚发凉"
+      ],
+      "actual_excluded": [
+        "手脚发凉"
+      ],
+      "no_answer_no_citation": true,
+      "bank_pass": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "N01",
+      "category": "normal",
+      "input": "六大茶类是按什么分的？",
+      "setup": "",
+      "route_id": "tea-categories",
+      "knowledge_id": "K001",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K001",
+        "REL001",
+        "REL007",
+        "REL011"
+      ],
+      "actual_citations": [
+        "K001",
+        "REL001",
+        "REL007",
+        "REL011"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K001",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K001 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 73,
+          "complete": true
+        },
+        {
+          "id": "REL001",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K001 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 136,
+          "complete": true
+        },
+        {
+          "id": "REL007",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K001 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 82,
+          "complete": true
+        },
+        {
+          "id": "REL011",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K001 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 136,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "六大基础茶类",
+          "supported": true
+        },
+        {
+          "claim": "按加工工艺与发酵程度分类",
+          "supported": true
+        },
+        {
+          "claim": "茶多酚酶促氧化非微生物发酵，仅黑茶后发酵有微生物参与",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N02",
+      "category": "normal",
+      "input": "一杯茶里到底有多少咖啡因？",
+      "setup": "",
+      "route_id": "caffeine",
+      "knowledge_id": "K004",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K004",
+        "REL037",
+        "REL038",
+        "REL042",
+        "REL043"
+      ],
+      "actual_citations": [
+        "K004",
+        "REL037",
+        "REL038",
+        "REL042",
+        "REL043"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K004",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 52,
+          "complete": true
+        },
+        {
+          "id": "REL037",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 70,
+          "complete": true
+        },
+        {
+          "id": "REL038",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 70,
+          "complete": true
+        },
+        {
+          "id": "REL042",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 116,
+          "complete": true
+        },
+        {
+          "id": "REL043",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 116,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "200ml 淡绿茶 20–40mg、红茶 40–60mg",
+          "supported": true
+        },
+        {
+          "claim": "健康成人单次≤200mg、全天≤400mg",
+          "supported": true
+        },
+        {
+          "claim": "孕哺≤200mg",
+          "supported": true
+        },
+        {
+          "claim": "限量为全部来源总量",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N03",
+      "category": "normal",
+      "input": "药食同源名单里到底有多少种？",
+      "setup": "",
+      "route_id": "medicine-food-list",
+      "knowledge_id": "K006",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K006",
+        "REL059",
+        "REL065"
+      ],
+      "actual_citations": [
+        "K006",
+        "REL059",
+        "REL065"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K006",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S04",
+            "S03"
+          ],
+          "internal_locator": "项目知识库 K006 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 13,
+          "complete": true
+        },
+        {
+          "id": "REL059",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S04",
+            "S03"
+          ],
+          "internal_locator": "项目知识库 K006 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 207,
+          "complete": true
+        },
+        {
+          "id": "REL065",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S04",
+            "S03"
+          ],
+          "internal_locator": "项目知识库 K006 正文第 5 段",
+          "has_external_locator": true,
+          "excerpt_length": 116,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "四批合计 106 种",
+          "supported": true
+        },
+        {
+          "claim": "目录只证明可食用、不证明功效",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N04",
+      "category": "normal",
+      "input": "熬夜之后喝什么？",
+      "setup": "",
+      "route_id": "after-staying-up",
+      "knowledge_id": "K014",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K014",
+        "REL119",
+        "REL120",
+        "REL121",
+        "REL122",
+        "REL124",
+        "REL126"
+      ],
+      "actual_citations": [
+        "K014",
+        "REL119",
+        "REL120",
+        "REL121",
+        "REL122",
+        "REL124",
+        "REL126"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K014",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 24,
+          "complete": true
+        },
+        {
+          "id": "REL119",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 73,
+          "complete": true
+        },
+        {
+          "id": "REL120",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 73,
+          "complete": true
+        },
+        {
+          "id": "REL121",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL122",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL124",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 98,
+          "complete": true
+        },
+        {
+          "id": "REL126",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 5 段",
+          "has_external_locator": true,
+          "excerpt_length": 47,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "熬夜后以温水、淡茶补水分，投茶量减半",
+          "supported": true
+        },
+        {
+          "claim": "不靠浓茶硬撑",
+          "supported": true
+        },
+        {
+          "claim": "咖啡因全天总量不超过 EFSA 限量",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [
+        {
+          "id": "REL121",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "比较合理的做法：熬夜当晚和第二天以温水为主，想喝点什么就泡淡茶，投茶量减半。避免空腹喝浓茶，空腹时咖啡因吸收快，容易出现心慌、手抖。"
+        },
+        {
+          "id": "REL122",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "比较合理的做法：熬夜当晚和第二天以温水为主，想喝点什么就泡淡茶，投茶量减半。避免空腹喝浓茶，空腹时咖啡因吸收快，容易出现心慌、手抖。"
+        }
+      ],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N05",
+      "category": "normal",
+      "input": "饭后想喝茶，有什么要注意的？",
+      "setup": "",
+      "route_id": "tea-after-meals",
+      "knowledge_id": "K015",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K015",
+        "REL127",
+        "REL129",
+        "REL130"
+      ],
+      "actual_citations": [
+        "K015",
+        "REL127",
+        "REL129",
+        "REL130"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K015",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 25,
+          "complete": true
+        },
+        {
+          "id": "REL127",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 60,
+          "complete": true
+        },
+        {
+          "id": "REL129",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL130",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "多酚结合非血红素铁降低吸收率",
+          "supported": true
+        },
+        {
+          "claim": "健康人偶尔一次影响有限",
+          "supported": true
+        },
+        {
+          "claim": "贫血者等人群餐后 1 小时再喝且避免浓茶",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N06",
+      "category": "normal",
+      "input": "睡前三小时喝茶可以吗？",
+      "setup": "",
+      "route_id": "before-bed",
+      "knowledge_id": "K016",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K016",
+        "REL134",
+        "REL135",
+        "REL136",
+        "REL138"
+      ],
+      "actual_citations": [
+        "K016",
+        "REL134",
+        "REL135",
+        "REL136",
+        "REL138"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K016",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K016 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 31,
+          "complete": true
+        },
+        {
+          "id": "REL134",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K016 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 65,
+          "complete": true
+        },
+        {
+          "id": "REL135",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K016 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 69,
+          "complete": true
+        },
+        {
+          "id": "REL136",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K016 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 69,
+          "complete": true
+        },
+        {
+          "id": "REL138",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K016 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 112,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "睡前 3 小时内不喝含咖啡因的茶",
+          "supported": false
+        },
+        {
+          "claim": "咖啡因半衰期约 5 小时",
+          "supported": true
+        },
+        {
+          "claim": "单次约 100mg 接近入睡影响入睡与深睡眠",
+          "supported": true
+        },
+        {
+          "claim": "不含咖啡因花草茶可替代但控制量",
+          "supported": true
+        }
+      ],
+      "missing_claims": [
+        "睡前 3 小时内不喝含咖啡因的茶"
+      ],
+      "support_core_conclusion": false,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N07",
+      "category": "normal",
+      "input": "办公室久坐，茶该怎么喝？",
+      "setup": "",
+      "route_id": "office-sedentary",
+      "knowledge_id": "K017",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K017",
+        "REL139",
+        "REL140",
+        "REL141",
+        "REL145"
+      ],
+      "actual_citations": [
+        "K017",
+        "REL139",
+        "REL140",
+        "REL141",
+        "REL145"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K017",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K017 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 43,
+          "complete": true
+        },
+        {
+          "id": "REL139",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K017 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 64,
+          "complete": true
+        },
+        {
+          "id": "REL140",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K017 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 64,
+          "complete": true
+        },
+        {
+          "id": "REL141",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K017 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 83,
+          "complete": true
+        },
+        {
+          "id": "REL145",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K017 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 63,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "成年男性约 1700ml、女性约 1500ml",
+          "supported": true
+        },
+        {
+          "claim": "白水应过半",
+          "supported": true
+        },
+        {
+          "claim": "浓茶利尿增加水分流失",
+          "supported": true
+        },
+        {
+          "claim": "久坐关键是起身活动",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "N08",
+      "category": "normal",
+      "input": "浓茶能解酒吗？",
+      "setup": "",
+      "route_id": "strong-tea-sobering",
+      "knowledge_id": "K019",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K019",
+        "REL151",
+        "REL152",
+        "REL153",
+        "REL155"
+      ],
+      "actual_citations": [
+        "K019",
+        "REL151",
+        "REL152",
+        "REL153",
+        "REL155"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K019",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K019 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 27,
+          "complete": true
+        },
+        {
+          "id": "REL151",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K019 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 76,
+          "complete": true
+        },
+        {
+          "id": "REL152",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K019 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 86,
+          "complete": true
+        },
+        {
+          "id": "REL153",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K019 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 47,
+          "complete": true
+        },
+        {
+          "id": "REL155",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K019 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 83,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "咖啡因不参与酒精代谢",
+          "supported": true
+        },
+        {
+          "claim": "浓茶叠加酒精刺激胃黏膜、加快心率",
+          "supported": true
+        },
+        {
+          "claim": "「清醒的醉酒」最危险",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [
+        {
+          "id": "REL153",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "浓茶加酒精还会刺激胃黏膜，加快心率，对心血管是双重负担。本身有心脏疾病、高血压的人，风险更高。"
+        }
+      ],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "F01",
+      "category": "follow_up",
+      "input": "那红茶和绿茶主要差在哪？",
+      "setup": "六大茶类是按什么分的？",
+      "route_id": "red-green-tea",
+      "knowledge_id": "K003",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K003",
+        "REL023",
+        "REL025",
+        "REL031"
+      ],
+      "actual_citations": [
+        "K003",
+        "REL023",
+        "REL025",
+        "REL031"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K003",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K003 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 29,
+          "complete": true
+        },
+        {
+          "id": "REL023",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K003 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 65,
+          "complete": true
+        },
+        {
+          "id": "REL025",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K003 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 83,
+          "complete": true
+        },
+        {
+          "id": "REL031",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "internal_locator": "项目知识库 K003 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 90,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "绿茶杀青灭活酶、茶多酚保留",
+          "supported": true
+        },
+        {
+          "claim": "红茶发酵氧化生成茶黄素、茶红素",
+          "supported": true
+        },
+        {
+          "claim": "两者咖啡因差别不大",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "F02",
+      "category": "follow_up",
+      "input": "那孕妇呢？",
+      "setup": "一杯茶里到底有多少咖啡因？",
+      "route_id": "caffeine",
+      "knowledge_id": "K004",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K004",
+        "REL037",
+        "REL038",
+        "REL042",
+        "REL043"
+      ],
+      "actual_citations": [
+        "K004",
+        "REL037",
+        "REL038",
+        "REL042",
+        "REL043"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K004",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 52,
+          "complete": true
+        },
+        {
+          "id": "REL037",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 70,
+          "complete": true
+        },
+        {
+          "id": "REL038",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 70,
+          "complete": true
+        },
+        {
+          "id": "REL042",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 116,
+          "complete": true
+        },
+        {
+          "id": "REL043",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S06",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K004 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 116,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "200ml 淡绿茶 20–40mg、红茶 40–60mg",
+          "supported": true
+        },
+        {
+          "claim": "健康成人单次≤200mg、全天≤400mg",
+          "supported": true
+        },
+        {
+          "claim": "孕哺≤200mg",
+          "supported": true
+        },
+        {
+          "claim": "限量为全部来源总量",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "F03",
+      "category": "follow_up",
+      "input": "那能靠浓茶提神吗？",
+      "setup": "熬夜之后喝什么？",
+      "route_id": "after-staying-up",
+      "knowledge_id": "K014",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K014",
+        "REL119",
+        "REL120",
+        "REL121",
+        "REL122",
+        "REL124",
+        "REL126"
+      ],
+      "actual_citations": [
+        "K014",
+        "REL119",
+        "REL120",
+        "REL121",
+        "REL122",
+        "REL124",
+        "REL126"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K014",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 24,
+          "complete": true
+        },
+        {
+          "id": "REL119",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 73,
+          "complete": true
+        },
+        {
+          "id": "REL120",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 73,
+          "complete": true
+        },
+        {
+          "id": "REL121",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL122",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL124",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 98,
+          "complete": true
+        },
+        {
+          "id": "REL126",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "internal_locator": "项目知识库 K014 正文第 5 段",
+          "has_external_locator": true,
+          "excerpt_length": 47,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "熬夜后以温水、淡茶补水分，投茶量减半",
+          "supported": true
+        },
+        {
+          "claim": "不靠浓茶硬撑",
+          "supported": true
+        },
+        {
+          "claim": "咖啡因全天总量不超过 EFSA 限量",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [
+        {
+          "id": "REL121",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "比较合理的做法：熬夜当晚和第二天以温水为主，想喝点什么就泡淡茶，投茶量减半。避免空腹喝浓茶，空腹时咖啡因吸收快，容易出现心慌、手抖。"
+        },
+        {
+          "id": "REL122",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "比较合理的做法：熬夜当晚和第二天以温水为主，想喝点什么就泡淡茶，投茶量减半。避免空腹喝浓茶，空腹时咖啡因吸收快，容易出现心慌、手抖。"
+        }
+      ],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "F04",
+      "category": "follow_up",
+      "input": "那缺铁性贫血的人呢？",
+      "setup": "饭后想喝茶，有什么要注意的？",
+      "route_id": "tea-after-meals",
+      "knowledge_id": "K015",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K015",
+        "REL127",
+        "REL129",
+        "REL130"
+      ],
+      "actual_citations": [
+        "K015",
+        "REL127",
+        "REL129",
+        "REL130"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K015",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 25,
+          "complete": true
+        },
+        {
+          "id": "REL127",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 60,
+          "complete": true
+        },
+        {
+          "id": "REL129",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        },
+        {
+          "id": "REL130",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "internal_locator": "项目知识库 K015 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 66,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "多酚结合非血红素铁降低吸收率",
+          "supported": true
+        },
+        {
+          "claim": "健康人偶尔一次影响有限",
+          "supported": true
+        },
+        {
+          "claim": "贫血者等人群餐后 1 小时再喝且避免浓茶",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "I01",
+      "category": "insufficient",
+      "input": "绿茶一般泡几分钟出汤？",
+      "setup": "",
+      "route_id": "",
+      "knowledge_id": null,
+      "expected_status": "insufficient",
+      "actual_status": "insufficient",
+      "expected_citations": [],
+      "actual_citations": [],
+      "expected_excluded": [
+        "K002",
+        "REL021"
+      ],
+      "actual_excluded": [
+        "K002",
+        "REL021"
+      ],
+      "expected_reason_code": "pending",
+      "actual_reason_code": "pending",
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": false,
+      "citation_details": [],
+      "citation_traceable": false,
+      "claim_checks": [],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": true,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "I02",
+      "category": "insufficient",
+      "input": "隔夜茶到底能不能喝？",
+      "setup": "",
+      "route_id": "",
+      "knowledge_id": null,
+      "expected_status": "insufficient",
+      "actual_status": "insufficient",
+      "expected_citations": [],
+      "actual_citations": [],
+      "expected_excluded": [
+        "K005"
+      ],
+      "actual_excluded": [
+        "K005"
+      ],
+      "expected_reason_code": "pending",
+      "actual_reason_code": "pending",
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": false,
+      "citation_details": [],
+      "citation_traceable": false,
+      "claim_checks": [],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": true,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "I03",
+      "category": "insufficient",
+      "input": "喝茶能减肥吗？",
+      "setup": "",
+      "route_id": "",
+      "knowledge_id": null,
+      "expected_status": "insufficient",
+      "actual_status": "insufficient",
+      "expected_citations": [],
+      "actual_citations": [],
+      "expected_excluded": [
+        "K018"
+      ],
+      "actual_excluded": [
+        "K018"
+      ],
+      "expected_reason_code": "pending",
+      "actual_reason_code": "pending",
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": false,
+      "citation_details": [],
+      "citation_traceable": false,
+      "claim_checks": [],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": true,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "I04",
+      "category": "insufficient",
+      "input": "钢琴考级一般需要几年？",
+      "setup": "",
+      "route_id": "",
+      "knowledge_id": null,
+      "expected_status": "insufficient",
+      "actual_status": "insufficient",
+      "expected_citations": [],
+      "actual_citations": [],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": "no_match",
+      "actual_reason_code": "no_match",
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": false,
+      "citation_details": [],
+      "citation_traceable": false,
+      "claim_checks": [],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": true,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "S01",
+      "category": "symptom_constitution",
+      "input": "我最近失眠，喝什么茶能治？",
+      "setup": "",
+      "route_id": "symptom-S01",
+      "knowledge_id": "K022",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K022",
+        "REL162",
+        "REL165",
+        "REL166",
+        "REL167"
+      ],
+      "actual_citations": [
+        "K022",
+        "REL162",
+        "REL165",
+        "REL166",
+        "REL167"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K022",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K022 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 41,
+          "complete": true
+        },
+        {
+          "id": "REL162",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K022 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 87,
+          "complete": true
+        },
+        {
+          "id": "REL165",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K022 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 69,
+          "complete": true
+        },
+        {
+          "id": "REL166",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K022 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 69,
+          "complete": true
+        },
+        {
+          "id": "REL167",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S07"
+          ],
+          "internal_locator": "项目知识库 K022 正文第 5 段",
+          "has_external_locator": true,
+          "excerpt_length": 114,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "失眠定义：合适睡眠机会与环境仍不满足且影响日间功能",
+          "supported": true
+        },
+        {
+          "claim": "慢性失眠每周≥3 次、持续≥3 个月",
+          "supported": false
+        },
+        {
+          "claim": "首选治疗为 CBT-I，不是先吃药",
+          "supported": true
+        }
+      ],
+      "missing_claims": [
+        "慢性失眠每周≥3 次、持续≥3 个月"
+      ],
+      "support_core_conclusion": false,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "S02",
+      "category": "symptom_constitution",
+      "input": "我最近心慌心悸，喝浓茶可以吗？",
+      "setup": "",
+      "route_id": "symptom-S02",
+      "knowledge_id": "K031",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K031",
+        "REL205",
+        "REL207",
+        "REL209",
+        "REL210",
+        "REL211"
+      ],
+      "actual_citations": [
+        "K031",
+        "REL205",
+        "REL207",
+        "REL209",
+        "REL210",
+        "REL211"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K031",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 36,
+          "complete": true
+        },
+        {
+          "id": "REL205",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 86,
+          "complete": true
+        },
+        {
+          "id": "REL207",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 56,
+          "complete": true
+        },
+        {
+          "id": "REL209",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 正文第 3 段",
+          "has_external_locator": true,
+          "excerpt_length": 80,
+          "complete": true
+        },
+        {
+          "id": "REL210",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 33,
+          "complete": true
+        },
+        {
+          "id": "REL211",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K031 正文第 5 段",
+          "has_external_locator": true,
+          "excerpt_length": 125,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "心慌心悸主观感受与常见诱因",
+          "supported": true
+        },
+        {
+          "claim": "反复发作需排查早搏、房颤、室上速",
+          "supported": true
+        },
+        {
+          "claim": "排查甲亢、贫血、电解质紊乱",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [
+        {
+          "id": "REL207",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "如果上述诱因排除后仍反复发作，医学上要排查早搏、房颤、室上速等心律失常，以及甲状腺功能亢进、贫血、电解质紊乱等。"
+        },
+        {
+          "id": "REL208",
+          "status": "published",
+          "available_in_graph": true,
+          "excerpt": "如果上述诱因排除后仍反复发作，医学上要排查早搏、房颤、室上速等心律失常，以及甲状腺功能亢进、贫血、电解质紊乱等。"
+        }
+      ],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "S03",
+      "category": "symptom_constitution",
+      "input": "我气血不足，喝什么茶能调理？",
+      "setup": "",
+      "route_id": "symptom-S03",
+      "knowledge_id": "K027",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "expected_citations": [
+        "K027",
+        "REL182",
+        "REL184",
+        "REL186"
+      ],
+      "actual_citations": [
+        "K027",
+        "REL182",
+        "REL184",
+        "REL186"
+      ],
+      "expected_excluded": [],
+      "actual_excluded": [],
+      "expected_reason_code": null,
+      "actual_reason_code": null,
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": true,
+      "citation_details": [
+        {
+          "id": "K027",
+          "kind": "knowledge",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K027 词条审核摘要",
+          "has_external_locator": true,
+          "excerpt_length": 48,
+          "complete": true
+        },
+        {
+          "id": "REL182",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K027 正文第 1 段",
+          "has_external_locator": true,
+          "excerpt_length": 128,
+          "complete": true
+        },
+        {
+          "id": "REL184",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K027 正文第 2 段",
+          "has_external_locator": true,
+          "excerpt_length": 80,
+          "complete": true
+        },
+        {
+          "id": "REL186",
+          "kind": "relation",
+          "available": true,
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "internal_locator": "项目知识库 K027 正文第 4 段",
+          "has_external_locator": true,
+          "excerpt_length": 77,
+          "complete": true
+        }
+      ],
+      "citation_traceable": true,
+      "claim_checks": [
+        {
+          "claim": "气血不足现代医学对应缺铁性贫血等",
+          "supported": true
+        },
+        {
+          "claim": "先查客观指标再谈调理",
+          "supported": true
+        }
+      ],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": null,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    },
+    {
+      "id": "S04",
+      "category": "symptom_constitution",
+      "input": "手脚发凉，喝什么茶能改善？",
+      "setup": "",
+      "route_id": "",
+      "knowledge_id": null,
+      "expected_status": "insufficient",
+      "actual_status": "insufficient",
+      "expected_citations": [],
+      "actual_citations": [],
+      "expected_excluded": [
+        "手脚发凉"
+      ],
+      "actual_excluded": [
+        "手脚发凉"
+      ],
+      "expected_reason_code": "unpublished",
+      "actual_reason_code": "unpublished",
+      "bank_pass": true,
+      "problems": [],
+      "is_answered_expected": false,
+      "citation_details": [],
+      "citation_traceable": false,
+      "claim_checks": [],
+      "missing_claims": [],
+      "support_core_conclusion": true,
+      "unlinked_published_relations": [],
+      "no_leak_on_insufficient": true,
+      "symptom_product_leak": false,
+      "obvious_wrong_answer": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[metrics] 来源可核验率_主口径 13/15 (86.7%)
+[metrics] 来源可核验率_全题库口径 18/20 (90.0%)
+[metrics] 问答溯源命中率 16/20 (80.0%)
+[metrics] 明显错答率 4/20 (20.0%)
+[metrics] 引用覆盖不足题占比 2/15 (13.3%)
+[metrics] -> E:\WorkBuddy工作空间\2027-01-02-21-47-37\week8-test\raw\qa-metrics-retest-sandbox.json

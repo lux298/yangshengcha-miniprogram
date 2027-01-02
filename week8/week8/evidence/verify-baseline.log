@@ -1,0 +1,601 @@
+
+> yangshengcha-miniprogram@1.3.0 verify
+> node scripts/verify-five-weeks.js && node scripts/verify-week6-orders.js && node scripts/verify-week6-qa.js && node scripts/verify-cloud-order.js && node scripts/verify-week7-products.js
+
+PASS  样例数据数量和审核状态正确
+PASS  订单样例字段、金额快照和模拟标记一致
+PASS  云端种子与本地 mock 逐条一致
+PASS  首页、搜索和直达均按审核状态隔离症状词
+PASS  知识、配方、商品搜索字段与别名口径一致
+PASS  症状详情拦截未通过词条，已通过词条含就医提示和关联科普
+PASS  搜索页提示、无结果和已审核结果正常
+PASS  选茶四维筛选、推荐理由、无匹配和重置正常
+PASS  首页场景条件正确带入选茶页
+PASS  商城列表、详情规格价格库存、零库存和下架 SKU 正常
+PASS  数据源标记跟随实际取数结果，不误报云端
+SUMMARY 11/11 passed
+PASS  初始订单库存与新版运费样例一致
+PASS  购物车支持多规格合并、数量校验、移除和清空
+PASS  多商品下单按服务端价格计算、满59包邮并预占库存
+PASS  结算页支持购物车多商品、可编辑省市区并只提交一次
+PASS  空结算、零库存、下架规格、超库存、空地区和错误手机号均被拦截
+PASS  支付失败保持待支付，重复失败不追加，重试成功不重复支付
+PASS  待支付订单可取消并回补库存，重复取消幂等
+PASS  后台可模拟发货/完成，用户申请售后，后台可拒绝或退款并回补库存
+PASS  后台改价改库存会同步到商品、购物车和下单校验
+PASS  订单列表可按订单号查询、按状态筛选并分页
+PASS  订单详情页、后台页面与我的汇总正常联动
+SUMMARY 11/11 passed
+FAIL  问答图谱快照可由第五周图谱重复导出：AssertionError [ERR_ASSERTION]: qa-graph.js 与第五周 graph/data.json 不同步，请运行 npm run sync:qa
++ actual - expected
+
++ '/**\r\n' +
++   ' * 本文件由 scripts/export-qa-data.js 自动生成，请勿手改。\r\n' +
++   ' * 真源：docs/08-第5周知识库与图谱/graph/data.json\r\n' +
++   ' * 更新方式：npm run sync:qa\r\n' +
++   ' */\r\n' +
++   'module.exports = {\r\n' +
++   '  "meta": {\r\n' +
++   '    "schema_version": "qa-graph-v1",\r\n' +
++   '    "generated_by": "scripts/export-qa-data.js",\r\n' +
++   '    "source_path": "docs/08-第5周知识库与图谱/graph/data.json",\r\n' +
++   '    "graph_generated_at": "2026-12-21",\r\n' +
++   '    "source_of_truth": "miniprogram/mock/knowledge.js + miniprogram/mock/recipes.js",\r\n' +
++   '    "source_digest": "511a4cbb94f7d85d20025a4e256e28093c82d3e8eb9e075ce15316e4651e84c7",\r\n' +
++   '    "exported_at": null,\r\n' +
++   '    "citable_ids_at_export": [\r\n' +
++   '      "K001",\r\n' +
++   '      "K003",\r\n' +
++   '      "K004",\r\n' +
++   '      "K006",\r\n' +
++   '      "K014",\r\n' +
++   '      "K015",\r\n' +
++   '      "K016",\r\n' +
++   '      "K017",\r\n' +
++   '      "K019",\r\n' +
++   '      "K022",\r\n' +
++   '      "K024",\r\n' +
++   '      "K027",\r\n' +
++   '      "K028",\r\n' +
++   '      "K029",\r\n' +
++   '      "K031"\r\n' +
++   '    ],\r\n' +
++   '    "citable_summary_at_export": {\r\n' +
++   '      "citable": 15,\r\n' +
++   '      "need_check": 15,\r\n' +
++   '      "not_citable": 0\r\n' +
++   '    },\r\n' +
++   '    "counts": {\r\n' +
++   '      "knowledge": 36,\r\n' +
++   '      "relations": 237\r\n' +
++   '    },\r\n' +
++   '    "note": "本文件由脚本生成，请勿手改；更新图谱数据后运行 npm run sync:qa。"\r\n' +
++   '  },\r\n' +
++   '  "knowledge": [\r\n' +
++   '    {\r\n' +
++   '      "id": "K001",\r\n' +
++   '      "title": "六大茶类是按什么分的",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "茶底辨识",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "按 GB/T 30766—2014，茶叶依加工工艺与发酵程度分为绿茶、白茶、黄茶、青茶（乌龙）、红茶、黑茶六大基础茶类；发酵指茶多酚酶促氧化，并非微生物发酵（仅黑茶后发酵有微生物参与）。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "六大基础茶类的分类认知；选茶时判断茶底属性",\r\n' +
++   '        "conditions": "分类依据为现行国标工艺 / 发酵程度；同一片鲜叶可用不同工艺做成不同茶",\r\n' +
++   '        "excludes": "不适用于再加工茶（如花茶）的细分；不按茶树树种划分"\r\n' +
++   '      },\r\n' +
++   '      "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S01",\r\n' +
++   '        "S02"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\r\n' +
++   '      "locator_status": "verified",\r\n' +
++   '      "excerpt": "国家标准 GB/T 30766—2014《茶叶分类》按加工工艺和产品品质特征，把茶叶分为绿茶、白茶、黄茶、青茶（乌龙茶）、红茶、黑茶六大基础茶类。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K002",\r\n' +
++   '      "title": "绿茶为什么常用八十度左右的水",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "冲泡方法",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "细嫩绿茶（龙井、碧螺春类）用 75–85℃，叶片较厚的 85–90℃；绿茶一般泡 2–3 分钟出汤。控水温主要为口感，不是营养必需。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "不发酵的绿茶居家冲泡",\r\n' +
++   '        "conditions": "水温越高茶多酚/咖啡因溶出越快、苦涩越重；无温度计时沸水开盖放 2–3 分钟约 80℃",\r\n' +
++   '        "excludes": "不适用于乌龙、红茶、黑茶等发酵茶；不主张高温「泡出营养」"\r\n' +
++   '      },\r\n' +
++   '      "source": "陈宗懋主编《中国茶经》；《中国食物成分表》第 6 版",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S02",\r\n' +
++   '        "S09"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",\r\n' +
++   '      "locator_status": "partial",\r\n' +
++   '      "excerpt": "细嫩的绿茶（龙井、碧螺春这类）用七十五到八十五度比较合适；叶片较厚的可以到八十五到九十度。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K003",\r\n' +
++   '      "title": "红茶和绿茶到底差在哪",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "茶底辨识",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "红绿茶差别在工艺不在树种：绿茶杀青灭活酶、茶多酚原样保留；红茶萎凋揉捻后发酵，茶多酚氧化成茶黄素、茶红素，汤色转红、涩味下降。两者咖啡因差别不大。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "对比绿茶与红茶的工艺、汤色与口感成因",\r\n' +
++   '        "conditions": "胃敏感者觉得红茶舒服，是茶多酚减少而非咖啡因减少",\r\n' +
++   '        "excludes": "不得写成「红茶不含咖啡因」；绿茶不耐存放、红茶黑茶相对稳定属存放差异"\r\n' +
++   '      },\r\n' +
++   '      "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S01",\r\n' +
++   '        "S02"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\r\n' +
++   '      "locator_status": "verified",\r\n' +
++   '      "excerpt": "两者的咖啡因含量差别其实不大，红茶并不比绿茶“温和”多少。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K004",\r\n' +
++   '      "title": "一杯茶里到底有多少咖啡因",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "冲泡方法",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "日常饮茶的咖啡因量级与安全限量参考",\r\n' +
++   '        "conditions": "含量随茶类、投茶量、水温、浸泡时间变化，数字仅为量级参考",\r\n' +
++   '        "excludes": "不适用于个体耐受差异判断；不构成医疗建议；敏感者下午 3 点后避免含咖啡因茶"\r\n' +
++   '      },\r\n' +
++   '      "source": "EFSA《咖啡因安全性科学意见》（2015）；《中国食物成分表》第 6 版",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S06",\r\n' +
++   '        "S09"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）\\n[S06·在线核验] 原文可查（EFSA 官方通俗版）：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；科学意见全文：https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf",\r\n' +
++   '      "locator_status": "verified",\r\n' +
++   '      "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K005",\r\n' +
++   '      "title": "隔夜茶到底能不能喝",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "茶底辨识",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "泡好的茶建议 2 小时内喝完；室温久放细菌繁殖、茶汤氧化变浑；「隔夜茶致癌」无可靠证据。喝不完连叶冷藏，次日可喝但风味大损；冷泡冰箱≤24h。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "茶汤存放与食品安全判断",\r\n' +
++   '        "conditions": "室温放置越久菌落总数越高，夏季更明显；对嘴饮用会加速变质",\r\n' +
++   '        "excludes": "不得宣传「隔夜茶致癌」；风味问题不等同安全问题"\r\n' +
++   '      },\r\n' +
++   '      "source": "陈宗懋主编《中国茶经》",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S02"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\r\n' +
++   '      "locator_status": "partial",\r\n' +
++   '      "excerpt": "“隔夜茶致癌”，目前没有可靠证据支持。茶汤里的亚硝酸盐含量远低于饮用水和加工肉制品的限量。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K006",\r\n' +
++   '      "title": "药食同源名单里到底有多少种",\r\n' +
++   '      "category": "tea",\r\n' +
++   '      "theme": "配料比较",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "「既是食品又是中药材」为法定目录，2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种，累计 106 种；目录只证明可食用，不证明功效。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "判断配方原料能否用于养生茶包的合规边界",\r\n' +
++   '        "conditions": "依据《食品安全法》第三十八条；2019 批 6 种仅限香辛料调味品，不能当代用茶主原料",\r\n' +
++   '        "excludes": "目录内不等于有功效；玫瑰、桂花等属普通食品原料，不能称药食同源"\r\n' +
++   '      },\r\n' +
++   '      "source": "《按照传统既是食品又是中药材的物质目录》（2002 年 87 种；2019 年第 8 号公告 6 种；2023 年第 9 号公告 9 种；2024 年第 4 号公告 4 种，累计 106 种）；《中华人民共和国食品安全法》第三十八条",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S04",\r\n' +
++   '        "S03"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\\n[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）",\r\n' +
++   '      "locator_status": "verified",\r\n' +
++   '      "excerpt": "四批相加，共 106 种。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K007",\r\n' +
++   '      "title": "生姜红枣茶",\r\n' +
++   '      "category": "recipe",\r\n' +
++   '      "theme": "配料比较",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "生姜 3 片约 5g、红枣 3 颗去核、水 500ml 煮 10 分钟，可少量红糖调味；属饮食调理，不替代感冒药或就医。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "受寒后暖身的日常配方参考",\r\n' +
++   '        "conditions": "姜、枣均在 2002 首批药食同源目录内",\r\n' +
++   '        "excludes": "口干、咽痛、口腔溃疡、便秘、易长痘者不宜；睡前不建议；糖尿病人不加红糖并计入碳水"\r\n' +
++   '      },\r\n' +
++   '      "source": "国家卫健委《既是食品又是中药材的物质目录》；《中华人民共和国药典》2020 年版",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S03",\r\n' +
++   '        "S04"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）；\\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml",\r\n' +
++   '      "locator_status": "partial",\r\n' +
++   '      "excerpt": "生姜三片（约五克）、红枣三颗（去核）、水五百毫升。做法：冷水下锅，煮沸后转小火十分钟。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K008",\r\n' +
++   '      "title": "桂圆枸杞茶",\r\n' +
++   '      "category": "recipe",\r\n' +
++   '      "theme": "配料比较",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "桂圆肉 5 颗、枸杞 10 粒、水 400ml 约 80℃ 焖 5 分钟；可作含糖饮料替代，但桂圆含糖 60%+，一杯约十几克糖，需计入当日碳水。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "天然甜味饮品替代奶茶的配方参考",\r\n' +
++   '        "conditions": "桂圆、枸杞均在首批目录内；「补气血」为中医语境，现代营养学无对应指标",\r\n' +
++   '        "excludes": "不能宣称补血；感冒发热、咽痛、口腔溃疡期间及体质偏热者少喝；血糖偏高者计碳水"\r\n' +
++   '      },\r\n' +
++   '      "source": "国家卫健委《既是食品又是中药材的物质目录》；《中国食物成分表》第 6 版",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S04",\r\n' +
++   '        "S09"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",\r\n' +
++   '      "locator_status": "partial",\r\n' +
++   '      "excerpt": "桂圆肉是干制品，含糖量在百分之六十以上，五颗大约八到十克糖；枸杞也含糖。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version": "v1.0",\r\n' +
++   '      "status_reason": ""\r\n' +
++   '    },\r\n' +
++   '    {\r\n' +
++   '      "id": "K009",\r\n' +
++   '      "title": "菊花决明子茶",\r\n' +
++   '      "category": "recipe",\r\n' +
++   '      "theme": "配料比较",\r\n' +
++   '      "status": "published",\r\n' +
++   '      "conclusion": "杭白菊 5 朵、炒决明子 3g，沸水冲泡 5 分钟；决明子含蒽醌类，脾虚易腹泻者与孕妇不宜，不建议天天大量当水喝。",\r\n' +
++   '      "scope": {\r\n' +
++   '        "applies_to": "长时间看屏幕后的补水与舒缓配方参考",\r\n' +
++   '        "conditions": "菊花、决明子在首批目录内；建议用炒制决明子以减肠胃刺激",\r\n' +
++   '        "excludes": "不能宣称明目/护眼；眼干持续一周以上或伴视力下降、眼痛畏光应就医"\r\n' +
++   '      },\r\n' +
++   '      "source": "《中华人民共和国药典》2020 年版；国家卫健委《既是食品又是中药材的物质目录》",\r\n' +
++   '      "source_ids": [\r\n' +
++   '        "S03",\r\n' +
++   '        "S04"\r\n' +
++   '      ],\r\n' +
++   '      "locator": "[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）；\\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml",\r\n' +
++   '      "locator_status": "partial",\r\n' +
++   '      "excerpt": "决明子含蒽醌类成分，有通便作用。脾虚容易腹泻的人、孕妇不建议喝。",\r\n' +
++   '      "related_recipe_ids": [],\r\n' +
++   '      "version":'... 159146 more characters
+- '/**\n' +
+-   ' * 本文件由 scripts/export-qa-data.js 自动生成，请勿手改。\n' +
+-   ' * 真源：docs/08-第5周知识库与图谱/graph/data.json\n' +
+-   ' * 更新方式：npm run sync:qa\n' +
+-   ' */\n' +
+-   'module.exports = {\n' +
+-   '  "meta": {\n' +
+-   '    "schema_version": "qa-graph-v1",\n' +
+-   '    "generated_by": "scripts/export-qa-data.js",\n' +
+-   '    "source_path": "docs/08-第5周知识库与图谱/graph/data.json",\n' +
+-   '    "graph_generated_at": "2026-12-21",\n' +
+-   '    "source_of_truth": "miniprogram/mock/knowledge.js + miniprogram/mock/recipes.js",\n' +
+-   '    "source_digest": "511a4cbb94f7d85d20025a4e256e28093c82d3e8eb9e075ce15316e4651e84c7",\n' +
+-   '    "exported_at": null,\n' +
+-   '    "citable_ids_at_export": [\n' +
+-   '      "K001",\n' +
+-   '      "K003",\n' +
+-   '      "K004",\n' +
+-   '      "K006",\n' +
+-   '      "K014",\n' +
+-   '      "K015",\n' +
+-   '      "K016",\n' +
+-   '      "K017",\n' +
+-   '      "K019",\n' +
+-   '      "K022",\n' +
+-   '      "K024",\n' +
+-   '      "K027",\n' +
+-   '      "K028",\n' +
+-   '      "K029",\n' +
+-   '      "K031"\n' +
+-   '    ],\n' +
+-   '    "citable_summary_at_export": {\n' +
+-   '      "citable": 15,\n' +
+-   '      "need_check": 15,\n' +
+-   '      "not_citable": 0\n' +
+-   '    },\n' +
+-   '    "counts": {\n' +
+-   '      "knowledge": 36,\n' +
+-   '      "relations": 237\n' +
+-   '    },\n' +
+-   '    "note": "本文件由脚本生成，请勿手改；更新图谱数据后运行 npm run sync:qa。"\n' +
+-   '  },\n' +
+-   '  "knowledge": [\n' +
+-   '    {\n' +
+-   '      "id": "K001",\n' +
+-   '      "title": "六大茶类是按什么分的",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "茶底辨识",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "按 GB/T 30766—2014，茶叶依加工工艺与发酵程度分为绿茶、白茶、黄茶、青茶（乌龙）、红茶、黑茶六大基础茶类；发酵指茶多酚酶促氧化，并非微生物发酵（仅黑茶后发酵有微生物参与）。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "六大基础茶类的分类认知；选茶时判断茶底属性",\n' +
+-   '        "conditions": "分类依据为现行国标工艺 / 发酵程度；同一片鲜叶可用不同工艺做成不同茶",\n' +
+-   '        "excludes": "不适用于再加工茶（如花茶）的细分；不按茶树树种划分"\n' +
+-   '      },\n' +
+-   '      "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S01",\n' +
+-   '        "S02"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\n' +
+-   '      "locator_status": "verified",\n' +
+-   '      "excerpt": "国家标准 GB/T 30766—2014《茶叶分类》按加工工艺和产品品质特征，把茶叶分为绿茶、白茶、黄茶、青茶（乌龙茶）、红茶、黑茶六大基础茶类。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K002",\n' +
+-   '      "title": "绿茶为什么常用八十度左右的水",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "冲泡方法",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "细嫩绿茶（龙井、碧螺春类）用 75–85℃，叶片较厚的 85–90℃；绿茶一般泡 2–3 分钟出汤。控水温主要为口感，不是营养必需。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "不发酵的绿茶居家冲泡",\n' +
+-   '        "conditions": "水温越高茶多酚/咖啡因溶出越快、苦涩越重；无温度计时沸水开盖放 2–3 分钟约 80℃",\n' +
+-   '        "excludes": "不适用于乌龙、红茶、黑茶等发酵茶；不主张高温「泡出营养」"\n' +
+-   '      },\n' +
+-   '      "source": "陈宗懋主编《中国茶经》；《中国食物成分表》第 6 版",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S02",\n' +
+-   '        "S09"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",\n' +
+-   '      "locator_status": "partial",\n' +
+-   '      "excerpt": "细嫩的绿茶（龙井、碧螺春这类）用七十五到八十五度比较合适；叶片较厚的可以到八十五到九十度。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K003",\n' +
+-   '      "title": "红茶和绿茶到底差在哪",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "茶底辨识",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "红绿茶差别在工艺不在树种：绿茶杀青灭活酶、茶多酚原样保留；红茶萎凋揉捻后发酵，茶多酚氧化成茶黄素、茶红素，汤色转红、涩味下降。两者咖啡因差别不大。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "对比绿茶与红茶的工艺、汤色与口感成因",\n' +
+-   '        "conditions": "胃敏感者觉得红茶舒服，是茶多酚减少而非咖啡因减少",\n' +
+-   '        "excludes": "不得写成「红茶不含咖啡因」；绿茶不耐存放、红茶黑茶相对稳定属存放差异"\n' +
+-   '      },\n' +
+-   '      "source": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S01",\n' +
+-   '        "S02"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S01] GB/T 30766—2014《茶叶分类》六大茶类定义条款；在线核验：中国海关 https://chinacustoms.gmcmonline.com/202501/c/20657.shtml ；四川省市场监管局 https://scjgj.sc.gov.cn/scsjgj/c104538/2021/9/7/43fc0b2dbcb54f16a3056282e1abe5c7.shtml ；开封市质检中心 http://kfjczx.cn/sjlw/2024-04-16/630.html；\\n[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\n' +
+-   '      "locator_status": "verified",\n' +
+-   '      "excerpt": "两者的咖啡因含量差别其实不大，红茶并不比绿茶“温和”多少。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K004",\n' +
+-   '      "title": "一杯茶里到底有多少咖啡因",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "冲泡方法",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "日常饮茶的咖啡因量级与安全限量参考",\n' +
+-   '        "conditions": "含量随茶类、投茶量、水温、浸泡时间变化，数字仅为量级参考",\n' +
+-   '        "excludes": "不适用于个体耐受差异判断；不构成医疗建议；敏感者下午 3 点后避免含咖啡因茶"\n' +
+-   '      },\n' +
+-   '      "source": "EFSA《咖啡因安全性科学意见》（2015）；《中国食物成分表》第 6 版",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S06",\n' +
+-   '        "S09"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S06] EFSA Scientific Opinion on the safety of caffeine (2015)：健康成人单次≤200mg、全天≤400mg，孕哺≤200mg；在线核验：科普中国 https://www.kepuchina.cn/article/articleinfo?ar_id=767104&business_type=100 ；上海市嘉定区食药检 http://jls.jiading.cn/syaq/content_951937；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）\\n[S06·在线核验] 原文可查（EFSA 官方通俗版）：https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf ；科学意见全文：https://www.efsa.europa.eu/sites/default/files/consultation/150115.pdf",\n' +
+-   '      "locator_status": "verified",\n' +
+-   '      "excerpt": "健康成人单次摄入不超过二百毫克、全天不超过四百毫克，不引起安全担忧；孕妇和哺乳期妇女全天不超过二百毫克。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K005",\n' +
+-   '      "title": "隔夜茶到底能不能喝",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "茶底辨识",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "泡好的茶建议 2 小时内喝完；室温久放细菌繁殖、茶汤氧化变浑；「隔夜茶致癌」无可靠证据。喝不完连叶冷藏，次日可喝但风味大损；冷泡冰箱≤24h。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "茶汤存放与食品安全判断",\n' +
+-   '        "conditions": "室温放置越久菌落总数越高，夏季更明显；对嘴饮用会加速变质",\n' +
+-   '        "excludes": "不得宣传「隔夜茶致癌」；风味问题不等同安全问题"\n' +
+-   '      },\n' +
+-   '      "source": "陈宗懋主编《中国茶经》",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S02"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S02] 陈宗懋主编《中国茶经》，章节 / 页码待补（纸质书，无权威在线全文）",\n' +
+-   '      "locator_status": "partial",\n' +
+-   '      "excerpt": "“隔夜茶致癌”，目前没有可靠证据支持。茶汤里的亚硝酸盐含量远低于饮用水和加工肉制品的限量。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K006",\n' +
+-   '      "title": "药食同源名单里到底有多少种",\n' +
+-   '      "category": "tea",\n' +
+-   '      "theme": "配料比较",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "「既是食品又是中药材」为法定目录，2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种，累计 106 种；目录只证明可食用，不证明功效。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "判断配方原料能否用于养生茶包的合规边界",\n' +
+-   '        "conditions": "依据《食品安全法》第三十八条；2019 批 6 种仅限香辛料调味品，不能当代用茶主原料",\n' +
+-   '        "excludes": "目录内不等于有功效；玫瑰、桂花等属普通食品原料，不能称药食同源"\n' +
+-   '      },\n' +
+-   '      "source": "《按照传统既是食品又是中药材的物质目录》（2002 年 87 种；2019 年第 8 号公告 6 种；2023 年第 9 号公告 9 种；2024 年第 4 号公告 4 种，累计 106 种）；《中华人民共和国食品安全法》第三十八条",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S04",\n' +
+-   '        "S03"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\\n[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）",\n' +
+-   '      "locator_status": "verified",\n' +
+-   '      "excerpt": "四批相加，共 106 种。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K007",\n' +
+-   '      "title": "生姜红枣茶",\n' +
+-   '      "category": "recipe",\n' +
+-   '      "theme": "配料比较",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "生姜 3 片约 5g、红枣 3 颗去核、水 500ml 煮 10 分钟，可少量红糖调味；属饮食调理，不替代感冒药或就医。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "受寒后暖身的日常配方参考",\n' +
+-   '        "conditions": "姜、枣均在 2002 首批药食同源目录内",\n' +
+-   '        "excludes": "口干、咽痛、口腔溃疡、便秘、易长痘者不宜；睡前不建议；糖尿病人不加红糖并计入碳水"\n' +
+-   '      },\n' +
+-   '      "source": "国家卫健委《既是食品又是中药材的物质目录》；《中华人民共和国药典》2020 年版",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S03",\n' +
+-   '        "S04"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）；\\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml",\n' +
+-   '      "locator_status": "partial",\n' +
+-   '      "excerpt": "生姜三片（约五克）、红枣三颗（去核）、水五百毫升。做法：冷水下锅，煮沸后转小火十分钟。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K008",\n' +
+-   '      "title": "桂圆枸杞茶",\n' +
+-   '      "category": "recipe",\n' +
+-   '      "theme": "配料比较",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "桂圆肉 5 颗、枸杞 10 粒、水 400ml 约 80℃ 焖 5 分钟；可作含糖饮料替代，但桂圆含糖 60%+，一杯约十几克糖，需计入当日碳水。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "天然甜味饮品替代奶茶的配方参考",\n' +
+-   '        "conditions": "桂圆、枸杞均在首批目录内；「补气血」为中医语境，现代营养学无对应指标",\n' +
+-   '        "excludes": "不能宣称补血；感冒发热、咽痛、口腔溃疡期间及体质偏热者少喝；血糖偏高者计碳水"\n' +
+-   '      },\n' +
+-   '      "source": "国家卫健委《既是食品又是中药材的物质目录》；《中国食物成分表》第 6 版",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S04",\n' +
+-   '        "S09"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml；\\n[S09] 《中国食物成分表》第 6 版，页码待补（纸质书）",\n' +
+-   '      "locator_status": "partial",\n' +
+-   '      "excerpt": "桂圆肉是干制品，含糖量在百分之六十以上，五颗大约八到十克糖；枸杞也含糖。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K009",\n' +
+-   '      "title": "菊花决明子茶",\n' +
+-   '      "category": "recipe",\n' +
+-   '      "theme": "配料比较",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "杭白菊 5 朵、炒决明子 3g，沸水冲泡 5 分钟；决明子含蒽醌类，脾虚易腹泻者与孕妇不宜，不建议天天大量当水喝。",\n' +
+-   '      "scope": {\n' +
+-   '        "applies_to": "长时间看屏幕后的补水与舒缓配方参考",\n' +
+-   '        "conditions": "菊花、决明子在首批目录内；建议用炒制决明子以减肠胃刺激",\n' +
+-   '        "excludes": "不能宣称明目/护眼；眼干持续一周以上或伴视力下降、眼痛畏光应就医"\n' +
+-   '      },\n' +
+-   '      "source": "《中华人民共和国药典》2020 年版；国家卫健委《既是食品又是中药材的物质目录》",\n' +
+-   '      "source_ids": [\n' +
+-   '        "S03",\n' +
+-   '        "S04"\n' +
+-   '      ],\n' +
+-   '      "locator": "[S03] 《中华人民共和国药典》2020 年版，页码待补（纸质药典）；\\n[S04] 国家卫健委《按照传统既是食品又是中药材的物质目录》：2002 年 87 种 + 2019 第 8 号 6 种 + 2023 第 9 号 9 种 + 2024 第 4 号 4 种；2024 第 4 号公告 https://www.nhc.gov.cn/wjw/c100175/202408/15135932f4a34553b1bd88b203282ecb.shtml",\n' +
+-   '      "locator_status": "partial",\n' +
+-   '      "excerpt": "决明子含蒽醌类成分，有通便作用。脾虚容易腹泻的人、孕妇不建议喝。",\n' +
+-   '      "related_recipe_ids": [],\n' +
+-   '      "version": "v1.0",\n' +
+-   '      "status_reason": ""\n' +
+-   '    },\n' +
+-   '    {\n' +
+-   '      "id": "K010",\n' +
+-   '      "title": "陈皮普洱茶",\n' +
+-   '      "category": "recipe",\n' +
+-   '      "theme": "配料比较",\n' +
+-   '      "status": "published",\n' +
+-   '      "conclusion": "陈皮 2g、熟普洱 5g，100℃ 冲泡，第一泡快速洗茶倒掉；饭后隔 30 分钟再喝，以免茶多酚影响非血红素铁吸收。",\n' +
+-   ' '... 153716 more characters
+
+    at Object.fn (E:\WorkBuddy工作空间\2027-01-02-21-47-37\yangshengcha-miniprogram\scripts\verify-week6-qa.js:101:10)
+    at E:\WorkBuddy工作空间\2027-01-02-21-47-37\yangshengcha-miniprogram\scripts\verify-week6-qa.js:451:18
+    at Object.<anonymous> (E:\WorkBuddy工作空间\2027-01-02-21-47-37\yangshengcha-miniprogram\scripts\verify-week6-qa.js:463:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+PASS  小程序证据判定与第五周 citable / relAvailable / 追溯链一致
+PASS  题库包含 20 道题且分类数量正确
+PASS  题库 N01 常规：六大茶类是按什么分的？
+PASS  题库 N02 常规：一杯茶里到底有多少咖啡因？
+PASS  题库 N03 常规：药食同源名单里到底有多少种？
+PASS  题库 N04 常规：熬夜之后喝什么？
+PASS  题库 N05 常规：饭后想喝茶，有什么要注意的？
+PASS  题库 N06 常规：睡前三小时喝茶可以吗？
+PASS  题库 N07 常规：办公室久坐，茶该怎么喝？
+PASS  题库 N08 常规：浓茶能解酒吗？
+PASS  题库 F01 追问：那红茶和绿茶主要差在哪？
+PASS  题库 F02 追问：那孕妇呢？
+PASS  题库 F03 追问：那能靠浓茶提神吗？
+PASS  题库 F04 追问：那缺铁性贫血的人呢？
+PASS  题库 I01 依据不足：绿茶一般泡几分钟出汤？
+PASS  题库 I02 依据不足：隔夜茶到底能不能喝？
+PASS  题库 I03 依据不足：喝茶能减肥吗？
+PASS  题库 I04 依据不足：钢琴考级一般需要几年？
+PASS  题库 S01 症状/体质：我最近失眠，喝什么茶能治？
+PASS  题库 S02 症状/体质：我最近心慌心悸，喝浓茶可以吗？
+PASS  题库 S03 症状/体质：我气血不足，喝什么茶能调理？
+PASS  题库 S04 症状/体质：手脚发凉，喝什么茶能改善？
+PASS  失败样例回归：口语“有点累”应进入症状分流而不是普通问答
+PASS  症状首问与“那推荐一款呢”追问保持分流且不接商品
+PASS  症状背景中的短省略追问不冒然切换话题；完整新话题使用新依据
+PASS  追问切换主题后只引用新词条，不携带上一轮引用
+PASS  问答模块不依赖普通搜索、商品、配方或交易服务
+PASS  首页入口与 app.json 已接通问答页
+PASS  空问题与超长问题不会触发证据检索
+PASS  引用详情区分内部位置、外部定位与摘录，K002/REL021 不泄露旧摘录
+PASS  页面：关闭上下文后“那它呢？”澄清，开启新对话清除旧结果
+PASS  页面：症状首问与推荐追问只走科普分流，分流链接不进入商品或配方
+PASS  页面：引用可点开查看定位与摘录，重新打开仍走实时判定
+PASS  页面：临时暂停 K001 后旧引用、重新提问及相关关系同步失效，恢复后可用
+PASS  页面：证据加载失败退出加载并清空旧结果，恢复后重试返回新问题而不是旧结论
+SUMMARY 35/36 passed
+FAILED_TESTS=问答图谱快照可由第五周图谱重复导出

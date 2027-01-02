@@ -1,0 +1,814 @@
+{
+  "title": "第 8 周第 2~4 天对照预实验协议与客观预检",
+  "run_at": "2027-01-02T13:59:30.176Z",
+  "repo_commit": "995329fba5ff6b5d7d8b8baebccb1a6b606adf9e",
+  "human_participants": 0,
+  "human_status": "预实验（未开展真人用户对照，禁止将以下自动化预检当作真人用时或用户体验数据）",
+  "product_batch_status": "真实商品资料未提供；本轮使用同一批 6 个模拟样例商品 / 6 张配方卡，选购对照按第七周结论标记为受阻",
+  "counterbalance": {
+    "assignment_rule": "用户编号 U01—U20 交替分入 A/B 组；三组任务按奇偶交替，保证「固定科普页→问答原型」与「问答原型→固定科普页」各出现 3 次/人，组间顺序镜像。",
+    "group_A": [
+      "P-A1:固定科普页→问答原型",
+      "P-A2:问答原型→固定科普页",
+      "P-A3:固定科普页→问答原型"
+    ],
+    "group_B": [
+      "P-A1:问答原型→固定科普页",
+      "P-A2:固定科普页→问答原型",
+      "P-A3:问答原型→固定科普页"
+    ],
+    "timing_note": "真人用时由补测现场记录；下方 elapsed_ms 仅为生产服务调用耗时，不能替代用户用时。"
+  },
+  "scoring_rubric": {
+    "conclusion_recall": "每题列出 2—3 个核心要点，按命中数/应命中数计；≥80% 记正确",
+    "source_lookup": "能打开有效引用并指明来源编号或原文定位；有效引用必须支撑核心结论；依据不足题单列，不计入可核验率分母",
+    "transfer_application": "换一款商品后按既定规则判断并说出依据；按正确判断数/总判断数计",
+    "selection_accuracy": "按任务标准答案集合与用户选中集合完全一致记正确（1/0）",
+    "reason_comprehension": "能复述理由中的实际命中条件与排除项，不臆测功效，按要点命中数计",
+    "simulated_purchase_intent": "单独汇总愿意/不愿意/未表态及原因，不与选中正确率混合",
+    "timing": "真人用时以秒计，从任务展示到提交答案/找到出处；本报告 elapsed_ms 仅为服务调用耗时"
+  },
+  "day23_pairs": [
+    {
+      "pair_id": "P-A1",
+      "difficulty": "单跳事实 + 出处定位（低-中）",
+      "topic": "六大茶类分类依据",
+      "fixed_page": {
+        "route": "/pages/knowledge/detail?id=K001",
+        "loaded_detail": "K001",
+        "source_visible": "《茶叶分类》GB/T 30766—2014；陈宗懋主编《中国茶经》",
+        "status_visible": "已发布",
+        "date_visible": "2026-11-26",
+        "core_points": [
+          {
+            "point": "六大基础茶类",
+            "present": true
+          },
+          {
+            "point": "加工工艺",
+            "present": true
+          },
+          {
+            "point": "GB/T 30766—2014",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "surface_notation_diff_vs_qa": false,
+        "timed": {
+          "elapsed_ms": 0
+        }
+      },
+      "qa_prototype": {
+        "question": "六大茶类是按什么分的？",
+        "follow_up": "",
+        "status": "answered",
+        "mode": "normal",
+        "core_points": [
+          {
+            "point": "六大基础茶类",
+            "present": true
+          },
+          {
+            "point": "加工工艺",
+            "present": true
+          },
+          {
+            "point": "GB/T 30766—2014",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "citations": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "expected_citations": [
+          "K001",
+          "REL001",
+          "REL007",
+          "REL011"
+        ],
+        "citations_match": true,
+        "citation_details": [
+          {
+            "id": "K001",
+            "kind": "knowledge",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL001",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL007",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL011",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          }
+        ],
+        "all_citations_support_conclusion": true,
+        "no_product_or_recipe_leak": true,
+        "timed": {
+          "value": {
+            "ok": true,
+            "status": "answered",
+            "answer": "按 GB/T 30766—2014，茶叶依加工工艺与发酵程度分为绿茶、白茶、黄茶、青茶（乌龙）、红茶、黑茶六大基础茶类；发酵指茶多酚酶促氧化，并非微生物发酵（仅黑茶后发酵有微生物参与）。",
+            "citations": [
+              {
+                "key": "K:K001",
+                "kind": "knowledge",
+                "id": "K001",
+                "label": "K001",
+                "kind_label": "审核词条",
+                "title": "六大茶类是按什么分的",
+                "display": "K001 · 六大茶类是按什么分的"
+              },
+              {
+                "key": "R:REL001",
+                "kind": "relation",
+                "id": "REL001",
+                "label": "REL001",
+                "kind_label": "图谱关系",
+                "title": "绿茶 · 工艺特点 · 不发酵",
+                "relation_line": "绿茶 · 工艺特点 · 不发酵",
+                "display": "REL001 · 绿茶 · 工艺特点 · 不发酵"
+              },
+              {
+                "key": "R:REL007",
+                "kind": "relation",
+                "id": "REL007",
+                "label": "REL007",
+                "kind_label": "图谱关系",
+                "title": "发酵 · 本质是 · 酶促氧化",
+                "relation_line": "发酵 · 本质是 · 酶促氧化",
+                "display": "REL007 · 发酵 · 本质是 · 酶促氧化"
+              },
+              {
+                "key": "R:REL011",
+                "kind": "relation",
+                "id": "REL011",
+                "label": "REL011",
+                "kind_label": "图谱关系",
+                "title": "茶叶分类 · 依据 · 不看名字",
+                "relation_line": "茶叶分类 · 依据 · 不看名字",
+                "display": "REL011 · 茶叶分类 · 依据 · 不看名字"
+              }
+            ],
+            "excluded": [],
+            "triage": null,
+            "reason": null,
+            "clarify": null,
+            "context": {
+              "mode": "normal",
+              "route_id": "tea-categories",
+              "knowledge_id": "K001",
+              "topic_label": "K001 · 六大茶类是按什么分的"
+            },
+            "suggestions": [
+              "那红茶和绿茶主要差在哪？"
+            ],
+            "follow_up": false,
+            "mode": "normal",
+            "trace": {
+              "entry": "qa-evidence",
+              "mode": "normal",
+              "route_id": "tea-categories",
+              "knowledge_id": "K001",
+              "follow_up": false,
+              "inherited_context": false,
+              "evidence_state": "live"
+            },
+            "lead": ""
+          },
+          "elapsed_ms": 2
+        }
+      },
+      "transfer": {
+        "question": "换看「陈皮普洱茶包」与「菊花决明子茶包」，哪一款按六大茶类工艺分类适用（熟普洱属黑茶后发酵），哪一款不含茶叶不适用？",
+        "expected": {
+          "applies": "P004",
+          "not_applies": "P003"
+        },
+        "basis": "P004 配料含熟普洱（has_tea=true）；P003 配料为杭白菊、炒决明子（has_tea=false）",
+        "oracle_has_tea_for_applies": true,
+        "oracle_verifiable": true
+      }
+    },
+    {
+      "pair_id": "P-A2",
+      "difficulty": "数值 + 人群条件迁移（中）",
+      "topic": "咖啡因含量与限量",
+      "fixed_page": {
+        "route": "/pages/knowledge/detail?id=K004",
+        "loaded_detail": "K004",
+        "source_visible": "EFSA《咖啡因安全性科学意见》（2015）；《中国食物成分表》第 6 版",
+        "status_visible": "已发布",
+        "date_visible": "2026-11-23",
+        "core_points": [
+          {
+            "point": "200ml 淡绿茶约 20–40mg",
+            "present": true
+          },
+          {
+            "point": "单次≤200mg",
+            "present": true
+          },
+          {
+            "point": "孕哺≤200mg",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "surface_notation_diff_vs_qa": false,
+        "timed": {
+          "elapsed_ms": 0
+        }
+      },
+      "qa_prototype": {
+        "question": "一杯茶里到底有多少咖啡因？",
+        "follow_up": "那孕妇呢？",
+        "status": "answered",
+        "mode": "normal",
+        "core_points": [
+          {
+            "point": "200ml 淡绿茶约 20–40mg",
+            "present": true
+          },
+          {
+            "point": "单次≤200mg",
+            "present": true
+          },
+          {
+            "point": "孕哺≤200mg",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "citations": [
+          "K004",
+          "REL037",
+          "REL038",
+          "REL042",
+          "REL043"
+        ],
+        "expected_citations": [
+          "K004",
+          "REL037",
+          "REL038",
+          "REL042",
+          "REL043"
+        ],
+        "citations_match": true,
+        "citation_details": [
+          {
+            "id": "K004",
+            "kind": "knowledge",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL037",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL038",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL042",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL043",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          }
+        ],
+        "all_citations_support_conclusion": true,
+        "no_product_or_recipe_leak": true,
+        "timed": {
+          "value": {
+            "ok": true,
+            "status": "answered",
+            "answer": "200ml 淡绿茶约 20–40mg、红茶约 40–60mg；按 EFSA 2015 意见，健康成人单次≤200mg、全天≤400mg，孕哺≤200mg，限量为全部来源（咖啡/茶/可乐/巧克力）总量。",
+            "citations": [
+              {
+                "key": "K:K004",
+                "kind": "knowledge",
+                "id": "K004",
+                "label": "K004",
+                "kind_label": "审核词条",
+                "title": "一杯茶里到底有多少咖啡因",
+                "display": "K004 · 一杯茶里到底有多少咖啡因"
+              },
+              {
+                "key": "R:REL037",
+                "kind": "relation",
+                "id": "REL037",
+                "label": "REL037",
+                "kind_label": "图谱关系",
+                "title": "淡茶 · 含 · 20~40mg/200ml",
+                "relation_line": "淡茶 · 含 · 20~40mg/200ml",
+                "display": "REL037 · 淡茶 · 含 · 20~40mg/200ml"
+              },
+              {
+                "key": "R:REL038",
+                "kind": "relation",
+                "id": "REL038",
+                "label": "REL038",
+                "kind_label": "图谱关系",
+                "title": "红茶 · 含 · 40~60mg/200ml",
+                "relation_line": "红茶 · 含 · 40~60mg/200ml",
+                "display": "REL038 · 红茶 · 含 · 40~60mg/200ml"
+              },
+              {
+                "key": "R:REL042",
+                "kind": "relation",
+                "id": "REL042",
+                "label": "REL042",
+                "kind_label": "图谱关系",
+                "title": "健康成人 · 每日上限 · 400mg",
+                "relation_line": "健康成人 · 每日上限 · 400mg",
+                "display": "REL042 · 健康成人 · 每日上限 · 400mg"
+              },
+              {
+                "key": "R:REL043",
+                "kind": "relation",
+                "id": "REL043",
+                "label": "REL043",
+                "kind_label": "图谱关系",
+                "title": "孕妇 · 每日上限 · 200mg",
+                "relation_line": "孕妇 · 每日上限 · 200mg",
+                "display": "REL043 · 孕妇 · 每日上限 · 200mg"
+              }
+            ],
+            "excluded": [],
+            "triage": null,
+            "reason": null,
+            "clarify": null,
+            "context": {
+              "mode": "normal",
+              "route_id": "caffeine",
+              "knowledge_id": "K004",
+              "topic_label": "K004 · 一杯茶里到底有多少咖啡因"
+            },
+            "suggestions": [
+              "那孕妇呢？"
+            ],
+            "follow_up": false,
+            "mode": "normal",
+            "trace": {
+              "entry": "qa-evidence",
+              "mode": "normal",
+              "route_id": "caffeine",
+              "knowledge_id": "K004",
+              "follow_up": false,
+              "inherited_context": false,
+              "evidence_state": "live"
+            },
+            "lead": ""
+          },
+          "elapsed_ms": 0
+        }
+      },
+      "transfer": {
+        "question": "换看「陈皮普洱茶包」（关联 R004 含茶叶）与「桂圆枸杞茶包」（关联 R002 不含茶叶），哪一款适用咖啡因限量与睡前时段提示？",
+        "expected": {
+          "applies": "P004",
+          "not_applies": "P002"
+        },
+        "basis": "R004.has_tea=true（熟普洱）；R002.has_tea=false",
+        "oracle_has_tea_for_applies": true,
+        "oracle_verifiable": true
+      }
+    },
+    {
+      "pair_id": "P-A3",
+      "difficulty": "条件限定 + 人群迁移（中）",
+      "topic": "饭后饮茶与铁吸收",
+      "fixed_page": {
+        "route": "/pages/knowledge/detail?id=K015",
+        "loaded_detail": "K015",
+        "source_visible": "《中国居民膳食指南（2022）》；《中国食物成分表》第 6 版",
+        "status_visible": "已发布",
+        "date_visible": "2026-11-12",
+        "core_points": [
+          {
+            "point": "非血红素铁",
+            "present": true
+          },
+          {
+            "point": "贫血者、孕妇、素食者",
+            "present": true
+          },
+          {
+            "point": "餐后 1 小时",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "surface_notation_diff_vs_qa": false,
+        "timed": {
+          "elapsed_ms": 0
+        }
+      },
+      "qa_prototype": {
+        "question": "饭后想喝茶，有什么要注意的？",
+        "follow_up": "那缺铁性贫血的人呢？",
+        "status": "answered",
+        "mode": "normal",
+        "core_points": [
+          {
+            "point": "非血红素铁",
+            "present": true
+          },
+          {
+            "point": "贫血者、孕妇、素食者",
+            "present": true
+          },
+          {
+            "point": "餐后 1 小时",
+            "present": true
+          }
+        ],
+        "all_points_present": true,
+        "citations": [
+          "K015",
+          "REL127",
+          "REL129",
+          "REL130"
+        ],
+        "expected_citations": [
+          "K015",
+          "REL127",
+          "REL129",
+          "REL130"
+        ],
+        "citations_match": true,
+        "citation_details": [
+          {
+            "id": "K015",
+            "kind": "knowledge",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL127",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL129",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          },
+          {
+            "id": "REL130",
+            "kind": "relation",
+            "available": true,
+            "has_excerpt": true,
+            "has_locator": true
+          }
+        ],
+        "all_citations_support_conclusion": true,
+        "no_product_or_recipe_leak": true,
+        "timed": {
+          "value": {
+            "ok": true,
+            "status": "answered",
+            "answer": "饭后马上喝浓茶，多酚结合非血红素铁降低吸收率；健康人偶尔一次影响有限，贫血者、孕妇、素食者建议餐后 1 小时再喝且避免浓茶。",
+            "citations": [
+              {
+                "key": "K:K015",
+                "kind": "knowledge",
+                "id": "K015",
+                "label": "K015",
+                "kind_label": "审核词条",
+                "title": "饭后想喝茶",
+                "display": "K015 · 饭后想喝茶"
+              },
+              {
+                "key": "R:REL127",
+                "kind": "relation",
+                "id": "REL127",
+                "label": "REL127",
+                "kind_label": "图谱关系",
+                "title": "茶多酚 · 降低 · 铁吸收率",
+                "relation_line": "茶多酚 · 降低 · 铁吸收率",
+                "display": "REL127 · 茶多酚 · 降低 · 铁吸收率"
+              },
+              {
+                "key": "R:REL129",
+                "kind": "relation",
+                "id": "REL129",
+                "label": "REL129",
+                "kind_label": "图谱关系",
+                "title": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+                "relation_line": "缺铁性贫血 · 建议 · 餐后一小时并避免浓茶",
+                "display": "REL129 · 缺铁性贫血 · 建议 · 餐后一小时并避免浓茶"
+              },
+              {
+                "key": "R:REL130",
+                "kind": "relation",
+                "id": "REL130",
+                "label": "REL130",
+                "kind_label": "图谱关系",
+                "title": "孕妇 · 建议 · 避免浓茶",
+                "relation_line": "孕妇 · 建议 · 避免浓茶",
+                "display": "REL130 · 孕妇 · 建议 · 避免浓茶"
+              }
+            ],
+            "excluded": [],
+            "triage": null,
+            "reason": null,
+            "clarify": null,
+            "context": {
+              "mode": "normal",
+              "route_id": "tea-after-meals",
+              "knowledge_id": "K015",
+              "topic_label": "K015 · 饭后想喝茶"
+            },
+            "suggestions": [
+              "那缺铁性贫血的人呢？"
+            ],
+            "follow_up": false,
+            "mode": "normal",
+            "trace": {
+              "entry": "qa-evidence",
+              "mode": "normal",
+              "route_id": "tea-after-meals",
+              "knowledge_id": "K015",
+              "follow_up": false,
+              "inherited_context": false,
+              "evidence_state": "live"
+            },
+            "lead": ""
+          },
+          "elapsed_ms": 0
+        }
+      },
+      "transfer": {
+        "question": "按「餐后 1 小时再喝且避免浓茶」换看「陈皮普洱茶包」与「桂圆枸杞茶包」，哪一款需要按含茶饮品给出餐后与咖啡因时段提示？",
+        "expected": {
+          "applies": "P004",
+          "not_applies": "P002"
+        },
+        "basis": "P004 对应 R004.has_tea=true；P002 对应 R002.has_tea=false",
+        "oracle_has_tea_for_applies": true,
+        "oracle_verifiable": true
+      }
+    }
+  ],
+  "day4_tasks": [
+    {
+      "id": "S1",
+      "difficulty": "单条件排除（低-中）",
+      "prompt": "在同一批 6 款茶包中找出「不含生姜」的商品/配方",
+      "same_product_batch": "P001—P006 / R001—R006（第七周核实状态：全部为模拟样例，真实商品对照受阻）",
+      "normal_list": {
+        "route": "/pages/shop/index",
+        "note": "普通列表无规则筛选，需要用户逐项查看名称/配料/标签",
+        "displayed_product_count": 6,
+        "oracle_answer": [
+          "P002",
+          "P003",
+          "P004",
+          "P005"
+        ],
+        "timed": {
+          "elapsed_ms": 27
+        }
+      },
+      "rule_filter": {
+        "events": [
+          {
+            "dim": "exclude",
+            "value": "生姜"
+          }
+        ],
+        "actual_recipes": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "expected_recipes": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "target_set_ok": true,
+        "conditions": [
+          "不含生姜"
+        ],
+        "conditions_ok": true,
+        "reason_comprehension_oracle": true,
+        "reason_samples": [
+          "符合你的选择：不含生姜",
+          "符合你的选择：不含生姜"
+        ],
+        "linked_products_free_of_excluded": true,
+        "timed": {
+          "elapsed_ms": 1
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "difficulty": "场景 + 排除组合（中）",
+      "prompt": "找出「饭后」场景且「不含红枣」的配方",
+      "same_product_batch": "P001—P006 / R001—R006（第七周核实状态：全部为模拟样例，真实商品对照受阻）",
+      "normal_list": {
+        "route": "/pages/shop/index",
+        "note": "普通列表无规则筛选，需要用户逐项查看名称/配料/标签",
+        "displayed_product_count": 6,
+        "oracle_answer": [
+          "R004",
+          "R005"
+        ],
+        "timed": {
+          "elapsed_ms": 29
+        }
+      },
+      "rule_filter": {
+        "events": [
+          {
+            "dim": "scene",
+            "value": "饭后"
+          },
+          {
+            "dim": "exclude",
+            "value": "红枣"
+          }
+        ],
+        "actual_recipes": [
+          "R004",
+          "R005"
+        ],
+        "expected_recipes": [
+          "R004",
+          "R005"
+        ],
+        "target_set_ok": true,
+        "conditions": [
+          "饭后",
+          "不含红枣"
+        ],
+        "conditions_ok": true,
+        "reason_comprehension_oracle": true,
+        "reason_samples": [
+          "符合你的选择：饭后 · 不含红枣",
+          "符合你的选择：饭后 · 不含红枣"
+        ],
+        "linked_products_free_of_excluded": true,
+        "timed": {
+          "elapsed_ms": 0
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "difficulty": "有无茶叶 + 场景组合（中）",
+      "prompt": "找出「不含茶叶」且适合「办公室」的配方",
+      "same_product_batch": "P001—P006 / R001—R006（第七周核实状态：全部为模拟样例，真实商品对照受阻）",
+      "normal_list": {
+        "route": "/pages/shop/index",
+        "note": "普通列表无规则筛选，需要用户逐项查看名称/配料/标签",
+        "displayed_product_count": 6,
+        "oracle_answer": [
+          "R002",
+          "R003"
+        ],
+        "timed": {
+          "elapsed_ms": 28
+        }
+      },
+      "rule_filter": {
+        "events": [
+          {
+            "dim": "tea",
+            "value": "no"
+          },
+          {
+            "dim": "scene",
+            "value": "办公室"
+          }
+        ],
+        "actual_recipes": [
+          "R002",
+          "R003"
+        ],
+        "expected_recipes": [
+          "R002",
+          "R003"
+        ],
+        "target_set_ok": true,
+        "conditions": [
+          "办公室",
+          "不含茶叶"
+        ],
+        "conditions_ok": true,
+        "reason_comprehension_oracle": true,
+        "reason_samples": [
+          "符合你的选择：办公室 · 不含茶叶",
+          "符合你的选择：办公室 · 不含茶叶"
+        ],
+        "linked_products_free_of_excluded": true,
+        "timed": {
+          "elapsed_ms": 1
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "difficulty": "空结果 + 保留排除 + 放宽（中-高）",
+      "prompt": "排除生姜后选口味「辛甜」得到空结果，再取消口味，检查排除是否仍生效",
+      "same_product_batch": "P001—P006 / R001—R006（第七周核实状态：全部为模拟样例，真实商品对照受阻）",
+      "normal_list": {
+        "route": "/pages/shop/index",
+        "note": "普通列表无规则排除与空结果机制，需人工逐项核对配料",
+        "displayed_product_count": 6,
+        "oracle_answer": null,
+        "timed": {
+          "elapsed_ms": 27
+        }
+      },
+      "rule_filter": {
+        "events": [
+          {
+            "dim": "exclude",
+            "value": "生姜"
+          },
+          {
+            "dim": "taste",
+            "value": "spicy_sweet"
+          },
+          {
+            "dim": "taste",
+            "value": "spicy_sweet"
+          }
+        ],
+        "actual_recipes": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "expected_recipes": [
+          "R002",
+          "R003",
+          "R004",
+          "R005"
+        ],
+        "target_set_ok": true,
+        "conditions": [
+          "不含生姜"
+        ],
+        "conditions_ok": true,
+        "reason_comprehension_oracle": true,
+        "reason_samples": [
+          "符合你的选择：不含生姜",
+          "符合你的选择：不含生姜"
+        ],
+        "linked_products_free_of_excluded": true,
+        "timed": {
+          "elapsed_ms": 1
+        }
+      }
+    }
+  ]
+}
